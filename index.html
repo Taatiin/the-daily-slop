@@ -4,19 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Daily Slop — AI-Generated Broadsheet & English Press</title>
-  <meta name="description" content="The Daily Slop — English-learning broadsheet. Read satirical and adapted news at your CEFR level, with interactive vocabulary." />
-  <meta name="theme-color" content="#1a1917" />
-
-  <!-- Favicon (tab icon) -->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/favicon.svg" />
 
   <!-- Open Graph defaults (WhatsApp / social share of the homepage) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Daily Slop" />
   <meta property="og:title" content="The Daily Slop — AI Broadsheet & English Press" />
   <meta property="og:description" content="Interactive English newspaper: satire, real-news adaptations, and daily digests leveled from A1 to C1." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image" content="/api/og" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
@@ -24,14 +18,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Daily Slop — AI Broadsheet & English Press" />
   <meta name="twitter:description" content="Interactive English newspaper for language learners." />
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:image" content="/api/og" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts for Classic & Modern Newspaper Aesthetics -->
+  <!-- Google Fonts for Classic & Modern Newspaper Aesthetic -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -317,124 +311,6 @@
       outline: none;
     }
 
-    /* Per-paragraph / title speak-on-hover controls */
-    .speakable-block {
-      position: relative;
-    }
-    .speakable-block .speak-chunk-btn {
-      position: absolute;
-      top: 2px;
-      right: 0;
-      z-index: 20;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-2px);
-      transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      border: 1px solid #a89f91;
-      background: #f9f6f0;
-      color: #1a1917;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-      white-space: nowrap;
-    }
-    .speakable-block:hover .speak-chunk-btn,
-    .speakable-block:focus-within .speak-chunk-btn,
-    .speakable-block.is-speaking .speak-chunk-btn {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-    /* While speaking: keep button present but almost transparent so text is readable */
-    .speakable-block.is-speaking .speak-chunk-btn {
-      background: rgba(139, 30, 30, 0.18);
-      border-color: rgba(139, 30, 30, 0.4);
-      color: rgba(120, 25, 25, 0.9);
-      opacity: 0.32;
-      box-shadow: none;
-    }
-    .speakable-block.is-speaking .speak-chunk-btn .speak-label-play {
-      display: none;
-    }
-    .speakable-block:not(.is-speaking) .speak-chunk-btn .speak-label-stop {
-      display: none;
-    }
-    .speakable-block .speak-chunk-btn:hover {
-      background: #1a1917;
-      border-color: #1a1917;
-      color: #faf7f0;
-      opacity: 1;
-    }
-    /* Hovering the stop button itself restores full solid state */
-    .speakable-block.is-speaking .speak-chunk-btn:hover {
-      background: #8b1e1e;
-      border-color: #8b1e1e;
-      color: #faf7f0;
-      opacity: 1;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-    }
-    /* Keep button inside cards on narrow layouts */
-    @media (max-width: 640px) {
-      .speakable-block .speak-chunk-btn {
-        right: 0;
-        top: -2px;
-      }
-    }
-    body.dark-mode .speakable-block .speak-chunk-btn {
-      background: #27272a;
-      border-color: #52525b;
-      color: #f4f4f5;
-    }
-    body.dark-mode .speakable-block .speak-chunk-btn:hover {
-      background: #3f3f46;
-      border-color: #71717a;
-      opacity: 1;
-    }
-    body.dark-mode .speakable-block.is-speaking .speak-chunk-btn {
-      background: rgba(185, 28, 28, 0.2);
-      border-color: rgba(248, 113, 113, 0.45);
-      color: rgba(254, 202, 202, 0.95);
-      opacity: 0.32;
-      box-shadow: none;
-    }
-    body.dark-mode .speakable-block.is-speaking .speak-chunk-btn:hover {
-      background: #b91c1c;
-      border-color: #b91c1c;
-      color: #fef2f2;
-      opacity: 1;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-    body.layout-modern .speakable-block .speak-chunk-btn {
-      border-radius: 8px;
-    }
-
-    /* Modern reader / card polish in dark mode */
-    body.dark-mode.layout-modern .bg-slate-50,
-    body.dark-mode.layout-modern .bg-slate-100 {
-      background-color: #1e293b !important;
-    }
-    body.dark-mode.layout-modern .border-slate-100,
-    body.dark-mode.layout-modern .border-slate-200,
-    body.dark-mode.layout-modern .border-slate-300 {
-      border-color: #334155 !important;
-    }
-    body.dark-mode.layout-modern .hover\:bg-slate-50:hover,
-    body.dark-mode.layout-modern .hover\:bg-slate-100:hover {
-      background-color: #334155 !important;
-    }
-    body.dark-mode.layout-modern .hover\:border-slate-300:hover {
-      border-color: #475569 !important;
-    }
-
     /* Floating Newspaper Dictionary Tooltip */
     #keyword-tooltip {
       position: fixed;
@@ -505,10 +381,10 @@
           <i data-lucide="feather" class="w-3.5 h-3.5 text-amber-300"></i>
           <span>La Redacción (Crear Noticia)</span>
         </button>
-        <button onclick="resetDefaultEdition()" title="Restaurar artículos iniciales de ejemplo"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-stone-400 bg-[#f9f6f0] hover:bg-stone-200 text-stone-800 font-medium transition cursor-pointer">
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Restaurar Edición</span>
+        <button onclick="generateDailyFakeFeed(true)" id="btn-refresh-daily" title="Generar una nueva edición de noticias falsas para hoy"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-stone-400 bg-[#f9f6f0] hover:bg-stone-200 text-stone-800 font-semibold transition cursor-pointer">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-red-900"></i>
+          <span class="hidden sm:inline">Nueva Edición de Hoy</span>
         </button>
       </div>
     </div>
@@ -999,6 +875,7 @@
     // 2. APPLICATION STATE, PREFERENCES & STORAGE
     // =========================================================================
     const STORAGE_KEY = 'the_daily_slop_articles_v1';
+    const DAILY_DATE_KEY = 'the_daily_slop_edition_date_v1';
     const PREFS_KEY = 'the_daily_slop_prefs_v1';
     let articles = [];
     let currentMode = 'fake';
@@ -1007,23 +884,32 @@
     let activeReaderArticleId = null;
     let currentLayout = 'classic'; // 'classic' | 'modern'
     let isDarkMode = false;
+    let isGeneratingDailyFeed = false;
+
+    function getTodayIsoDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     function loadPreferences() {
       try {
-        const raw = localStorage.getItem(PREFS_KEY);
-        if (raw) {
-          const prefs = JSON.parse(raw);
-          if (prefs.layout === 'modern' || prefs.layout === 'classic') {
-            currentLayout = prefs.layout;
+        const saved = localStorage.getItem(PREFS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.layout === 'modern' || parsed.layout === 'classic') {
+            currentLayout = parsed.layout;
           }
-          if (typeof prefs.darkMode === 'boolean') {
-            isDarkMode = prefs.darkMode;
+          if (typeof parsed.darkMode === 'boolean') {
+            isDarkMode = parsed.darkMode;
           }
         }
       } catch (e) {
-        // Ignore storage errors
+        // Ignore preference read errors
       }
-      applyThemeAndLayoutClasses();
+      applyPreferences();
     }
 
     function savePreferences() {
@@ -1037,70 +923,75 @@
       }
     }
 
-    function applyThemeAndLayoutClasses() {
+    function applyPreferences() {
       document.body.classList.toggle('layout-modern', currentLayout === 'modern');
       document.body.classList.toggle('dark-mode', isDarkMode);
 
       const btnClassic = document.getElementById('btn-layout-classic');
       const btnModern = document.getElementById('btn-layout-modern');
       if (btnClassic && btnModern) {
-        if (currentLayout === 'classic') {
-          btnClassic.classList.add('bg-stone-900', 'text-amber-50');
-          btnClassic.classList.remove('text-stone-800', 'hover:bg-stone-200');
-          btnModern.classList.remove('bg-stone-900', 'text-amber-50');
-          btnModern.classList.add('text-stone-800', 'hover:bg-stone-200');
-        } else {
+        if (currentLayout === 'modern') {
           btnModern.classList.add('bg-stone-900', 'text-amber-50');
           btnModern.classList.remove('text-stone-800', 'hover:bg-stone-200');
           btnClassic.classList.remove('bg-stone-900', 'text-amber-50');
           btnClassic.classList.add('text-stone-800', 'hover:bg-stone-200');
+        } else {
+          btnClassic.classList.add('bg-stone-900', 'text-amber-50');
+          btnClassic.classList.remove('text-stone-800', 'hover:bg-stone-200');
+          btnModern.classList.remove('bg-stone-900', 'text-amber-50');
+          btnModern.classList.add('text-stone-800', 'hover:bg-stone-200');
         }
       }
 
-      const darkIcon = document.getElementById('dark-mode-icon');
       const darkLabel = document.getElementById('dark-mode-label');
-      if (darkIcon) {
-        darkIcon.setAttribute('data-lucide', isDarkMode ? 'sun' : 'moon');
-      }
+      const darkIcon = document.getElementById('dark-mode-icon');
       if (darkLabel) {
         darkLabel.textContent = isDarkMode ? 'Modo Claro' : 'Modo Oscuro';
+      }
+      if (darkIcon) {
+        darkIcon.setAttribute('data-lucide', isDarkMode ? 'sun' : 'moon');
       }
       if (window.lucide) lucide.createIcons();
     }
 
     function setNewspaperLayout(layout) {
-      if (currentLayout === layout) return;
-      currentLayout = layout;
+      currentLayout = layout === 'modern' ? 'modern' : 'classic';
       savePreferences();
-      applyThemeAndLayoutClasses();
+      applyPreferences();
       renderNewspaper();
-      showToast(layout === 'modern'
-        ? 'Diseño Moderno activado.'
-        : 'Diseño Clásico (Broadsheet) activado.');
     }
 
     function toggleDarkMode() {
       isDarkMode = !isDarkMode;
       savePreferences();
-      applyThemeAndLayoutClasses();
-      showToast(isDarkMode ? 'Modo oscuro activado.' : 'Modo claro activado.');
+      applyPreferences();
     }
 
     function loadArticles() {
+      const todayIso = getTodayIsoDate();
+      let savedDate = null;
       try {
+        savedDate = localStorage.getItem(DAILY_DATE_KEY);
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
             articles = parsed;
+            if (savedDate !== todayIso) {
+              setTimeout(() => generateDailyFakeFeed(false), 450);
+            }
             return;
           }
         }
       } catch (e) {
         // Fallback to defaults if storage fails
       }
+
       articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
       saveArticles();
+      if (savedDate !== todayIso) {
+        setTimeout(() => generateDailyFakeFeed(false), 450);
+      }
     }
 
     function saveArticles() {
@@ -1111,37 +1002,404 @@
       }
     }
 
-    function resetDefaultEdition() {
-      articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+    function rotateOfflineDailyFallback(todayIso, todayFormatted) {
+      const rotated = articles.length > 1
+        ? [...articles.slice(1), articles[0]]
+        : JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+      rotated.forEach((art, idx) => {
+        if (idx === 0) art.date = todayFormatted;
+      });
+      articles = rotated;
       saveArticles();
-      currentLevelFilter = 'ALL';
-      activeReaderArticleId = null;
-      updateFilterButtons();
+      try {
+        localStorage.setItem(DAILY_DATE_KEY, todayIso);
+      } catch (e) {}
       renderNewspaper();
-      showToast('Edición inicial de The Daily Slop restaurada.');
+    }
+
+    async function generateDailyFakeFeed(isManual = false) {
+      if (isGeneratingDailyFeed) return;
+      isGeneratingDailyFeed = true;
+
+      const btn = document.getElementById('btn-refresh-daily');
+      const originalBtnHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin text-red-900"></i><span class="hidden sm:inline">Imprimiendo...</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      if (isManual) {
+        showToast('Imprimiendo una nueva edición diaria de noticias falsas...');
+      }
+
+      const todayIso = getTodayIsoDate();
+      const todayFormatted = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      const fallbackImages = [
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+        'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80'
+      ];
+
+      try {
+        const apiUrl = getGeminiEndpoint();
+        const seedNonce = `${todayIso}-${Math.floor(Math.random() * 100000)}`;
+        const systemInstruction = `You are the satirical editor-in-chief of "The Daily Slop", an English-learning broadsheet newspaper.
+Generate a brand-new daily front-page edition of 4 completely original, hilarious, satirical/fictional news articles for today (${todayFormatted}, seed ${seedNonce}).
+The 4 articles MUST have CEFR English levels: "B2", "B1", "A2", and "C1" in that order.
+Mix topics (technology, absurd local politics, quirky science, modern work culture, economy).
+For each article, extract 5 to 7 notable words or short expressions appearing verbatim in "body" into "vocabulary" with accurate Spanish translation and clear English definition.`;
+
+        const payload = {
+          contents: [{ parts: [{ text: `Create today's 4 satirical front-page stories for The Daily Slop (${todayFormatted}). Return ONLY valid JSON.` }] }],
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                articles: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      level: { type: "STRING" },
+                      tone: { type: "STRING" },
+                      category: { type: "STRING" },
+                      headline: { type: "STRING" },
+                      subheadline: { type: "STRING" },
+                      imageCaption: { type: "STRING" },
+                      body: { type: "ARRAY", items: { type: "STRING" } },
+                      vocabulary: {
+                        type: "ARRAY",
+                        items: {
+                          type: "OBJECT",
+                          properties: {
+                            word: { type: "STRING" },
+                            translation: { type: "STRING" },
+                            definition: { type: "STRING" }
+                          },
+                          required: ["word", "translation", "definition"]
+                        }
+                      }
+                    },
+                    required: ["level", "category", "headline", "subheadline", "body", "vocabulary"]
+                  }
+                }
+              },
+              required: ["articles"]
+            }
+          }
+        };
+
+        const result = await fetchGeminiWithBackoff(apiUrl, payload, 2, 900);
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty daily feed response');
+
+        const cleanedJson = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        const parsed = JSON.parse(cleanedJson);
+        const items = Array.isArray(parsed.articles) ? parsed.articles : [];
+        if (items.length === 0) throw new Error('No articles in daily feed');
+
+        const levelsOrder = ['B2', 'B1', 'A2', 'C1'];
+        const tonesOrder = ['satirical', 'comic', 'light', 'satirical'];
+
+        const freshEdition = items.slice(0, 4).map((item, idx) => ({
+          id: `art-daily-${Date.now()}-${idx}`,
+          mode: 'fake',
+          tone: ['satirical', 'comic', 'serious', 'light'].includes(item.tone) ? item.tone : tonesOrder[idx % tonesOrder.length],
+          level: ['A1', 'A2', 'B1', 'B2', 'C1'].includes(item.level) ? item.level : levelsOrder[idx % levelsOrder.length],
+          category: (item.category || 'DAILY SATIRE').toUpperCase(),
+          headline: item.headline || 'Breaking Synthetic Headline',
+          subheadline: item.subheadline || '',
+          author: getFunnyAiByline('Gemini', 'Daily Edition Desk'),
+          date: todayFormatted,
+          imageUrl: fallbackImages[idx % fallbackImages.length],
+          imageCaption: item.imageCaption || 'Archival press photograph from The Daily Slop.',
+          vintageFilter: true,
+          body: Array.isArray(item.body) && item.body.length > 0 ? item.body : ['Full dispatch pending.'],
+          vocabulary: Array.isArray(item.vocabulary) ? item.vocabulary : []
+        }));
+
+        articles = freshEdition;
+        saveArticles();
+        try {
+          localStorage.setItem(DAILY_DATE_KEY, todayIso);
+        } catch (e) {}
+
+        activeReaderArticleId = null;
+        currentLevelFilter = 'ALL';
+        updateFilterButtons();
+        renderNewspaper();
+        showToast('¡Nueva edición diaria publicada en portada!');
+      } catch (err) {
+        rotateOfflineDailyFallback(todayIso, todayFormatted);
+        if (isManual) {
+          showToast('Se rotó la edición del día (sin conexión directa a la IA).');
+        }
+      } finally {
+        isGeneratingDailyFeed = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-70', 'cursor-not-allowed');
+          btn.innerHTML = originalBtnHtml;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
     }
 
     // =========================================================================
-    // 3. INITIALIZATION & DATE FORMATTING
+    // 3. INITIALIZATION, SHARE LINKS & DATE FORMATTING
     // =========================================================================
+    let midnightRefreshTimer = null;
+
+    function scheduleMidnightEditionRefresh() {
+      if (midnightRefreshTimer) clearTimeout(midnightRefreshTimer);
+
+      const now = new Date();
+      const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 2, 0
+      );
+      const msUntilMidnight = Math.max(1000, nextMidnight.getTime() - now.getTime());
+
+      midnightRefreshTimer = setTimeout(() => {
+        setFormattedDate();
+        generateDailyFakeFeed(false);
+        scheduleMidnightEditionRefresh();
+      }, msUntilMidnight);
+    }
+
+    function bytesToBase64Url(bytes) {
+      let binary = '';
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function toBase64Url(str) {
+      return bytesToBase64Url(new TextEncoder().encode(str));
+    }
+
+    function fromBase64Url(str) {
+      const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+      const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function encodeSharePayload(payload) {
+      const json = JSON.stringify(payload);
+      try {
+        if (typeof CompressionStream !== 'undefined') {
+          const stream = new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+          const buf = await new Response(stream).arrayBuffer();
+          return 'z' + bytesToBase64Url(new Uint8Array(buf));
+        }
+      } catch (e) { /* fallback below */ }
+      return toBase64Url(json);
+    }
+
+    async function decodeSharePayload(raw) {
+      if (!raw) return null;
+      try {
+        let str = String(raw);
+        try { str = decodeURIComponent(str); } catch (e) { /* keep */ }
+
+        if (str.startsWith('z') && typeof DecompressionStream !== 'undefined') {
+          const bytes = fromBase64Url(str.slice(1));
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+          const json = await new Response(stream).text();
+          return JSON.parse(json);
+        }
+        const plain = new TextDecoder().decode(fromBase64Url(str.startsWith('z') ? str.slice(1) : str));
+        return JSON.parse(plain);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildSharePayload(art) {
+      return {
+        h: String(art.headline || 'The Daily Slop').slice(0, 180),
+        s: String(art.subheadline || '').slice(0, 240),
+        i: (art.imageUrl && /^https?:\/\//i.test(art.imageUrl)) ? art.imageUrl : '',
+        l: art.level || 'B1',
+        c: String(art.category || '').slice(0, 50),
+        a: String(art.author || '').slice(0, 90),
+        v: Array.isArray(art.vocabulary) ? art.vocabulary.slice(0, 8) : [],
+        b: (Array.isArray(art.body) ? art.body : [String(art.body || '')])
+          .map((p) => String(p).trim())
+          .filter(Boolean)
+          .slice(0, 8)
+          .map((p) => p.slice(0, 900))
+      };
+    }
+
+    async function buildArticleShareUrl(art) {
+      if (!art) return window.location.origin + '/';
+      if (art.shortShareUrl) return art.shortShareUrl;
+
+      const payload = buildSharePayload(art);
+
+      try {
+        const res = await fetch('/api/share', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.shortUrl) {
+            art.shortShareUrl = data.shortUrl;
+            saveArticles();
+            return data.shortUrl;
+          }
+        }
+      } catch (e) {
+        // Fallback to compact encoded URL if offline/local
+      }
+
+      const encoded = await encodeSharePayload(payload);
+      return `${window.location.origin}/api/share?d=${encoded}`;
+    }
+
+    async function shareArticleWhatsApp(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+      showToast('Generando enlace corto...');
+      const shareUrl = await buildArticleShareUrl(art);
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    async function copyArticleShareLink(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+      showToast('Generando enlace corto...');
+      const shareUrl = await buildArticleShareUrl(art);
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast(`Link corto copiado: ${shareUrl}`);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Link corto copiado: ${shareUrl}`);
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente.');
+          window.open(shareUrl, '_blank');
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
+    async function tryOpenSharedArticleFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const shortId = params.get('id');
+      const raw = params.get('s') || params.get('d');
+      if (!shortId && !raw) return false;
+
+      let data = null;
+
+      if (shortId) {
+        try {
+          const res = await fetch(`/api/share?id=${encodeURIComponent(shortId)}&format=json`);
+          if (res.ok) {
+            data = await res.json();
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      if (!data && raw) {
+        data = await decodeSharePayload(raw);
+      }
+
+      if (!data || !data.h) return false;
+
+      const todayFormatted = new Date().toLocaleDateString('en-US', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      const sharedArticle = {
+        id: 'art-shared-' + Date.now(),
+        mode: 'real',
+        tone: 'serious',
+        level: data.l || 'B1',
+        category: (data.c || 'SHARED DISPATCH').toUpperCase(),
+        headline: data.h,
+        subheadline: data.s || '',
+        author: data.a || 'By The Daily Slop Wire',
+        date: todayFormatted,
+        imageUrl: data.i || '',
+        imageCaption: data.i ? 'Shared press photo.' : '',
+        vintageFilter: true,
+        body: Array.isArray(data.b) && data.b.length
+          ? data.b
+          : [data.s || 'Shared article.'],
+        vocabulary: Array.isArray(data.v) ? data.v : []
+      };
+
+      articles = [sharedArticle, ...articles.filter(a => a.headline !== sharedArticle.headline)];
+      saveArticles();
+      activeReaderArticleId = sharedArticle.id;
+      currentLevelFilter = 'ALL';
+      updateFilterButtons();
+      renderNewspaper();
+
+      try {
+        const clean = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, '', clean || '/');
+      } catch (e) { /* ignore */ }
+
+      showToast('Noticia compartida abierta en el diario.');
+      return true;
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
       loadPreferences();
       loadArticles();
       setFormattedDate();
+      scheduleMidnightEditionRefresh();
       renderDigestImageInputs();
       updateGeneratedPrompt();
-      setupKeywordTooltipEvents();
       const openedShared = await tryOpenSharedArticleFromUrl();
       if (!openedShared) {
         renderNewspaper();
       }
+      setupKeywordTooltipEvents();
       if (window.lucide) {
         lucide.createIcons();
       }
     });
 
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        const todayIso = getTodayIsoDate();
+        const lastEditionDate = localStorage.getItem(DAILY_DATE_KEY);
+        if (lastEditionDate && lastEditionDate !== todayIso) {
+          setFormattedDate();
+          generateDailyFakeFeed(false);
+          scheduleMidnightEditionRefresh();
+        }
+      }
+    });
+
     function setFormattedDate() {
       const dateEl = document.getElementById('current-newspaper-date');
+      if (!dateEl) return;
       const now = new Date();
       const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
       dateEl.textContent = now.toLocaleDateString('en-US', options);
@@ -1152,6 +1410,7 @@
     // =========================================================================
     function togglePromptStudio() {
       const panel = document.getElementById('prompt-studio-panel');
+      if (!panel) return;
       panel.classList.toggle('hidden');
       if (window.lucide) lucide.createIcons();
     }
@@ -1162,6 +1421,7 @@
       ['fake', 'real', 'digest'].forEach(m => {
         const btn = document.getElementById(`mode-btn-${m}`);
         const group = document.getElementById(`input-group-${m}`);
+        if (!btn || !group) return;
         if (m === mode) {
           btn.classList.remove('border-stone-400', 'bg-[#faf7f0]', 'text-stone-900');
           btn.classList.add('border-stone-900', 'bg-stone-900', 'text-amber-50');
@@ -1469,7 +1729,7 @@ Include 5 to 8 useful vocabulary items in "vocabulary" whose exact "word" appear
 
     function updateGeneratedPrompt() {
       const output = document.getElementById('generated-prompt-output');
-      output.value = buildPromptText();
+      if (output) output.value = buildPromptText();
     }
 
     function copyGeneratedPrompt() {
@@ -1650,17 +1910,19 @@ Include 5 to 8 useful vocabulary items in "vocabulary" whose exact "word" appear
     }
 
     // =========================================================================
-    // 5. DIRECT GEMINI API GENERATION & PUBLISHING (SUPPORTS VERCEL PROXY + DIRECT)
+    // 5. DIRECT GEMINI API GENERATION & PUBLISHING
     // =========================================================================
     function getGeminiEndpoint() {
-      const apiKey = "";
-      if (apiKey) {
-        return `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      }
-      const host = window.location.hostname;
-      if (host && host !== 'localhost' && host !== '127.0.0.1' && !host.includes('googleusercontent') && !host.includes('webcontainer')) {
+      const isDeployedHost =
+        window.location.protocol.startsWith('http') &&
+        !window.location.hostname.includes('googleusercontent.com') &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1';
+
+      if (isDeployedHost) {
         return '/api/gemini';
       }
+      const apiKey = "";
       return `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
     }
 
@@ -2004,164 +2266,6 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       showToast('Noticia guardada en archivo .json.');
     }
 
-    // -------------------------------------------------------------------------
-    // Share article (WhatsApp / clipboard) — compressed payload, opens in app
-    // -------------------------------------------------------------------------
-    function bytesToBase64Url(bytes) {
-      let binary = '';
-      bytes.forEach((b) => { binary += String.fromCharCode(b); });
-      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
-    }
-
-    function toBase64Url(str) {
-      return bytesToBase64Url(new TextEncoder().encode(str));
-    }
-
-    function fromBase64Url(str) {
-      const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
-      const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
-      const binary = atob(b64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return bytes;
-    }
-
-    async function encodeSharePayload(payload) {
-      const json = JSON.stringify(payload);
-      try {
-        if (typeof CompressionStream !== 'undefined') {
-          const stream = new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'));
-          const buf = await new Response(stream).arrayBuffer();
-          return 'z' + bytesToBase64Url(new Uint8Array(buf));
-        }
-      } catch (e) { /* fallback below */ }
-      return toBase64Url(json);
-    }
-
-    async function decodeSharePayload(raw) {
-      if (!raw) return null;
-      try {
-        let str = String(raw);
-        // In case it was URI-encoded twice
-        try { str = decodeURIComponent(str); } catch (e) { /* keep */ }
-
-        if (str.startsWith('z') && typeof DecompressionStream !== 'undefined') {
-          const bytes = fromBase64Url(str.slice(1));
-          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-          const json = await new Response(stream).text();
-          return JSON.parse(json);
-        }
-        const plain = new TextDecoder().decode(fromBase64Url(str.startsWith('z') ? str.slice(1) : str));
-        return JSON.parse(plain);
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function buildSharePayload(art) {
-      return {
-        h: String(art.headline || 'The Daily Slop').slice(0, 160),
-        s: String(art.subheadline || '').slice(0, 180),
-        i: (art.imageUrl && /^https?:\/\//i.test(art.imageUrl)) ? art.imageUrl : '',
-        l: art.level || '',
-        c: String(art.category || '').slice(0, 40),
-        a: String(art.author || '').slice(0, 80),
-        b: (Array.isArray(art.body) ? art.body : [String(art.body || '')])
-          .map((p) => String(p).trim())
-          .filter(Boolean)
-          .slice(0, 6)
-          .map((p) => p.slice(0, 700))
-      };
-    }
-
-    async function buildArticleShareUrl(art) {
-      if (!art) return window.location.origin + '/';
-      const encoded = await encodeSharePayload(buildSharePayload(art));
-      // Keep the share endpoint for WhatsApp OG crawlers; humans get redirected into /?s=
-      return `${window.location.origin}/api/share?d=${encoded}`;
-    }
-
-    async function shareArticleWhatsApp(articleId) {
-      const art = articles.find(a => a.id === articleId);
-      if (!art) return;
-      const shareUrl = await buildArticleShareUrl(art);
-      // Mensaje mínimo: WhatsApp ya muestra título + imagen en la miniatura
-      const text = `📰 ${art.headline}\n\n${shareUrl}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-      showToast('Abriendo WhatsApp…');
-    }
-
-    async function copyArticleShareLink(articleId) {
-      const art = articles.find(a => a.id === articleId);
-      if (!art) return;
-      const shareUrl = await buildArticleShareUrl(art);
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast('Link copiado. Quien lo abra verá la noticia dentro del diario.');
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = shareUrl;
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Link copiado al portapapeles.');
-        } catch (err) {
-          showToast('No se pudo copiar automáticamente.');
-          window.open(shareUrl, '_blank');
-        }
-        document.body.removeChild(ta);
-      }
-    }
-
-    async function tryOpenSharedArticleFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const raw = params.get('s') || params.get('d');
-      if (!raw) return false;
-
-      const data = await decodeSharePayload(raw);
-      if (!data || !data.h) return false;
-
-      const todayFormatted = new Date().toLocaleDateString('en-US', {
-        year: 'numeric', month: 'long', day: 'numeric'
-      });
-
-      const sharedArticle = {
-        id: 'art-shared-' + Date.now(),
-        mode: 'real',
-        tone: 'serious',
-        level: data.l || 'B1',
-        category: (data.c || 'SHARED DISPATCH').toUpperCase(),
-        headline: data.h,
-        subheadline: data.s || '',
-        author: data.a || 'By The Daily Slop Wire',
-        date: todayFormatted,
-        imageUrl: data.i || '',
-        imageCaption: data.i ? 'Shared press photo.' : '',
-        vintageFilter: true,
-        body: Array.isArray(data.b) && data.b.length
-          ? data.b
-          : [data.s || 'Shared article.'],
-        vocabulary: []
-      };
-
-      articles = [sharedArticle, ...articles.filter(a => a.headline !== sharedArticle.headline)];
-      saveArticles();
-      activeReaderArticleId = sharedArticle.id;
-      currentLevelFilter = 'ALL';
-      updateFilterButtons();
-      renderNewspaper();
-
-      // Clean the URL so refresh doesn't keep re-importing
-      try {
-        const clean = window.location.pathname + window.location.hash;
-        window.history.replaceState({}, '', clean || '/');
-      } catch (e) { /* ignore */ }
-
-      showToast('Noticia compartida abierta en el diario.');
-      return true;
-    }
-
     function importArticlesFromFile(event) {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -2310,7 +2414,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
     function renderNewspaper() {
       const container = document.getElementById('newspaper-main-grid');
-      stopChunkSpeech();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
       hideKeywordTooltip();
 
       if (activeReaderArticleId) {
@@ -2361,25 +2465,26 @@ If adapting a real news URL and no custom image URL was provided by the user, at
               <span class="stamp-badge text-[10px] px-2 py-0.5 text-stone-800">Level ${escapeHtml(lead.level)}</span>
               <span class="text-[11px] font-semibold text-stone-600">• ${getToneLabel(lead.tone)}</span>
             </div>
-            <button onclick="deleteArticle('${lead.id}')" title="Eliminar noticia" class="no-print text-stone-400 hover:text-red-800 transition cursor-pointer">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
+            <div class="no-print flex items-center gap-2">
+              <button onclick="shareArticleWhatsApp('${lead.id}')" title="Compartir por WhatsApp" class="text-emerald-800 hover:text-emerald-600 transition cursor-pointer">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteArticle('${lead.id}')" title="Eliminar noticia" class="text-stone-400 hover:text-red-800 transition cursor-pointer">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
 
-          ${buildSpeakableWrapper(
-            `<h2 onclick="openArticleView('${lead.id}')"
-              class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3 hover:text-red-950 transition cursor-pointer pr-16">
-              ${escapeHtml(lead.headline)}
-            </h2>`,
-            lead.headline
-          )}
+          <h2 onclick="openArticleView('${lead.id}')"
+            class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3 hover:text-red-950 transition cursor-pointer">
+            ${escapeHtml(lead.headline)}
+          </h2>
 
-          ${lead.subheadline ? buildSpeakableWrapper(
-            `<p class="headline-serif italic text-base sm:text-lg text-stone-700 leading-snug mb-3 pr-16">
+          ${lead.subheadline ? `
+            <p class="headline-serif italic text-base sm:text-lg text-stone-700 leading-snug mb-3">
               ${escapeHtml(lead.subheadline)}
-            </p>`,
-            lead.subheadline
-          ) : ''}
+            </p>
+          ` : ''}
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 pb-3 mb-4 border-b border-stone-300">
             <span class="font-semibold uppercase tracking-wider text-stone-800">${escapeHtml(lead.author)}</span>
@@ -2404,13 +2509,11 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
           <!-- Multi-column Lead Body Preview -->
           <div class="body-serif text-stone-900 text-[15px] sm:text-base leading-relaxed space-y-3.5 md:columns-2 md:gap-6">
-            ${lead.body.map((para, idx) => buildSpeakableWrapper(
-              `<p class="${idx === 0 ? 'drop-cap' : ''} pr-14">
+            ${lead.body.map((para, idx) => `
+              <p class="${idx === 0 ? 'drop-cap' : ''} break-inside-avoid-column">
                 ${renderParagraphWithKeywords(para, lead.vocabulary)}
-              </p>`,
-              para,
-              'break-inside-avoid-column mb-3.5'
-            )).join('')}
+              </p>
+            `).join('')}
           </div>
 
           <div class="mt-5 pt-3 border-t border-stone-300 flex flex-wrap items-center justify-between gap-3">
@@ -2418,11 +2521,18 @@ If adapting a real news URL and no custom image URL was provided by the user, at
               <i data-lucide="book-open" class="w-4 h-4 text-red-900"></i>
               <span>${lead.vocabulary ? lead.vocabulary.length : 0} palabras clave con diccionario</span>
             </div>
-            <button onclick="openArticleView('${lead.id}')"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider rounded transition cursor-pointer">
-              <span>Abrir Noticia Completa</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="shareArticleWhatsApp('${lead.id}')"
+                class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider rounded transition cursor-pointer">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp</span>
+              </button>
+              <button onclick="openArticleView('${lead.id}')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider rounded transition cursor-pointer">
+                <span>Abrir Noticia Completa</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
           </div>
         </article>
       `;
@@ -2447,18 +2557,20 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                   <span class="text-stone-400">•</span>
                   <span class="text-[10px] font-bold px-1.5 py-0.2 border border-stone-700 text-stone-900 uppercase">Lvl ${escapeHtml(art.level)}</span>
                 </div>
-                <button onclick="deleteArticle('${art.id}')" title="Eliminar noticia" class="no-print text-stone-400 hover:text-red-800 transition cursor-pointer">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
+                <div class="no-print flex items-center gap-2">
+                  <button onclick="shareArticleWhatsApp('${art.id}')" title="Compartir por WhatsApp" class="text-emerald-800 hover:text-emerald-600 transition cursor-pointer">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button onclick="deleteArticle('${art.id}')" title="Eliminar noticia" class="text-stone-400 hover:text-red-800 transition cursor-pointer">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
               </div>
 
-              ${buildSpeakableWrapper(
-                `<h4 onclick="openArticleView('${art.id}')"
-                  class="headline-serif text-xl font-bold text-stone-900 leading-snug mb-2 hover:text-red-950 cursor-pointer transition pr-14">
-                  ${escapeHtml(art.headline)}
-                </h4>`,
-                art.headline
-              )}
+              <h4 onclick="openArticleView('${art.id}')"
+                class="headline-serif text-xl font-bold text-stone-900 leading-snug mb-2 hover:text-red-950 cursor-pointer transition">
+                ${escapeHtml(art.headline)}
+              </h4>
 
               ${art.imageUrl ? `
                 <div onclick="openArticleView('${art.id}')" class="mb-2.5 overflow-hidden border border-stone-400 bg-stone-200 cursor-pointer">
@@ -2468,12 +2580,9 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                 </div>
               ` : ''}
 
-              ${buildSpeakableWrapper(
-                `<p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-2.5 pr-12">
-                  ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
-                </p>`,
-                art.body[0] || ''
-              )}
+              <p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-2.5">
+                ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
+              </p>
 
               <div class="flex items-center justify-between text-xs">
                 <span class="text-[11px] text-stone-500 italic">${getToneLabel(art.tone)}</span>
@@ -2540,32 +2649,30 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                   <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-red-900">
                     ${!lead.imageUrl ? `<span>${escapeHtml(lead.category)} • Lvl ${escapeHtml(lead.level)}</span>` : `<span>Portada Destacada • ${getToneLabel(lead.tone)}</span>`}
                   </div>
-                  <button onclick="deleteArticle('${lead.id}')" title="Eliminar noticia" class="no-print text-stone-400 hover:text-red-800 transition cursor-pointer">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
+                  <div class="no-print flex items-center gap-2">
+                    <button onclick="shareArticleWhatsApp('${lead.id}')" title="Compartir por WhatsApp" class="text-emerald-800 hover:text-emerald-600 transition cursor-pointer">
+                      <i data-lucide="share-2" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="deleteArticle('${lead.id}')" title="Eliminar noticia" class="text-stone-400 hover:text-red-800 transition cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
                 </div>
 
-                ${buildSpeakableWrapper(
-                  `<h2 onclick="openArticleView('${lead.id}')"
-                    class="headline-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 leading-tight mb-3 hover:text-red-900 transition cursor-pointer pr-14">
-                    ${escapeHtml(lead.headline)}
-                  </h2>`,
-                  lead.headline
-                )}
+                <h2 onclick="openArticleView('${lead.id}')"
+                  class="headline-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 leading-tight mb-3 hover:text-red-900 transition cursor-pointer">
+                  ${escapeHtml(lead.headline)}
+                </h2>
 
-                ${lead.subheadline ? buildSpeakableWrapper(
-                  `<p class="text-sm sm:text-base text-stone-700 leading-relaxed mb-4 pr-12">
+                ${lead.subheadline ? `
+                  <p class="text-sm sm:text-base text-stone-700 leading-relaxed mb-4">
                     ${escapeHtml(lead.subheadline)}
-                  </p>`,
-                  lead.subheadline
-                ) : ''}
+                  </p>
+                ` : ''}
 
-                ${buildSpeakableWrapper(
-                  `<p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-4 pr-12">
-                    ${renderParagraphWithKeywords(lead.body[0] || '', lead.vocabulary)}
-                  </p>`,
-                  lead.body[0] || ''
-                )}
+                <p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-4">
+                  ${renderParagraphWithKeywords(lead.body[0] || '', lead.vocabulary)}
+                </p>
               </div>
 
               <div class="pt-4 border-t border-stone-300 flex flex-wrap items-center justify-between gap-3">
@@ -2573,11 +2680,18 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                   <span class="font-bold text-stone-900 block">${escapeHtml(lead.author)}</span>
                   <span>${escapeHtml(lead.date)}</span>
                 </div>
-                <button onclick="openArticleView('${lead.id}')"
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
-                  <span>Leer artículo</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </button>
+                <div class="flex items-center gap-2">
+                  <button onclick="shareArticleWhatsApp('${lead.id}')"
+                    class="no-print inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                    <span>WhatsApp</span>
+                  </button>
+                  <button onclick="openArticleView('${lead.id}')"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                    <span>Leer artículo</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -2615,25 +2729,24 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                 <div class="p-4">
                   <div class="flex items-center justify-between gap-2 mb-2">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-red-900 truncate">${escapeHtml(art.category)}</span>
-                    <button onclick="deleteArticle('${art.id}')" title="Eliminar noticia" class="no-print text-stone-400 hover:text-red-800 transition cursor-pointer shrink-0">
-                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    </button>
+                    <div class="no-print flex items-center gap-2 shrink-0">
+                      <button onclick="shareArticleWhatsApp('${art.id}')" title="Compartir por WhatsApp" class="text-emerald-800 hover:text-emerald-600 transition cursor-pointer">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button onclick="deleteArticle('${art.id}')" title="Eliminar noticia" class="text-stone-400 hover:text-red-800 transition cursor-pointer">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
                   </div>
 
-                  ${buildSpeakableWrapper(
-                    `<h4 onclick="openArticleView('${art.id}')"
-                      class="headline-serif text-lg font-bold text-stone-900 leading-snug mb-2 hover:text-red-900 cursor-pointer transition pr-12">
-                      ${escapeHtml(art.headline)}
-                    </h4>`,
-                    art.headline
-                  )}
+                  <h4 onclick="openArticleView('${art.id}')"
+                    class="headline-serif text-lg font-bold text-stone-900 leading-snug mb-2 hover:text-red-900 cursor-pointer transition">
+                    ${escapeHtml(art.headline)}
+                  </h4>
 
-                  ${buildSpeakableWrapper(
-                    `<p class="body-serif text-xs sm:text-sm text-stone-700 leading-relaxed line-clamp-3 pr-10">
-                      ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
-                    </p>`,
-                    art.body[0] || ''
-                  )}
+                  <p class="body-serif text-xs sm:text-sm text-stone-700 leading-relaxed line-clamp-3">
+                    ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
+                  </p>
                 </div>
               </div>
 
@@ -2684,7 +2797,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     function closeArticleView() {
       if (!activeReaderArticleId) return;
       activeReaderArticleId = null;
-      stopChunkSpeech();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
       renderNewspaper();
     }
 
@@ -2707,6 +2820,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
       const newUrl = inputEl.value.trim();
       art.imageUrl = newUrl;
+      art.shortShareUrl = null;
       if (bwEl) {
         art.vintageFilter = bwEl.checked;
       }
@@ -2729,222 +2843,8 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
     function renderFocusedArticleView(container, art) {
       const otherArticles = articles.filter(a => a.id !== art.id);
-      const isModern = currentLayout === 'modern';
-      const useVintagePhoto = !isModern && art.vintageFilter;
+      const useVintagePhoto = currentLayout === 'classic' && art.vintageFilter;
 
-      // Shared image editor drawer (same controls, softer shell in modern)
-      const imageEditorDrawer = `
-        <div id="reader-image-editor-drawer" class="no-print hidden mt-2 ${isModern ? 'bg-slate-50 border border-slate-200 rounded-xl' : 'bg-[#faf7f0] border border-stone-400 rounded'} p-3 shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="reader-edit-image-url" class="text-[11px] font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-              <i data-lucide="link" class="w-3 h-3 text-red-900"></i>
-              <span>URL de la imagen</span>
-            </label>
-            <button type="button" onclick="toggleReaderImageDrawer()" class="text-stone-500 hover:text-stone-900 cursor-pointer" title="Cerrar">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input type="url" id="reader-edit-image-url" value="${escapeHtml(art.imageUrl || '')}"
-              placeholder="Pegá la nueva URL de imagen (https://...)"
-              class="flex-1 px-2.5 py-1.5 ${isModern ? 'rounded-lg border-slate-300' : 'rounded border-stone-400'} border bg-white text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-stone-800" />
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="updateArticleImageFromReader('${art.id}')"
-                class="px-3 py-1.5 ${isModern ? 'rounded-lg' : 'rounded'} bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
-                Aplicar
-              </button>
-              ${art.imageUrl ? `
-                <button type="button" onclick="clearArticleImageFromReader('${art.id}')"
-                  class="px-2.5 py-1.5 ${isModern ? 'rounded-lg border-slate-300' : 'rounded border-stone-400'} border bg-white hover:bg-red-50 text-red-800 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
-                  Quitar
-                </button>
-              ` : ''}
-            </div>
-          </div>
-          <label class="inline-flex items-center gap-1.5 text-[11px] text-stone-700 cursor-pointer select-none">
-            <input type="checkbox" id="reader-edit-image-bw" ${art.vintageFilter ? 'checked' : ''}
-              onchange="updateArticleImageFromReader('${art.id}')"
-              class="rounded border-stone-400 text-stone-900 focus:ring-stone-800">
-            <span>Filtro B/N Prensa (en modo Clásico)</span>
-          </label>
-        </div>
-      `;
-
-      if (isModern) {
-        let html = `
-          <!-- Modern reader toolbar -->
-          <div class="no-print mb-6 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-            <button onclick="closeArticleView()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-sm">
-              <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-amber-300"></i>
-              <span>Volver a Primera Plana</span>
-            </button>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="inline-flex items-center bg-white border border-slate-200 rounded-full overflow-hidden shadow-sm" title="Tamaño de letra">
-                <button onclick="changeReaderFontSize(-0.1)" class="px-2.5 py-1.5 hover:bg-slate-100 text-xs font-bold text-stone-800 cursor-pointer">A-</button>
-                <span class="px-1.5 text-[10px] font-semibold text-stone-500 border-x border-slate-200">Texto</span>
-                <button onclick="changeReaderFontSize(0.1)" class="px-2.5 py-1.5 hover:bg-slate-100 text-xs font-bold text-stone-800 cursor-pointer">A+</button>
-              </div>
-              <button onclick="speakCurrentArticle()" id="btn-speak-article"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-stone-900 text-xs font-semibold transition cursor-pointer shadow-sm">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-red-900"></i>
-                <span>Listen (EN)</span>
-              </button>
-              <button onclick="exportSingleArticle('${art.id}')"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-stone-900 text-xs font-semibold transition cursor-pointer shadow-sm">
-                <i data-lucide="download" class="w-3.5 h-3.5 text-stone-800"></i>
-                <span>Guardar Noticia</span>
-              </button>
-              <button onclick="shareArticleWhatsApp('${art.id}')"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition cursor-pointer shadow-sm"
-                title="Compartir en WhatsApp con miniatura">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                <span>WhatsApp</span>
-              </button>
-              <button onclick="copyArticleShareLink('${art.id}')"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-stone-900 text-xs font-semibold transition cursor-pointer shadow-sm"
-                title="Copiar link con vista previa">
-                <i data-lucide="share-2" class="w-3.5 h-3.5 text-stone-800"></i>
-                <span>Copiar link</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
-            <!-- Main modern article card -->
-            <article class="lg:col-span-8 rounded-2xl border border-slate-200 bg-[#f9f6f0] shadow-sm overflow-hidden">
-              <div class="p-5 sm:p-7">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="px-2.5 py-1 rounded-full bg-red-900 text-amber-50 text-[10px] font-bold uppercase tracking-wider">${escapeHtml(art.category)}</span>
-                    <span class="px-2.5 py-1 rounded-full bg-stone-900 text-amber-200 text-[10px] font-bold uppercase tracking-wider">Level ${escapeHtml(art.level)}</span>
-                    <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-stone-700 text-[10px] font-bold uppercase tracking-wider">
-                      ${escapeHtml(getToneLabel(art.tone))}
-                    </span>
-                    <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-stone-600 text-[10px] font-semibold uppercase tracking-wider">
-                      ${escapeHtml(getModeLabel(art.mode))}
-                    </span>
-                  </div>
-                  <button onclick="deleteArticle('${art.id}')" title="Eliminar noticia" class="no-print text-stone-400 hover:text-red-800 transition cursor-pointer p-1 rounded-full hover:bg-red-50">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
-                </div>
-
-                ${buildSpeakableWrapper(
-                  `<h2 class="headline-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-stone-900 leading-[1.12] tracking-tight mb-3 pr-16">
-                    ${escapeHtml(art.headline)}
-                  </h2>`,
-                  art.headline
-                )}
-
-                ${art.subheadline ? buildSpeakableWrapper(
-                  `<p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-4 pr-14">
-                    ${escapeHtml(art.subheadline)}
-                  </p>`,
-                  art.subheadline
-                ) : ''}
-
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 pb-4 mb-5 border-b border-slate-200">
-                  <span class="font-semibold text-stone-800">${escapeHtml(art.author)}</span>
-                  <span>${escapeHtml(art.date)}</span>
-                </div>
-
-                <div class="mb-6">
-                  ${art.imageUrl ? `
-                    <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
-                      <div class="overflow-hidden max-h-[440px]">
-                        <img src="${escapeHtml(art.imageUrl)}" alt="${escapeHtml(art.headline)}"
-                          class="w-full max-h-[440px] object-cover newspaper-photo-color transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
-                      </div>
-                      <figcaption class="text-xs text-stone-600 px-3.5 py-2.5 bg-white/90 backdrop-blur-sm flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
-                        <span class="italic">${escapeHtml(art.imageCaption || '')}</span>
-                        <button type="button" onclick="toggleReaderImageDrawer()"
-                          class="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-stone-800 not-italic text-[11px] font-semibold transition cursor-pointer">
-                          <i data-lucide="image" class="w-3 h-3 text-red-900"></i>
-                          <span>Cambiar imagen</span>
-                        </button>
-                      </figcaption>
-                    </figure>
-                  ` : `
-                    <div class="no-print flex justify-end">
-                      <button type="button" onclick="toggleReaderImageDrawer()"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-stone-800 text-xs font-semibold transition cursor-pointer shadow-sm">
-                        <i data-lucide="image-plus" class="w-3.5 h-3.5 text-red-900"></i>
-                        <span>Agregar imagen</span>
-                      </button>
-                    </div>
-                  `}
-                  ${imageEditorDrawer}
-                </div>
-
-                <div id="reader-article-body" style="font-size: ${currentFontSize}rem;"
-                  class="body-serif text-stone-900 leading-relaxed space-y-4">
-                  ${art.body.map((para, idx) => buildSpeakableWrapper(
-                    `<p class="${idx === 0 ? 'drop-cap' : ''} pr-14">
-                      ${renderParagraphWithKeywords(para, art.vocabulary)}
-                    </p>`,
-                    para
-                  )).join('')}
-                </div>
-
-                <div class="no-print mt-8 pt-5 border-t border-slate-200 flex items-center justify-between">
-                  <button onclick="closeArticleView()"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
-                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <span>Volver a Primera Plana</span>
-                  </button>
-                  <span class="text-xs text-stone-400">Fin de la nota</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Modern sidebar cards -->
-            <aside class="lg:col-span-4 space-y-3">
-              <div class="flex items-center justify-between px-1 mb-1">
-                <h3 class="headline-serif font-bold text-sm text-stone-900 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-red-900 inline-block"></span>
-                  <span>Otras Noticias</span>
-                </h3>
-                <button onclick="closeArticleView()" class="no-print text-[11px] font-bold text-red-900 hover:underline cursor-pointer">
-                  Portada
-                </button>
-              </div>
-
-              ${otherArticles.length > 0 ? otherArticles.map((other) => `
-                <article onclick="openArticleView('${other.id}')"
-                  class="group cursor-pointer rounded-xl border border-slate-200 bg-[#f9f6f0] overflow-hidden hover:shadow-md hover:border-slate-300 transition-all duration-300 hover:-translate-y-0.5">
-                  <div class="flex gap-0 items-stretch">
-                    ${other.imageUrl ? `
-                      <div class="w-24 sm:w-28 shrink-0 overflow-hidden bg-slate-200">
-                        <img src="${escapeHtml(other.imageUrl)}" alt="${escapeHtml(other.headline)}"
-                          onerror="this.parentElement.style.display='none'"
-                          class="w-full h-full min-h-[88px] object-cover newspaper-photo-color transition-transform duration-500 group-hover:scale-110" />
-                      </div>
-                    ` : ''}
-                    <div class="min-w-0 flex-1 p-3 flex flex-col justify-center">
-                      <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1">
-                        <span class="text-red-900 truncate">${escapeHtml(other.category)}</span>
-                        <span>•</span>
-                        <span class="text-stone-800 shrink-0">Lvl ${escapeHtml(other.level)}</span>
-                      </div>
-                      <h4 class="headline-serif text-sm font-bold text-stone-900 leading-snug group-hover:text-red-900 transition line-clamp-3">
-                        ${escapeHtml(other.headline)}
-                      </h4>
-                    </div>
-                  </div>
-                </article>
-              `).join('') : `
-                <p class="text-xs text-stone-500 italic px-1">No hay otras noticias cargadas en esta edición.</p>
-              `}
-            </aside>
-          </div>
-        `;
-        container.innerHTML = html;
-        return;
-      }
-
-      // -------- Classic focused view (broadsheet) --------
       let html = `
         <!-- Top Return & Editorial Reader Controls Bar -->
         <div class="no-print mb-6 bg-[#efe9dc] border border-stone-400 rounded p-3 flex flex-wrap items-center justify-between gap-3">
@@ -2955,38 +2855,46 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           </button>
 
           <div class="flex flex-wrap items-center gap-2">
+            <!-- Share WhatsApp & Copy Short Link -->
+            <button onclick="shareArticleWhatsApp('${art.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span>Compartir WhatsApp</span>
+            </button>
+
+            <button onclick="copyArticleShareLink('${art.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="link" class="w-3.5 h-3.5 text-stone-800"></i>
+              <span>Copiar Link</span>
+            </button>
+
+            <!-- Font Size Controls -->
             <div class="inline-flex items-center bg-white border border-stone-400 rounded overflow-hidden" title="Tamaño de letra">
               <button onclick="changeReaderFontSize(-0.1)" class="px-2.5 py-1 hover:bg-stone-200 text-xs font-bold text-stone-800 cursor-pointer">A-</button>
               <span class="px-1.5 text-[10px] font-semibold text-stone-500 border-x border-stone-300">Texto</span>
               <button onclick="changeReaderFontSize(0.1)" class="px-2.5 py-1 hover:bg-stone-200 text-xs font-bold text-stone-800 cursor-pointer">A+</button>
             </div>
+
+            <!-- Read Aloud Button -->
             <button onclick="speakCurrentArticle()" id="btn-speak-article"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer">
               <i data-lucide="volume-2" class="w-3.5 h-3.5 text-red-900"></i>
               <span>Listen (EN)</span>
             </button>
+
+            <!-- Save Single Article -->
             <button onclick="exportSingleArticle('${art.id}')"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer">
               <i data-lucide="download" class="w-3.5 h-3.5 text-stone-800"></i>
               <span>Guardar Noticia</span>
             </button>
-            <button onclick="shareArticleWhatsApp('${art.id}')"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-emerald-800 hover:bg-emerald-700 text-amber-50 text-xs font-semibold transition cursor-pointer"
-              title="Compartir en WhatsApp con miniatura">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-              <span>WhatsApp</span>
-            </button>
-            <button onclick="copyArticleShareLink('${art.id}')"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer"
-              title="Copiar link con vista previa">
-              <i data-lucide="share-2" class="w-3.5 h-3.5 text-stone-800"></i>
-              <span>Copiar link</span>
-            </button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          <!-- MAIN FOCUSED ARTICLE (8 cols on desktop) -->
           <article class="lg:col-span-8 lg:border-r lg:border-stone-400 lg:pr-8">
+            <!-- Editorial Tags Row -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="stamp-badge text-[10px] px-2 py-0.5 text-red-900">${escapeHtml(art.category)}</span>
@@ -3003,25 +2911,22 @@ If adapting a real news URL and no custom image URL was provided by the user, at
               </button>
             </div>
 
-            ${buildSpeakableWrapper(
-              `<h2 class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3 pr-16">
-                ${escapeHtml(art.headline)}
-              </h2>`,
-              art.headline
-            )}
+            <h2 class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3">
+              ${escapeHtml(art.headline)}
+            </h2>
 
-            ${art.subheadline ? buildSpeakableWrapper(
-              `<p class="headline-serif italic text-lg sm:text-xl text-stone-700 leading-snug mb-4 pr-14">
+            ${art.subheadline ? `
+              <p class="headline-serif italic text-lg sm:text-xl text-stone-700 leading-snug mb-4">
                 ${escapeHtml(art.subheadline)}
-              </p>`,
-              art.subheadline
-            ) : ''}
+              </p>
+            ` : ''}
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 pb-3 mb-5 border-b border-stone-400">
               <span class="font-bold uppercase tracking-wider text-stone-900">${escapeHtml(art.author)}</span>
               <span>${escapeHtml(art.date)}</span>
             </div>
 
+            <!-- Article Photo + Discrete Dropdown Trigger to Change/Add Image -->
             <div class="mb-6">
               ${art.imageUrl ? `
                 <figure class="bg-[#efe9dc] p-2.5 border border-stone-400">
@@ -3045,19 +2950,55 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                   </button>
                 </div>
               `}
-              ${imageEditorDrawer}
+
+              <!-- Collapsible Dropdown Drawer for Image URL Editing -->
+              <div id="reader-image-editor-drawer" class="no-print hidden mt-2 bg-[#faf7f0] border border-stone-400 rounded p-3 shadow-sm space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="reader-edit-image-url" class="text-[11px] font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
+                    <i data-lucide="link" class="w-3 h-3 text-red-900"></i>
+                    <span>URL de la imagen</span>
+                  </label>
+                  <button type="button" onclick="toggleReaderImageDrawer()" class="text-stone-500 hover:text-stone-900 cursor-pointer" title="Cerrar">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="url" id="reader-edit-image-url" value="${escapeHtml(art.imageUrl || '')}"
+                    placeholder="Pegá la nueva URL de imagen (https://...)"
+                    class="flex-1 px-2.5 py-1.5 rounded border border-stone-400 bg-white text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-stone-800" />
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="updateArticleImageFromReader('${art.id}')"
+                      class="px-3 py-1.5 rounded bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+                      Aplicar
+                    </button>
+                    ${art.imageUrl ? `
+                      <button type="button" onclick="clearArticleImageFromReader('${art.id}')"
+                        class="px-2.5 py-1.5 rounded border border-stone-400 bg-white hover:bg-red-50 text-red-800 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+                        Quitar
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-stone-700 cursor-pointer select-none">
+                  <input type="checkbox" id="reader-edit-image-bw" ${art.vintageFilter ? 'checked' : ''}
+                    onchange="updateArticleImageFromReader('${art.id}')"
+                    class="rounded border-stone-400 text-stone-900 focus:ring-stone-800">
+                  <span>Filtro B/N Prensa (en modo Clásico)</span>
+                </label>
+              </div>
             </div>
 
+            <!-- Full Article Body -->
             <div id="reader-article-body" style="font-size: ${currentFontSize}rem;"
               class="body-serif text-stone-900 leading-relaxed space-y-4">
-              ${art.body.map((para, idx) => buildSpeakableWrapper(
-                `<p class="${idx === 0 ? 'drop-cap' : ''} pr-14">
+              ${art.body.map((para, idx) => `
+                <p class="${idx === 0 ? 'drop-cap' : ''}">
                   ${renderParagraphWithKeywords(para, art.vocabulary)}
-                </p>`,
-                para
-              )).join('')}
+                </p>
+              `).join('')}
             </div>
 
+            <!-- Bottom Return Button -->
             <div class="no-print mt-8 pt-4 border-t border-stone-400 flex items-center justify-between">
               <button onclick="closeArticleView()"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
@@ -3068,6 +3009,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
             </div>
           </article>
 
+          <!-- RIGHT COMPACT SIDEBAR: OTHER ARTICLES (4 cols on desktop) -->
           <aside class="lg:col-span-4 space-y-4">
             <div class="border-b-2 border-stone-900 pb-1.5 flex items-center justify-between">
               <h3 class="headline-serif font-bold text-sm uppercase tracking-widest text-stone-900">Otras Noticias</h3>
@@ -3082,7 +3024,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                 ${other.imageUrl ? `
                   <img src="${escapeHtml(other.imageUrl)}" alt="${escapeHtml(other.headline)}"
                     onerror="this.style.display='none'"
-                    class="w-20 h-16 object-cover shrink-0 border border-stone-400 ${(other.vintageFilter) ? 'newspaper-photo' : 'newspaper-photo-color'}" />
+                    class="w-20 h-16 object-cover shrink-0 border border-stone-400 ${(currentLayout === 'classic' && other.vintageFilter) ? 'newspaper-photo' : 'newspaper-photo-color'}" />
                 ` : ''}
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-0.5">
@@ -3113,124 +3055,6 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       }
     }
 
-    // -------------------------------------------------------------------------
-    // Per-chunk TTS (paragraph / title hover buttons)
-    // -------------------------------------------------------------------------
-    let activeSpeakBlockEl = null;
-    let activeChunkUtterance = null;
-
-    function clearSpeakingUi() {
-      document.querySelectorAll('.speakable-block.is-speaking').forEach(el => {
-        el.classList.remove('is-speaking');
-      });
-      activeSpeakBlockEl = null;
-      activeChunkUtterance = null;
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function stopChunkSpeech() {
-      if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-      }
-      clearSpeakingUi();
-    }
-
-    function getSpeakRateForLevel(level) {
-      return (level === 'A1' || level === 'A2') ? 0.85 : 0.96;
-    }
-
-    function speakTextChunk(plainText, triggerBtn) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Tu navegador no soporta lectura en voz alta.');
-        return;
-      }
-
-      const block = triggerBtn ? triggerBtn.closest('.speakable-block') : null;
-      const text = (plainText || '').trim();
-      if (!text) return;
-
-      // If this same block is already speaking → stop
-      if (block && block.classList.contains('is-speaking') && window.speechSynthesis.speaking) {
-        stopChunkSpeech();
-        showToast('Lectura detenida.');
-        return;
-      }
-
-      // Cancel any ongoing speech (full article or another chunk)
-      window.speechSynthesis.cancel();
-      clearSpeakingUi();
-
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US';
-
-      // Prefer rate from nearest article level badge if available
-      let rate = 0.96;
-      const levelBadge = block
-        ? block.closest('article')?.querySelector('[class*="Level"], .stamp-badge')
-        : null;
-      // Fallback: use filter or default
-      const art = activeReaderArticleId
-        ? articles.find(a => a.id === activeReaderArticleId)
-        : null;
-      if (art) rate = getSpeakRateForLevel(art.level);
-      utterance.rate = rate;
-
-      activeChunkUtterance = utterance;
-      if (block) {
-        block.classList.add('is-speaking');
-        activeSpeakBlockEl = block;
-      }
-
-      utterance.onend = () => {
-        if (activeChunkUtterance === utterance) {
-          clearSpeakingUi();
-        }
-      };
-      utterance.onerror = () => {
-        if (activeChunkUtterance === utterance) {
-          clearSpeakingUi();
-        }
-      };
-
-      window.speechSynthesis.speak(utterance);
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function buildSpeakableWrapper(innerHtml, plainText, tagClass = '') {
-      const safeText = escapeHtml(plainText || '');
-      // Use data attribute + encodeURIComponent to avoid quote breakage in attributes
-      const encoded = encodeURIComponent(plainText || '');
-      return `
-        <div class="speakable-block ${tagClass}">
-          <button type="button" class="speak-chunk-btn no-print"
-            data-speak-text="${encoded}"
-            onclick="event.stopPropagation(); toggleSpeakChunk(this)"
-            title="Escuchar este texto">
-            <span class="speak-label-play inline-flex items-center gap-1">
-              <i data-lucide="volume-2" class="w-3 h-3"></i>
-              <span>Escuchar</span>
-            </span>
-            <span class="speak-label-stop inline-flex items-center gap-1">
-              <i data-lucide="square" class="w-3 h-3"></i>
-              <span>Detener</span>
-            </span>
-          </button>
-          ${innerHtml}
-        </div>
-      `;
-    }
-
-    function toggleSpeakChunk(btn) {
-      const encoded = btn.getAttribute('data-speak-text') || '';
-      let text = '';
-      try {
-        text = decodeURIComponent(encoded);
-      } catch (e) {
-        text = encoded;
-      }
-      speakTextChunk(text, btn);
-    }
-
     function speakCurrentArticle() {
       if (!('speechSynthesis' in window)) {
         showToast('Tu navegador no soporta lectura en voz alta.');
@@ -3239,7 +3063,6 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
       if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
-        clearSpeakingUi();
         showToast('Lectura detenida.');
         return;
       }
@@ -3247,14 +3070,10 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       const art = articles.find(a => a.id === activeReaderArticleId);
       if (!art) return;
 
-      clearSpeakingUi();
       const fullText = `${art.headline}. ${art.subheadline || ''}. ${art.body.join(' ')}`;
       const utterance = new SpeechSynthesisUtterance(fullText);
       utterance.lang = 'en-US';
-      utterance.rate = getSpeakRateForLevel(art.level);
-
-      utterance.onend = () => clearSpeakingUi();
-      utterance.onerror = () => clearSpeakingUi();
+      utterance.rate = art.level === 'A1' || art.level === 'A2' ? 0.85 : 0.96;
 
       window.speechSynthesis.speak(utterance);
       showToast('Leyendo noticia en inglés...');

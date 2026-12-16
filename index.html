@@ -348,10 +348,18 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-stone-800">
           <span class="w-2 h-2 rounded-full bg-red-800 animate-pulse"></span>
-          Edición Interactiva IA
+          Edición Diaria Global
         </span>
         <span class="hidden sm:inline text-stone-400">|</span>
-        <span class="text-stone-600">Lectura en Inglés + Generador de Prompts & Noticias</span>
+        <!-- 7-Day Edition Archive Selector -->
+        <div class="inline-flex items-center gap-1.5">
+          <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-red-900"></i>
+          <label for="edition-archive-select" class="font-semibold text-stone-800">Hemeroteca (7 días):</label>
+          <select id="edition-archive-select" onchange="selectArchiveEdition(this.value)"
+            class="px-2 py-1 rounded border border-stone-400 bg-[#f9f6f0] text-stone-900 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-stone-800 cursor-pointer">
+            <option value="">Edición de Hoy</option>
+          </select>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -380,11 +388,6 @@
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-stone-900 text-amber-50 hover:bg-stone-800 font-semibold transition shadow-sm cursor-pointer">
           <i data-lucide="feather" class="w-3.5 h-3.5 text-amber-300"></i>
           <span>La Redacción (Crear Noticia)</span>
-        </button>
-        <button onclick="generateDailyFakeFeed(true)" id="btn-refresh-daily" title="Generar una nueva edición de noticias falsas para hoy"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-stone-400 bg-[#f9f6f0] hover:bg-stone-200 text-stone-800 font-semibold transition cursor-pointer">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-red-900"></i>
-          <span class="hidden sm:inline">Nueva Edición de Hoy</span>
         </button>
       </div>
     </div>
@@ -683,14 +686,14 @@
         </div>
 
         <div class="flex items-center justify-center">
-          <span class="px-3 py-0.5 border border-stone-800 text-[11px] font-bold uppercase tracking-widest bg-[#efe9dc]">
+          <span id="edition-badge-label" class="px-3 py-0.5 border border-stone-800 text-[11px] font-bold uppercase tracking-widest bg-[#efe9dc]">
             English Learning & Satire Edition
           </span>
         </div>
 
         <div class="md:text-right font-medium">
           <span id="current-newspaper-date" class="uppercase tracking-wider font-bold text-stone-900"></span>
-          <span class="block text-[11px] text-stone-600">Price: 0.00 Tokens • Worldwide Digital Print</span>
+          <span class="block text-[11px] text-stone-600">Price: 0.00 Tokens • Global Daily Print</span>
         </div>
       </div>
 
@@ -720,6 +723,17 @@
       <div class="double-rule"></div>
     </header>
 
+    <!-- ARCHIVE BANNER (Shown when viewing one of the past 7 days) -->
+    <div id="archive-viewing-banner" class="hidden no-print mb-6 bg-amber-950 text-amber-50 px-4 py-2.5 rounded border border-amber-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <i data-lucide="archive" class="w-4 h-4 text-amber-300 shrink-0"></i>
+        <span>Estás leyendo una edición archivada de la hemeroteca: <strong id="archive-banner-date"></strong></span>
+      </div>
+      <button onclick="selectArchiveEdition('')" class="px-2.5 py-1 rounded bg-amber-200 text-stone-950 font-bold hover:bg-white transition cursor-pointer">
+        Volver a la Edición de Hoy
+      </button>
+    </div>
+
     <!-- MAIN NEWSPAPER CONTENT GRID -->
     <main id="newspaper-main-grid">
       <!-- Populated dynamically by JavaScript -->
@@ -729,7 +743,7 @@
     <footer class="mt-10 pt-4 border-t-2 border-stone-900 text-center text-xs text-stone-600 space-y-1">
       <div class="double-rule mb-3"></div>
       <p class="headline-serif font-bold text-sm text-stone-900 uppercase tracking-widest">The Daily Slop</p>
-      <p>Printed entirely with synthetic ink and probabilistic algorithms. Designed for interactive English reading practice.</p>
+      <p>Printed daily at 00:00 (UTC-3) with synthetic ink and probabilistic algorithms. 7-Day Rolling Archive included.</p>
       <p class="text-[11px] text-stone-500">Consejo: Usá "La Redacción" arriba para generar noticias a tu medida o pegar links reales para leerlos en tu nivel de inglés.</p>
     </footer>
   </div>
@@ -760,7 +774,7 @@
 
   <script>
     // =========================================================================
-    // 1. INITIAL CURATED ARTICLES (SEED DATA FOR THE DAILY SLOP)
+    // 1. INITIAL FALLBACK ARTICLES (OFFLINE / LOCAL PREVIEW SEED)
     // =========================================================================
     const DEFAULT_ARTICLES = [
       {
@@ -772,7 +786,7 @@
         headline: 'Local Man Discovers He Has Been Arguing With Three Different Chatbots for Six Months',
         subheadline: 'Exhausted software consultant finally realizes his most passionate online rivals were running on the same server rack in Ohio.',
         author: 'By Juan Carlos Gemini, Senior Digital Correspondent',
-        date: 'December 14, 2026',
+        date: 'December 16, 2026',
         imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
         imageCaption: 'Server racks suspected of orchestrating 4,200 heated replies about sourdough bread.',
         vintageFilter: true,
@@ -800,7 +814,7 @@
         headline: 'Global Transit Hubs Adopt Silent Boarding Protocols to Reduce Terminal Stress',
         subheadline: 'Major airports across Europe and Asia replace constant loudspeaker announcements with synchronized mobile alerts and visual boards.',
         author: 'By Roberto "Tokens" Gemini, Aviation & Infrastructure Desk',
-        date: 'December 14, 2026',
+        date: 'December 16, 2026',
         imageUrl: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80',
         imageCaption: 'Passengers wait calmly inside a newly designated quiet concourse.',
         vintageFilter: true,
@@ -826,7 +840,7 @@
         headline: 'Orange Cat Wins Town Council Seat After Voters Mistake His Photo for a Reform Candidate',
         subheadline: 'Mayor Barnaby refuses to give speeches, sleeps through budget meetings, and currently holds an 84% approval rating.',
         author: 'By Graciela Alucinación-Gemini, Municipal Reporter',
-        date: 'December 14, 2026',
+        date: 'December 16, 2026',
         imageUrl: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80',
         imageCaption: 'Councilman Barnaby reviewing fiscal policy from a sunny windowsill.',
         vintageFilter: true,
@@ -852,7 +866,7 @@
         headline: 'Deep-Sea Researchers Record Bioluminescent Squid Communicating Through Rapid Skin Patterns',
         subheadline: 'High-sensitivity cameras reveal complex chromatic grammar at depths exceeding 1,000 meters.',
         author: 'By Héctor Prompt-Gemini, Marine Biology Desk',
-        date: 'December 14, 2026',
+        date: 'December 16, 2026',
         imageUrl: 'https://images.unsplash.com/photo-1545671913-b89ac1b4ac10?auto=format&fit=crop&w=900&q=80',
         imageCaption: 'Deep-water cephalopod illuminated during an autonomous submersible dive.',
         vintageFilter: true,
@@ -872,26 +886,28 @@
     ];
 
     // =========================================================================
-    // 2. APPLICATION STATE, PREFERENCES & STORAGE
+    // 2. APPLICATION STATE, PREFERENCES & GLOBAL EDITION LOADER
     // =========================================================================
-    const STORAGE_KEY = 'the_daily_slop_articles_v1';
-    const DAILY_DATE_KEY = 'the_daily_slop_edition_date_v1';
+    const CUSTOM_ARTICLES_KEY = 'the_daily_slop_custom_articles_v2';
     const PREFS_KEY = 'the_daily_slop_prefs_v1';
     let articles = [];
+    let archiveList = [];
+    let todayEditionIso = '';
+    let selectedEditionIso = '';
     let currentMode = 'fake';
     let currentLevelFilter = 'ALL';
     let currentFontSize = 1.05; // rem
     let activeReaderArticleId = null;
     let currentLayout = 'classic'; // 'classic' | 'modern'
     let isDarkMode = false;
-    let isGeneratingDailyFeed = false;
 
-    function getTodayIsoDate() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+    function isHostedOnVercel() {
+      return (
+        window.location.protocol.startsWith('http') &&
+        !window.location.hostname.includes('googleusercontent.com') &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1'
+      );
     }
 
     function loadPreferences() {
@@ -967,192 +983,123 @@
       applyPreferences();
     }
 
-    function loadArticles() {
-      const todayIso = getTodayIsoDate();
-      let savedDate = null;
+    function getCustomUserArticles() {
       try {
-        savedDate = localStorage.getItem(DAILY_DATE_KEY);
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            articles = parsed;
-            if (savedDate !== todayIso) {
-              setTimeout(() => generateDailyFakeFeed(false), 450);
-            }
-            return;
-          }
-        }
-      } catch (e) {
-        // Fallback to defaults if storage fails
-      }
-
-      articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
-      saveArticles();
-      if (savedDate !== todayIso) {
-        setTimeout(() => generateDailyFakeFeed(false), 450);
+        const raw = localStorage.getItem(CUSTOM_ARTICLES_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
       }
     }
 
-    function saveArticles() {
+    function saveCustomUserArticles(customList) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
-      } catch (e) {
+        localStorage.setItem(CUSTOM_ARTICLES_KEY, JSON.stringify(customList));
+      } catch {
         // Ignore storage quota errors
       }
     }
 
-    function rotateOfflineDailyFallback(todayIso, todayFormatted) {
-      const rotated = articles.length > 1
-        ? [...articles.slice(1), articles[0]]
-        : JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
-      rotated.forEach((art, idx) => {
-        if (idx === 0) art.date = todayFormatted;
-      });
-      articles = rotated;
-      saveArticles();
-      try {
-        localStorage.setItem(DAILY_DATE_KEY, todayIso);
-      } catch (e) {}
-      renderNewspaper();
+    function saveArticles() {
+      // Persist only user-created articles locally so global daily editions stay clean and synchronized
+      const customOnly = articles.filter((a) => String(a.id || '').startsWith('art-custom-'));
+      saveCustomUserArticles(customOnly);
     }
 
-    async function generateDailyFakeFeed(isManual = false) {
-      if (isGeneratingDailyFeed) return;
-      isGeneratingDailyFeed = true;
+    function renderArchiveDropdown() {
+      const select = document.getElementById('edition-archive-select');
+      if (!select) return;
 
-      const btn = document.getElementById('btn-refresh-daily');
-      const originalBtnHtml = btn ? btn.innerHTML : '';
-      if (btn) {
-        btn.disabled = true;
-        btn.classList.add('opacity-70', 'cursor-not-allowed');
-        btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin text-red-900"></i><span class="hidden sm:inline">Imprimiendo...</span>`;
+      if (!Array.isArray(archiveList) || archiveList.length === 0) {
+        select.innerHTML = `<option value="">Edición de Hoy</option>`;
+        return;
+      }
+
+      select.innerHTML = archiveList.map((entry) => {
+        const isToday = entry.date === todayEditionIso;
+        const label = isToday
+          ? `Hoy — ${entry.readableDate}`
+          : `${entry.readableDate}`;
+        const selectedAttr = (selectedEditionIso || todayEditionIso) === entry.date ? 'selected' : '';
+        return `<option value="${escapeHtml(entry.date)}" ${selectedAttr}>${escapeHtml(label)}</option>`;
+      }).join('');
+    }
+
+    function updateArchiveBanner(isToday, readableDate) {
+      const banner = document.getElementById('archive-viewing-banner');
+      const bannerDate = document.getElementById('archive-banner-date');
+      const badgeLabel = document.getElementById('edition-badge-label');
+      const headerDate = document.getElementById('current-newspaper-date');
+
+      if (readableDate && headerDate) {
+        headerDate.textContent = readableDate;
+      }
+
+      if (!banner) return;
+      if (isToday) {
+        banner.classList.add('hidden');
+        if (badgeLabel) badgeLabel.textContent = 'English Learning & Satire Edition';
+      } else {
+        banner.classList.remove('hidden');
+        if (bannerDate) bannerDate.textContent = readableDate || selectedEditionIso;
+        if (badgeLabel) badgeLabel.textContent = 'Hemeroteca • Edición Archivada';
+      }
+    }
+
+    async function loadGlobalEdition(targetDate = '') {
+      const container = document.getElementById('newspaper-main-grid');
+      if (!isHostedOnVercel()) {
+        const custom = getCustomUserArticles();
+        articles = [...custom, ...JSON.parse(JSON.stringify(DEFAULT_ARTICLES))];
+        renderNewspaper();
+        return;
+      }
+
+      if (container) {
+        container.innerHTML = `
+          <div class="py-16 text-center space-y-3">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#efe9dc] border border-stone-400 text-stone-900 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-red-900"></i>
+              <span>Cargando edición impresa del día...</span>
+            </div>
+          </div>
+        `;
         if (window.lucide) lucide.createIcons();
       }
 
-      if (isManual) {
-        showToast('Imprimiendo una nueva edición diaria de noticias falsas...');
-      }
-
-      const todayIso = getTodayIsoDate();
-      const todayFormatted = new Date().toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-
-      const fallbackImages = [
-        'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
-        'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80'
-      ];
-
       try {
-        const apiUrl = getGeminiEndpoint();
-        const seedNonce = `${todayIso}-${Math.floor(Math.random() * 100000)}`;
-        const systemInstruction = `You are the satirical editor-in-chief of "The Daily Slop", an English-learning broadsheet newspaper.
-Generate a brand-new daily front-page edition of 4 completely original, hilarious, satirical/fictional news articles for today (${todayFormatted}, seed ${seedNonce}).
-The 4 articles MUST have CEFR English levels: "B2", "B1", "A2", and "C1" in that order.
-Mix topics (technology, absurd local politics, quirky science, modern work culture, economy).
-For each article, extract 5 to 7 notable words or short expressions appearing verbatim in "body" into "vocabulary" with accurate Spanish translation and clear English definition.`;
+        const query = targetDate ? `?date=${encodeURIComponent(targetDate)}` : '';
+        const res = await fetch(`/api/edition${query}`);
+        if (!res.ok) throw new Error('Failed to load global edition');
 
-        const payload = {
-          contents: [{ parts: [{ text: `Create today's 4 satirical front-page stories for The Daily Slop (${todayFormatted}). Return ONLY valid JSON.` }] }],
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "OBJECT",
-              properties: {
-                articles: {
-                  type: "ARRAY",
-                  items: {
-                    type: "OBJECT",
-                    properties: {
-                      level: { type: "STRING" },
-                      tone: { type: "STRING" },
-                      category: { type: "STRING" },
-                      headline: { type: "STRING" },
-                      subheadline: { type: "STRING" },
-                      imageCaption: { type: "STRING" },
-                      body: { type: "ARRAY", items: { type: "STRING" } },
-                      vocabulary: {
-                        type: "ARRAY",
-                        items: {
-                          type: "OBJECT",
-                          properties: {
-                            word: { type: "STRING" },
-                            translation: { type: "STRING" },
-                            definition: { type: "STRING" }
-                          },
-                          required: ["word", "translation", "definition"]
-                        }
-                      }
-                    },
-                    required: ["level", "category", "headline", "subheadline", "body", "vocabulary"]
-                  }
-                }
-              },
-              required: ["articles"]
-            }
-          }
-        };
+        const data = await res.json();
+        todayEditionIso = data.today || '';
+        selectedEditionIso = data.edition?.date || todayEditionIso;
+        archiveList = Array.isArray(data.archive) ? data.archive : [];
 
-        const result = await fetchGeminiWithBackoff(apiUrl, payload, 2, 900);
-        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error('Empty daily feed response');
+        const globalArticles = Array.isArray(data.edition?.articles) ? data.edition.articles : [];
+        const customArticles = data.isToday ? getCustomUserArticles() : [];
 
-        const cleanedJson = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-        const parsed = JSON.parse(cleanedJson);
-        const items = Array.isArray(parsed.articles) ? parsed.articles : [];
-        if (items.length === 0) throw new Error('No articles in daily feed');
-
-        const levelsOrder = ['B2', 'B1', 'A2', 'C1'];
-        const tonesOrder = ['satirical', 'comic', 'light', 'satirical'];
-
-        const freshEdition = items.slice(0, 4).map((item, idx) => ({
-          id: `art-daily-${Date.now()}-${idx}`,
-          mode: 'fake',
-          tone: ['satirical', 'comic', 'serious', 'light'].includes(item.tone) ? item.tone : tonesOrder[idx % tonesOrder.length],
-          level: ['A1', 'A2', 'B1', 'B2', 'C1'].includes(item.level) ? item.level : levelsOrder[idx % levelsOrder.length],
-          category: (item.category || 'DAILY SATIRE').toUpperCase(),
-          headline: item.headline || 'Breaking Synthetic Headline',
-          subheadline: item.subheadline || '',
-          author: getFunnyAiByline('Gemini', 'Daily Edition Desk'),
-          date: todayFormatted,
-          imageUrl: fallbackImages[idx % fallbackImages.length],
-          imageCaption: item.imageCaption || 'Archival press photograph from The Daily Slop.',
-          vintageFilter: true,
-          body: Array.isArray(item.body) && item.body.length > 0 ? item.body : ['Full dispatch pending.'],
-          vocabulary: Array.isArray(item.vocabulary) ? item.vocabulary : []
-        }));
-
-        articles = freshEdition;
-        saveArticles();
-        try {
-          localStorage.setItem(DAILY_DATE_KEY, todayIso);
-        } catch (e) {}
-
+        articles = [...customArticles, ...globalArticles];
         activeReaderArticleId = null;
-        currentLevelFilter = 'ALL';
-        updateFilterButtons();
+        renderArchiveDropdown();
+        updateArchiveBanner(Boolean(data.isToday), data.edition?.readableDate);
         renderNewspaper();
-        showToast('¡Nueva edición diaria publicada en portada!');
       } catch (err) {
-        rotateOfflineDailyFallback(todayIso, todayFormatted);
-        if (isManual) {
-          showToast('Se rotó la edición del día (sin conexión directa a la IA).');
-        }
-      } finally {
-        isGeneratingDailyFeed = false;
-        if (btn) {
-          btn.disabled = false;
-          btn.classList.remove('opacity-70', 'cursor-not-allowed');
-          btn.innerHTML = originalBtnHtml;
-          if (window.lucide) lucide.createIcons();
-        }
+        const custom = getCustomUserArticles();
+        articles = [...custom, ...JSON.parse(JSON.stringify(DEFAULT_ARTICLES))];
+        renderNewspaper();
       }
+    }
+
+    async function selectArchiveEdition(isoDate) {
+      if (!isoDate || isoDate === todayEditionIso) {
+        await loadGlobalEdition('');
+        return;
+      }
+      await loadGlobalEdition(isoDate);
     }
 
     // =========================================================================
@@ -1168,13 +1115,13 @@ For each article, extract 5 to 7 notable words or short expressions appearing ve
         now.getFullYear(),
         now.getMonth(),
         now.getDate() + 1,
-        0, 0, 2, 0
+        0, 0, 15, 0
       );
-      const msUntilMidnight = Math.max(1000, nextMidnight.getTime() - now.getTime());
+      const msUntilMidnight = Math.max(2000, nextMidnight.getTime() - now.getTime());
 
       midnightRefreshTimer = setTimeout(() => {
         setFormattedDate();
-        generateDailyFakeFeed(false);
+        loadGlobalEdition('');
         scheduleMidnightEditionRefresh();
       }, msUntilMidnight);
     }
@@ -1334,7 +1281,7 @@ For each article, extract 5 to 7 notable words or short expressions appearing ve
       });
 
       const sharedArticle = {
-        id: 'art-shared-' + Date.now(),
+        id: 'art-custom-shared-' + Date.now(),
         mode: 'real',
         tone: 'serious',
         level: data.l || 'B1',
@@ -1370,30 +1317,15 @@ For each article, extract 5 to 7 notable words or short expressions appearing ve
 
     window.addEventListener('DOMContentLoaded', async () => {
       loadPreferences();
-      loadArticles();
       setFormattedDate();
       scheduleMidnightEditionRefresh();
       renderDigestImageInputs();
       updateGeneratedPrompt();
-      const openedShared = await tryOpenSharedArticleFromUrl();
-      if (!openedShared) {
-        renderNewspaper();
-      }
+      await loadGlobalEdition('');
+      await tryOpenSharedArticleFromUrl();
       setupKeywordTooltipEvents();
       if (window.lucide) {
         lucide.createIcons();
-      }
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        const todayIso = getTodayIsoDate();
-        const lastEditionDate = localStorage.getItem(DAILY_DATE_KEY);
-        if (lastEditionDate && lastEditionDate !== todayIso) {
-          setFormattedDate();
-          generateDailyFakeFeed(false);
-          scheduleMidnightEditionRefresh();
-        }
       }
     });
 
@@ -1810,7 +1742,7 @@ Include 5 to 8 useful vocabulary items in "vocabulary" whose exact "word" appear
             : [];
 
           newArticlesList.push({
-            id: 'art-' + Date.now() + '-' + idx,
+            id: 'art-custom-' + Date.now() + '-' + idx,
             mode: 'digest',
             tone: tone,
             level: level,
@@ -1852,7 +1784,7 @@ Include 5 to 8 useful vocabulary items in "vocabulary" whose exact "word" appear
           : [];
 
         newArticlesList.push({
-          id: 'art-' + Date.now(),
+          id: 'art-custom-' + Date.now(),
           mode: currentMode,
           tone: tone,
           level: level,
@@ -1884,7 +1816,7 @@ Include 5 to 8 useful vocabulary items in "vocabulary" whose exact "word" appear
         const paragraphs = lines.slice(1);
 
         newArticlesList.push({
-          id: 'art-' + Date.now(),
+          id: 'art-custom-' + Date.now(),
           mode: currentMode,
           tone: tone,
           level: level,
@@ -1913,13 +1845,7 @@ Include 5 to 8 useful vocabulary items in "vocabulary" whose exact "word" appear
     // 5. DIRECT GEMINI API GENERATION & PUBLISHING
     // =========================================================================
     function getGeminiEndpoint() {
-      const isDeployedHost =
-        window.location.protocol.startsWith('http') &&
-        !window.location.hostname.includes('googleusercontent.com') &&
-        window.location.hostname !== 'localhost' &&
-        window.location.hostname !== '127.0.0.1';
-
-      if (isDeployedHost) {
+      if (isHostedOnVercel()) {
         return '/api/gemini';
       }
       const apiKey = "";
@@ -2049,7 +1975,7 @@ For "imageUrl", attempt to provide a real direct news image URL related to that 
               : `${scopeTag} • ${topicCat.toUpperCase()}`;
 
             return {
-              id: 'art-' + Date.now() + '-' + idx,
+              id: 'art-custom-' + Date.now() + '-' + idx,
               mode: 'digest',
               tone: tone,
               level: level,
@@ -2156,7 +2082,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         }
 
         const newArticle = {
-          id: 'art-' + Date.now(),
+          id: 'art-custom-' + Date.now(),
           mode: currentMode,
           tone: tone,
           level: level,
@@ -2292,7 +2218,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           }
 
           const normalized = importedList.map((item, idx) => ({
-            id: 'art-' + Date.now() + '-' + idx,
+            id: 'art-custom-' + Date.now() + '-' + idx,
             mode: item.mode || 'fake',
             tone: item.tone || 'satirical',
             level: item.level || 'B1',

@@ -4,5 +4,11 @@
 "source": "/s/:id",
 "destination": "/api/share?id=:id"
 }
+],
+"crons": [
+{
+"path": "/api/cron",
+"schedule": "0 3 * * *"
+}
 ]
 }

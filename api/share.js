@@ -1,56 +1,119 @@
 /**
- * Share landing page for WhatsApp / social previews.
- * Returns HTML with Open Graph + Twitter Card meta so crawlers
- * show the article title and image. Humans get a short card + link home.
+ * Share endpoint for WhatsApp / social crawlers + redirect humans into the app.
  *
- * Query params:
- *   title, desc, image, level, category, url (optional home redirect)
+ *   /api/share?d=<payload>
+ *
+ * Payload is base64url JSON, optionally deflate-raw compressed with a leading "z":
+ *   h headline, s subheadline, i image, l level, c category, a author, b body[]
+ *
+ * Crawlers (WhatsApp, etc.) receive OG meta HTML.
+ * Humans are redirected to /?s=<same payload> so the real diary opens the article.
  */
+
+import zlib from 'zlib';
+
+function b64UrlToBuffer(str) {
+  const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+  const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+  return Buffer.from(b64, 'base64');
+}
+
+function decodePayload(raw) {
+  if (!raw) return null;
+  try {
+    let str = String(raw);
+    let json;
+    if (str.startsWith('z')) {
+      const buf = b64UrlToBuffer(str.slice(1));
+      json = zlib.inflateRawSync(buf).toString('utf8');
+    } else {
+      json = b64UrlToBuffer(str).toString('utf8');
+    }
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
+}
+
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function isShareCrawler(ua) {
+  const u = (ua || '').toLowerCase();
+  return (
+    u.includes('whatsapp') ||
+    u.includes('facebookexternalhit') ||
+    u.includes('facebot') ||
+    u.includes('twitterbot') ||
+    u.includes('telegrambot') ||
+    u.includes('slackbot') ||
+    u.includes('linkedinbot') ||
+    u.includes('discordbot') ||
+    u.includes('embedly') ||
+    u.includes('skypeuripreview') ||
+    u.includes('preview')
+  );
+}
+
 export default async function handler(req, res) {
   const q = req.query || {};
-  const title = String(q.title || 'The Daily Slop').slice(0, 200);
-  const desc = String(
-    q.desc ||
-      'English-learning broadsheet — satirical & adapted news for language practice.'
-  ).slice(0, 300);
-  const image = String(q.image || '').trim();
-  const level = String(q.level || '').slice(0, 10);
-  const category = String(q.category || '').slice(0, 80);
-  const siteUrl = process.env.SITE_URL || '';
+  const rawD = q.d ? String(q.d) : '';
+  const data = decodePayload(rawD);
 
-  // Prefer explicit site URL; fall back to Vercel host
+  const title = String((data && data.h) || q.title || 'The Daily Slop').slice(0, 220);
+  const subheadline = String((data && data.s) || q.sub || '').slice(0, 300);
+  const desc = String(
+    subheadline ||
+      q.desc ||
+      (Array.isArray(data?.b) && data.b[0]) ||
+      'English-learning broadsheet — satirical & adapted news for language practice.'
+  ).slice(0, 280);
+
+  const image = String((data && data.i) || q.image || '').trim();
+  const level = String((data && data.l) || q.level || '').slice(0, 10);
+  const category = String((data && data.c) || q.category || '').slice(0, 80);
+
+  const siteUrl = process.env.SITE_URL || '';
   const host =
     siteUrl ||
     (req.headers['x-forwarded-proto'] && req.headers['x-forwarded-host']
       ? `${req.headers['x-forwarded-proto']}://${req.headers['x-forwarded-host']}`
       : 'https://the-daily-slop.vercel.app');
 
-  const homeUrl = host.replace(/\/$/, '') + '/';
-  const safeImage =
-    /^https?:\/\//i.test(image)
-      ? image
-      : 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80';
+  const origin = host.replace(/\/$/, '');
+  const homeUrl = origin + '/';
+  const shareUrl = rawD
+    ? `${origin}/api/share?d=${encodeURIComponent(rawD)}`
+    : homeUrl;
 
-  const esc = (s) =>
-    String(s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+  const safeImage = /^https?:\/\//i.test(image)
+    ? image
+    : 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80';
 
   const pageTitle = `${title} — The Daily Slop`;
-  const subtitleParts = [category, level ? `Level ${level}` : '', 'The Daily Slop'].filter(Boolean);
-  const subtitle = subtitleParts.join(' · ');
+  const ua = req.headers['user-agent'] || '';
+  const crawler = isShareCrawler(ua);
 
+  // Humans: jump straight into the real newspaper with the article open
+  if (!crawler && rawD) {
+    const dest = `${homeUrl}?s=${encodeURIComponent(rawD)}`;
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
+    res.writeHead(302, { Location: dest });
+    return res.end();
+  }
+
+  // Crawlers (and fallback without payload): OG meta for WhatsApp preview
   const html = `<!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(desc)}" />
-
-  <!-- Open Graph (WhatsApp, Facebook, LinkedIn, Telegram…) -->
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="The Daily Slop" />
   <meta property="og:title" content="${esc(title)}" />
@@ -58,56 +121,16 @@ export default async function handler(req, res) {
   <meta property="og:image" content="${esc(safeImage)}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="${esc(homeUrl)}" />
-  <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter / X -->
+  <meta property="og:url" content="${esc(shareUrl)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(desc)}" />
   <meta name="twitter:image" content="${esc(safeImage)}" />
-
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <meta http-equiv="refresh" content="8;url=${esc(homeUrl)}" />
-  <style>
-    :root { color-scheme: light; }
-    body {
-      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      font-family: Georgia, 'Times New Roman', serif;
-      background: #dcd5c7;
-      color: #1a1917;
-      padding: 24px;
-    }
-    .card {
-      max-width: 420px; width: 100%;
-      background: #f4efe6; border: 1px solid #c8bfae;
-      border-radius: 16px; overflow: hidden;
-      box-shadow: 0 16px 40px rgba(0,0,0,.18);
-    }
-    .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
-    .body { padding: 20px 22px 24px; }
-    .kicker { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8b1e1e; font-weight: 700; font-family: system-ui, sans-serif; }
-    h1 { font-size: 1.35rem; line-height: 1.25; margin: 8px 0 10px; }
-    p { font-size: .95rem; line-height: 1.45; color: #4a463f; margin: 0 0 18px; }
-    a.btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #1a1917; color: #faf7f0; text-decoration: none;
-      padding: 10px 16px; border-radius: 999px; font-family: system-ui, sans-serif;
-      font-size: 13px; font-weight: 600;
-    }
-    a.btn:hover { background: #3f3f46; }
-  </style>
+  ${!crawler ? `<meta http-equiv="refresh" content="0;url=${esc(homeUrl)}" />` : ''}
 </head>
 <body>
-  <div class="card">
-    <img src="${esc(safeImage)}" alt="" />
-    <div class="body">
-      <div class="kicker">${esc(subtitle)}</div>
-      <h1>${esc(title)}</h1>
-      <p>${esc(desc)}</p>
-      <a class="btn" href="${esc(homeUrl)}">Abrir The Daily Slop →</a>
-    </div>
-  </div>
+  <p><a href="${esc(rawD ? homeUrl + '?s=' + encodeURIComponent(rawD) : homeUrl)}">Open in The Daily Slop</a></p>
 </body>
 </html>`;
 

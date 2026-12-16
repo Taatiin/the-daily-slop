@@ -295,6 +295,124 @@
       outline: none;
     }
 
+    /* Per-paragraph / title speak-on-hover controls */
+    .speakable-block {
+      position: relative;
+    }
+    .speakable-block .speak-chunk-btn {
+      position: absolute;
+      top: 2px;
+      right: 0;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-2px);
+      transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #a89f91;
+      background: #f9f6f0;
+      color: #1a1917;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+    }
+    .speakable-block:hover .speak-chunk-btn,
+    .speakable-block:focus-within .speak-chunk-btn,
+    .speakable-block.is-speaking .speak-chunk-btn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    /* While speaking: keep button present but almost transparent so text is readable */
+    .speakable-block.is-speaking .speak-chunk-btn {
+      background: rgba(139, 30, 30, 0.18);
+      border-color: rgba(139, 30, 30, 0.4);
+      color: rgba(120, 25, 25, 0.9);
+      opacity: 0.32;
+      box-shadow: none;
+    }
+    .speakable-block.is-speaking .speak-chunk-btn .speak-label-play {
+      display: none;
+    }
+    .speakable-block:not(.is-speaking) .speak-chunk-btn .speak-label-stop {
+      display: none;
+    }
+    .speakable-block .speak-chunk-btn:hover {
+      background: #1a1917;
+      border-color: #1a1917;
+      color: #faf7f0;
+      opacity: 1;
+    }
+    /* Hovering the stop button itself restores full solid state */
+    .speakable-block.is-speaking .speak-chunk-btn:hover {
+      background: #8b1e1e;
+      border-color: #8b1e1e;
+      color: #faf7f0;
+      opacity: 1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    /* Keep button inside cards on narrow layouts */
+    @media (max-width: 640px) {
+      .speakable-block .speak-chunk-btn {
+        right: 0;
+        top: -2px;
+      }
+    }
+    body.dark-mode .speakable-block .speak-chunk-btn {
+      background: #27272a;
+      border-color: #52525b;
+      color: #f4f4f5;
+    }
+    body.dark-mode .speakable-block .speak-chunk-btn:hover {
+      background: #3f3f46;
+      border-color: #71717a;
+      opacity: 1;
+    }
+    body.dark-mode .speakable-block.is-speaking .speak-chunk-btn {
+      background: rgba(185, 28, 28, 0.2);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: rgba(254, 202, 202, 0.95);
+      opacity: 0.32;
+      box-shadow: none;
+    }
+    body.dark-mode .speakable-block.is-speaking .speak-chunk-btn:hover {
+      background: #b91c1c;
+      border-color: #b91c1c;
+      color: #fef2f2;
+      opacity: 1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    body.layout-modern .speakable-block .speak-chunk-btn {
+      border-radius: 8px;
+    }
+
+    /* Modern reader / card polish in dark mode */
+    body.dark-mode.layout-modern .bg-slate-50,
+    body.dark-mode.layout-modern .bg-slate-100 {
+      background-color: #1e293b !important;
+    }
+    body.dark-mode.layout-modern .border-slate-100,
+    body.dark-mode.layout-modern .border-slate-200,
+    body.dark-mode.layout-modern .border-slate-300 {
+      border-color: #334155 !important;
+    }
+    body.dark-mode.layout-modern .hover\:bg-slate-50:hover,
+    body.dark-mode.layout-modern .hover\:bg-slate-100:hover {
+      background-color: #334155 !important;
+    }
+    body.dark-mode.layout-modern .hover\:border-slate-300:hover {
+      border-color: #475569 !important;
+    }
+
     /* Floating Newspaper Dictionary Tooltip */
     #keyword-tooltip {
       position: fixed;
@@ -2009,7 +2127,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
     function renderNewspaper() {
       const container = document.getElementById('newspaper-main-grid');
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      stopChunkSpeech();
       hideKeywordTooltip();
 
       if (activeReaderArticleId) {
@@ -2065,16 +2183,20 @@ If adapting a real news URL and no custom image URL was provided by the user, at
             </button>
           </div>
 
-          <h2 onclick="openArticleView('${lead.id}')"
-            class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3 hover:text-red-950 transition cursor-pointer">
-            ${escapeHtml(lead.headline)}
-          </h2>
+          ${buildSpeakableWrapper(
+            `<h2 onclick="openArticleView('${lead.id}')"
+              class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3 hover:text-red-950 transition cursor-pointer pr-16">
+              ${escapeHtml(lead.headline)}
+            </h2>`,
+            lead.headline
+          )}
 
-          ${lead.subheadline ? `
-            <p class="headline-serif italic text-base sm:text-lg text-stone-700 leading-snug mb-3">
+          ${lead.subheadline ? buildSpeakableWrapper(
+            `<p class="headline-serif italic text-base sm:text-lg text-stone-700 leading-snug mb-3 pr-16">
               ${escapeHtml(lead.subheadline)}
-            </p>
-          ` : ''}
+            </p>`,
+            lead.subheadline
+          ) : ''}
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 pb-3 mb-4 border-b border-stone-300">
             <span class="font-semibold uppercase tracking-wider text-stone-800">${escapeHtml(lead.author)}</span>
@@ -2099,11 +2221,13 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
           <!-- Multi-column Lead Body Preview -->
           <div class="body-serif text-stone-900 text-[15px] sm:text-base leading-relaxed space-y-3.5 md:columns-2 md:gap-6">
-            ${lead.body.map((para, idx) => `
-              <p class="${idx === 0 ? 'drop-cap' : ''} break-inside-avoid-column">
+            ${lead.body.map((para, idx) => buildSpeakableWrapper(
+              `<p class="${idx === 0 ? 'drop-cap' : ''} pr-14">
                 ${renderParagraphWithKeywords(para, lead.vocabulary)}
-              </p>
-            `).join('')}
+              </p>`,
+              para,
+              'break-inside-avoid-column mb-3.5'
+            )).join('')}
           </div>
 
           <div class="mt-5 pt-3 border-t border-stone-300 flex flex-wrap items-center justify-between gap-3">
@@ -2145,10 +2269,13 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                 </button>
               </div>
 
-              <h4 onclick="openArticleView('${art.id}')"
-                class="headline-serif text-xl font-bold text-stone-900 leading-snug mb-2 hover:text-red-950 cursor-pointer transition">
-                ${escapeHtml(art.headline)}
-              </h4>
+              ${buildSpeakableWrapper(
+                `<h4 onclick="openArticleView('${art.id}')"
+                  class="headline-serif text-xl font-bold text-stone-900 leading-snug mb-2 hover:text-red-950 cursor-pointer transition pr-14">
+                  ${escapeHtml(art.headline)}
+                </h4>`,
+                art.headline
+              )}
 
               ${art.imageUrl ? `
                 <div onclick="openArticleView('${art.id}')" class="mb-2.5 overflow-hidden border border-stone-400 bg-stone-200 cursor-pointer">
@@ -2158,9 +2285,12 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                 </div>
               ` : ''}
 
-              <p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-2.5">
-                ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
-              </p>
+              ${buildSpeakableWrapper(
+                `<p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-2.5 pr-12">
+                  ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
+                </p>`,
+                art.body[0] || ''
+              )}
 
               <div class="flex items-center justify-between text-xs">
                 <span class="text-[11px] text-stone-500 italic">${getToneLabel(art.tone)}</span>
@@ -2232,20 +2362,27 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                   </button>
                 </div>
 
-                <h2 onclick="openArticleView('${lead.id}')"
-                  class="headline-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 leading-tight mb-3 hover:text-red-900 transition cursor-pointer">
-                  ${escapeHtml(lead.headline)}
-                </h2>
+                ${buildSpeakableWrapper(
+                  `<h2 onclick="openArticleView('${lead.id}')"
+                    class="headline-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 leading-tight mb-3 hover:text-red-900 transition cursor-pointer pr-14">
+                    ${escapeHtml(lead.headline)}
+                  </h2>`,
+                  lead.headline
+                )}
 
-                ${lead.subheadline ? `
-                  <p class="text-sm sm:text-base text-stone-700 leading-relaxed mb-4">
+                ${lead.subheadline ? buildSpeakableWrapper(
+                  `<p class="text-sm sm:text-base text-stone-700 leading-relaxed mb-4 pr-12">
                     ${escapeHtml(lead.subheadline)}
-                  </p>
-                ` : ''}
+                  </p>`,
+                  lead.subheadline
+                ) : ''}
 
-                <p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-4">
-                  ${renderParagraphWithKeywords(lead.body[0] || '', lead.vocabulary)}
-                </p>
+                ${buildSpeakableWrapper(
+                  `<p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-4 pr-12">
+                    ${renderParagraphWithKeywords(lead.body[0] || '', lead.vocabulary)}
+                  </p>`,
+                  lead.body[0] || ''
+                )}
               </div>
 
               <div class="pt-4 border-t border-stone-300 flex flex-wrap items-center justify-between gap-3">
@@ -2300,14 +2437,20 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                     </button>
                   </div>
 
-                  <h4 onclick="openArticleView('${art.id}')"
-                    class="headline-serif text-lg font-bold text-stone-900 leading-snug mb-2 hover:text-red-900 cursor-pointer transition">
-                    ${escapeHtml(art.headline)}
-                  </h4>
+                  ${buildSpeakableWrapper(
+                    `<h4 onclick="openArticleView('${art.id}')"
+                      class="headline-serif text-lg font-bold text-stone-900 leading-snug mb-2 hover:text-red-900 cursor-pointer transition pr-12">
+                      ${escapeHtml(art.headline)}
+                    </h4>`,
+                    art.headline
+                  )}
 
-                  <p class="body-serif text-xs sm:text-sm text-stone-700 leading-relaxed line-clamp-3">
-                    ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
-                  </p>
+                  ${buildSpeakableWrapper(
+                    `<p class="body-serif text-xs sm:text-sm text-stone-700 leading-relaxed line-clamp-3 pr-10">
+                      ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
+                    </p>`,
+                    art.body[0] || ''
+                  )}
                 </div>
               </div>
 
@@ -2358,7 +2501,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     function closeArticleView() {
       if (!activeReaderArticleId) return;
       activeReaderArticleId = null;
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      stopChunkSpeech();
       renderNewspaper();
     }
 
@@ -2403,8 +2546,210 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
     function renderFocusedArticleView(container, art) {
       const otherArticles = articles.filter(a => a.id !== art.id);
-      const useVintagePhoto = currentLayout === 'classic' && art.vintageFilter;
+      const isModern = currentLayout === 'modern';
+      const useVintagePhoto = !isModern && art.vintageFilter;
 
+      // Shared image editor drawer (same controls, softer shell in modern)
+      const imageEditorDrawer = `
+        <div id="reader-image-editor-drawer" class="no-print hidden mt-2 ${isModern ? 'bg-slate-50 border border-slate-200 rounded-xl' : 'bg-[#faf7f0] border border-stone-400 rounded'} p-3 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="reader-edit-image-url" class="text-[11px] font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
+              <i data-lucide="link" class="w-3 h-3 text-red-900"></i>
+              <span>URL de la imagen</span>
+            </label>
+            <button type="button" onclick="toggleReaderImageDrawer()" class="text-stone-500 hover:text-stone-900 cursor-pointer" title="Cerrar">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="reader-edit-image-url" value="${escapeHtml(art.imageUrl || '')}"
+              placeholder="Pegá la nueva URL de imagen (https://...)"
+              class="flex-1 px-2.5 py-1.5 ${isModern ? 'rounded-lg border-slate-300' : 'rounded border-stone-400'} border bg-white text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-stone-800" />
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="updateArticleImageFromReader('${art.id}')"
+                class="px-3 py-1.5 ${isModern ? 'rounded-lg' : 'rounded'} bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+                Aplicar
+              </button>
+              ${art.imageUrl ? `
+                <button type="button" onclick="clearArticleImageFromReader('${art.id}')"
+                  class="px-2.5 py-1.5 ${isModern ? 'rounded-lg border-slate-300' : 'rounded border-stone-400'} border bg-white hover:bg-red-50 text-red-800 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+                  Quitar
+                </button>
+              ` : ''}
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-stone-700 cursor-pointer select-none">
+            <input type="checkbox" id="reader-edit-image-bw" ${art.vintageFilter ? 'checked' : ''}
+              onchange="updateArticleImageFromReader('${art.id}')"
+              class="rounded border-stone-400 text-stone-900 focus:ring-stone-800">
+            <span>Filtro B/N Prensa (en modo Clásico)</span>
+          </label>
+        </div>
+      `;
+
+      if (isModern) {
+        let html = `
+          <!-- Modern reader toolbar -->
+          <div class="no-print mb-6 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <button onclick="closeArticleView()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-sm">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>Volver a Primera Plana</span>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center bg-white border border-slate-200 rounded-full overflow-hidden shadow-sm" title="Tamaño de letra">
+                <button onclick="changeReaderFontSize(-0.1)" class="px-2.5 py-1.5 hover:bg-slate-100 text-xs font-bold text-stone-800 cursor-pointer">A-</button>
+                <span class="px-1.5 text-[10px] font-semibold text-stone-500 border-x border-slate-200">Texto</span>
+                <button onclick="changeReaderFontSize(0.1)" class="px-2.5 py-1.5 hover:bg-slate-100 text-xs font-bold text-stone-800 cursor-pointer">A+</button>
+              </div>
+              <button onclick="speakCurrentArticle()" id="btn-speak-article"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-stone-900 text-xs font-semibold transition cursor-pointer shadow-sm">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-red-900"></i>
+                <span>Listen (EN)</span>
+              </button>
+              <button onclick="exportSingleArticle('${art.id}')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-stone-900 text-xs font-semibold transition cursor-pointer shadow-sm">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-stone-800"></i>
+                <span>Guardar Noticia</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
+            <!-- Main modern article card -->
+            <article class="lg:col-span-8 rounded-2xl border border-slate-200 bg-[#f9f6f0] shadow-sm overflow-hidden">
+              <div class="p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-red-900 text-amber-50 text-[10px] font-bold uppercase tracking-wider">${escapeHtml(art.category)}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-stone-900 text-amber-200 text-[10px] font-bold uppercase tracking-wider">Level ${escapeHtml(art.level)}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-stone-700 text-[10px] font-bold uppercase tracking-wider">
+                      ${escapeHtml(getToneLabel(art.tone))}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-stone-600 text-[10px] font-semibold uppercase tracking-wider">
+                      ${escapeHtml(getModeLabel(art.mode))}
+                    </span>
+                  </div>
+                  <button onclick="deleteArticle('${art.id}')" title="Eliminar noticia" class="no-print text-stone-400 hover:text-red-800 transition cursor-pointer p-1 rounded-full hover:bg-red-50">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                ${buildSpeakableWrapper(
+                  `<h2 class="headline-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-stone-900 leading-[1.12] tracking-tight mb-3 pr-16">
+                    ${escapeHtml(art.headline)}
+                  </h2>`,
+                  art.headline
+                )}
+
+                ${art.subheadline ? buildSpeakableWrapper(
+                  `<p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-4 pr-14">
+                    ${escapeHtml(art.subheadline)}
+                  </p>`,
+                  art.subheadline
+                ) : ''}
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 pb-4 mb-5 border-b border-slate-200">
+                  <span class="font-semibold text-stone-800">${escapeHtml(art.author)}</span>
+                  <span>${escapeHtml(art.date)}</span>
+                </div>
+
+                <div class="mb-6">
+                  ${art.imageUrl ? `
+                    <figure class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                      <div class="overflow-hidden max-h-[440px]">
+                        <img src="${escapeHtml(art.imageUrl)}" alt="${escapeHtml(art.headline)}"
+                          class="w-full max-h-[440px] object-cover newspaper-photo-color transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+                      </div>
+                      <figcaption class="text-xs text-stone-600 px-3.5 py-2.5 bg-white/90 backdrop-blur-sm flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+                        <span class="italic">${escapeHtml(art.imageCaption || '')}</span>
+                        <button type="button" onclick="toggleReaderImageDrawer()"
+                          class="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-stone-800 not-italic text-[11px] font-semibold transition cursor-pointer">
+                          <i data-lucide="image" class="w-3 h-3 text-red-900"></i>
+                          <span>Cambiar imagen</span>
+                        </button>
+                      </figcaption>
+                    </figure>
+                  ` : `
+                    <div class="no-print flex justify-end">
+                      <button type="button" onclick="toggleReaderImageDrawer()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-stone-800 text-xs font-semibold transition cursor-pointer shadow-sm">
+                        <i data-lucide="image-plus" class="w-3.5 h-3.5 text-red-900"></i>
+                        <span>Agregar imagen</span>
+                      </button>
+                    </div>
+                  `}
+                  ${imageEditorDrawer}
+                </div>
+
+                <div id="reader-article-body" style="font-size: ${currentFontSize}rem;"
+                  class="body-serif text-stone-900 leading-relaxed space-y-4">
+                  ${art.body.map((para, idx) => buildSpeakableWrapper(
+                    `<p class="${idx === 0 ? 'drop-cap' : ''} pr-14">
+                      ${renderParagraphWithKeywords(para, art.vocabulary)}
+                    </p>`,
+                    para
+                  )).join('')}
+                </div>
+
+                <div class="no-print mt-8 pt-5 border-t border-slate-200 flex items-center justify-between">
+                  <button onclick="closeArticleView()"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Volver a Primera Plana</span>
+                  </button>
+                  <span class="text-xs text-stone-400">Fin de la nota</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Modern sidebar cards -->
+            <aside class="lg:col-span-4 space-y-3">
+              <div class="flex items-center justify-between px-1 mb-1">
+                <h3 class="headline-serif font-bold text-sm text-stone-900 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-red-900 inline-block"></span>
+                  <span>Otras Noticias</span>
+                </h3>
+                <button onclick="closeArticleView()" class="no-print text-[11px] font-bold text-red-900 hover:underline cursor-pointer">
+                  Portada
+                </button>
+              </div>
+
+              ${otherArticles.length > 0 ? otherArticles.map((other) => `
+                <article onclick="openArticleView('${other.id}')"
+                  class="group cursor-pointer rounded-xl border border-slate-200 bg-[#f9f6f0] overflow-hidden hover:shadow-md hover:border-slate-300 transition-all duration-300 hover:-translate-y-0.5">
+                  <div class="flex gap-0 items-stretch">
+                    ${other.imageUrl ? `
+                      <div class="w-24 sm:w-28 shrink-0 overflow-hidden bg-slate-200">
+                        <img src="${escapeHtml(other.imageUrl)}" alt="${escapeHtml(other.headline)}"
+                          onerror="this.parentElement.style.display='none'"
+                          class="w-full h-full min-h-[88px] object-cover newspaper-photo-color transition-transform duration-500 group-hover:scale-110" />
+                      </div>
+                    ` : ''}
+                    <div class="min-w-0 flex-1 p-3 flex flex-col justify-center">
+                      <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1">
+                        <span class="text-red-900 truncate">${escapeHtml(other.category)}</span>
+                        <span>•</span>
+                        <span class="text-stone-800 shrink-0">Lvl ${escapeHtml(other.level)}</span>
+                      </div>
+                      <h4 class="headline-serif text-sm font-bold text-stone-900 leading-snug group-hover:text-red-900 transition line-clamp-3">
+                        ${escapeHtml(other.headline)}
+                      </h4>
+                    </div>
+                  </div>
+                </article>
+              `).join('') : `
+                <p class="text-xs text-stone-500 italic px-1">No hay otras noticias cargadas en esta edición.</p>
+              `}
+            </aside>
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      // -------- Classic focused view (broadsheet) --------
       let html = `
         <!-- Top Return & Editorial Reader Controls Bar -->
         <div class="no-print mb-6 bg-[#efe9dc] border border-stone-400 rounded p-3 flex flex-wrap items-center justify-between gap-3">
@@ -2415,21 +2760,16 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           </button>
 
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Font Size Controls -->
             <div class="inline-flex items-center bg-white border border-stone-400 rounded overflow-hidden" title="Tamaño de letra">
               <button onclick="changeReaderFontSize(-0.1)" class="px-2.5 py-1 hover:bg-stone-200 text-xs font-bold text-stone-800 cursor-pointer">A-</button>
               <span class="px-1.5 text-[10px] font-semibold text-stone-500 border-x border-stone-300">Texto</span>
               <button onclick="changeReaderFontSize(0.1)" class="px-2.5 py-1 hover:bg-stone-200 text-xs font-bold text-stone-800 cursor-pointer">A+</button>
             </div>
-
-            <!-- Read Aloud Button -->
             <button onclick="speakCurrentArticle()" id="btn-speak-article"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer">
               <i data-lucide="volume-2" class="w-3.5 h-3.5 text-red-900"></i>
               <span>Listen (EN)</span>
             </button>
-
-            <!-- Save Single Article -->
             <button onclick="exportSingleArticle('${art.id}')"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer">
               <i data-lucide="download" class="w-3.5 h-3.5 text-stone-800"></i>
@@ -2439,9 +2779,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-          <!-- MAIN FOCUSED ARTICLE (8 cols on desktop) -->
           <article class="lg:col-span-8 lg:border-r lg:border-stone-400 lg:pr-8">
-            <!-- Editorial Tags Row -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="stamp-badge text-[10px] px-2 py-0.5 text-red-900">${escapeHtml(art.category)}</span>
@@ -2458,22 +2796,25 @@ If adapting a real news URL and no custom image URL was provided by the user, at
               </button>
             </div>
 
-            <h2 class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3">
-              ${escapeHtml(art.headline)}
-            </h2>
+            ${buildSpeakableWrapper(
+              `<h2 class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3 pr-16">
+                ${escapeHtml(art.headline)}
+              </h2>`,
+              art.headline
+            )}
 
-            ${art.subheadline ? `
-              <p class="headline-serif italic text-lg sm:text-xl text-stone-700 leading-snug mb-4">
+            ${art.subheadline ? buildSpeakableWrapper(
+              `<p class="headline-serif italic text-lg sm:text-xl text-stone-700 leading-snug mb-4 pr-14">
                 ${escapeHtml(art.subheadline)}
-              </p>
-            ` : ''}
+              </p>`,
+              art.subheadline
+            ) : ''}
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 pb-3 mb-5 border-b border-stone-400">
               <span class="font-bold uppercase tracking-wider text-stone-900">${escapeHtml(art.author)}</span>
               <span>${escapeHtml(art.date)}</span>
             </div>
 
-            <!-- Article Photo + Discrete Dropdown Trigger to Change/Add Image -->
             <div class="mb-6">
               ${art.imageUrl ? `
                 <figure class="bg-[#efe9dc] p-2.5 border border-stone-400">
@@ -2497,55 +2838,19 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                   </button>
                 </div>
               `}
-
-              <!-- Collapsible Dropdown Drawer for Image URL Editing -->
-              <div id="reader-image-editor-drawer" class="no-print hidden mt-2 bg-[#faf7f0] border border-stone-400 rounded p-3 shadow-sm space-y-2">
-                <div class="flex items-center justify-between">
-                  <label for="reader-edit-image-url" class="text-[11px] font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-                    <i data-lucide="link" class="w-3 h-3 text-red-900"></i>
-                    <span>URL de la imagen</span>
-                  </label>
-                  <button type="button" onclick="toggleReaderImageDrawer()" class="text-stone-500 hover:text-stone-900 cursor-pointer" title="Cerrar">
-                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-2">
-                  <input type="url" id="reader-edit-image-url" value="${escapeHtml(art.imageUrl || '')}"
-                    placeholder="Pegá la nueva URL de imagen (https://...)"
-                    class="flex-1 px-2.5 py-1.5 rounded border border-stone-400 bg-white text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-stone-800" />
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="updateArticleImageFromReader('${art.id}')"
-                      class="px-3 py-1.5 rounded bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
-                      Aplicar
-                    </button>
-                    ${art.imageUrl ? `
-                      <button type="button" onclick="clearArticleImageFromReader('${art.id}')"
-                        class="px-2.5 py-1.5 rounded border border-stone-400 bg-white hover:bg-red-50 text-red-800 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
-                        Quitar
-                      </button>
-                    ` : ''}
-                  </div>
-                </div>
-                <label class="inline-flex items-center gap-1.5 text-[11px] text-stone-700 cursor-pointer select-none">
-                  <input type="checkbox" id="reader-edit-image-bw" ${art.vintageFilter ? 'checked' : ''}
-                    onchange="updateArticleImageFromReader('${art.id}')"
-                    class="rounded border-stone-400 text-stone-900 focus:ring-stone-800">
-                  <span>Filtro B/N Prensa (en modo Clásico)</span>
-                </label>
-              </div>
+              ${imageEditorDrawer}
             </div>
 
-            <!-- Full Article Body -->
             <div id="reader-article-body" style="font-size: ${currentFontSize}rem;"
               class="body-serif text-stone-900 leading-relaxed space-y-4">
-              ${art.body.map((para, idx) => `
-                <p class="${idx === 0 ? 'drop-cap' : ''}">
+              ${art.body.map((para, idx) => buildSpeakableWrapper(
+                `<p class="${idx === 0 ? 'drop-cap' : ''} pr-14">
                   ${renderParagraphWithKeywords(para, art.vocabulary)}
-                </p>
-              `).join('')}
+                </p>`,
+                para
+              )).join('')}
             </div>
 
-            <!-- Bottom Return Button -->
             <div class="no-print mt-8 pt-4 border-t border-stone-400 flex items-center justify-between">
               <button onclick="closeArticleView()"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
@@ -2556,7 +2861,6 @@ If adapting a real news URL and no custom image URL was provided by the user, at
             </div>
           </article>
 
-          <!-- RIGHT COMPACT SIDEBAR: OTHER ARTICLES (4 cols on desktop) -->
           <aside class="lg:col-span-4 space-y-4">
             <div class="border-b-2 border-stone-900 pb-1.5 flex items-center justify-between">
               <h3 class="headline-serif font-bold text-sm uppercase tracking-widest text-stone-900">Otras Noticias</h3>
@@ -2571,7 +2875,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                 ${other.imageUrl ? `
                   <img src="${escapeHtml(other.imageUrl)}" alt="${escapeHtml(other.headline)}"
                     onerror="this.style.display='none'"
-                    class="w-20 h-16 object-cover shrink-0 border border-stone-400 ${(currentLayout === 'classic' && other.vintageFilter) ? 'newspaper-photo' : 'newspaper-photo-color'}" />
+                    class="w-20 h-16 object-cover shrink-0 border border-stone-400 ${(other.vintageFilter) ? 'newspaper-photo' : 'newspaper-photo-color'}" />
                 ` : ''}
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-0.5">
@@ -2602,6 +2906,124 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       }
     }
 
+    // -------------------------------------------------------------------------
+    // Per-chunk TTS (paragraph / title hover buttons)
+    // -------------------------------------------------------------------------
+    let activeSpeakBlockEl = null;
+    let activeChunkUtterance = null;
+
+    function clearSpeakingUi() {
+      document.querySelectorAll('.speakable-block.is-speaking').forEach(el => {
+        el.classList.remove('is-speaking');
+      });
+      activeSpeakBlockEl = null;
+      activeChunkUtterance = null;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function stopChunkSpeech() {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+      clearSpeakingUi();
+    }
+
+    function getSpeakRateForLevel(level) {
+      return (level === 'A1' || level === 'A2') ? 0.85 : 0.96;
+    }
+
+    function speakTextChunk(plainText, triggerBtn) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta lectura en voz alta.');
+        return;
+      }
+
+      const block = triggerBtn ? triggerBtn.closest('.speakable-block') : null;
+      const text = (plainText || '').trim();
+      if (!text) return;
+
+      // If this same block is already speaking → stop
+      if (block && block.classList.contains('is-speaking') && window.speechSynthesis.speaking) {
+        stopChunkSpeech();
+        showToast('Lectura detenida.');
+        return;
+      }
+
+      // Cancel any ongoing speech (full article or another chunk)
+      window.speechSynthesis.cancel();
+      clearSpeakingUi();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+
+      // Prefer rate from nearest article level badge if available
+      let rate = 0.96;
+      const levelBadge = block
+        ? block.closest('article')?.querySelector('[class*="Level"], .stamp-badge')
+        : null;
+      // Fallback: use filter or default
+      const art = activeReaderArticleId
+        ? articles.find(a => a.id === activeReaderArticleId)
+        : null;
+      if (art) rate = getSpeakRateForLevel(art.level);
+      utterance.rate = rate;
+
+      activeChunkUtterance = utterance;
+      if (block) {
+        block.classList.add('is-speaking');
+        activeSpeakBlockEl = block;
+      }
+
+      utterance.onend = () => {
+        if (activeChunkUtterance === utterance) {
+          clearSpeakingUi();
+        }
+      };
+      utterance.onerror = () => {
+        if (activeChunkUtterance === utterance) {
+          clearSpeakingUi();
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function buildSpeakableWrapper(innerHtml, plainText, tagClass = '') {
+      const safeText = escapeHtml(plainText || '');
+      // Use data attribute + encodeURIComponent to avoid quote breakage in attributes
+      const encoded = encodeURIComponent(plainText || '');
+      return `
+        <div class="speakable-block ${tagClass}">
+          <button type="button" class="speak-chunk-btn no-print"
+            data-speak-text="${encoded}"
+            onclick="event.stopPropagation(); toggleSpeakChunk(this)"
+            title="Escuchar este texto">
+            <span class="speak-label-play inline-flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3 h-3"></i>
+              <span>Escuchar</span>
+            </span>
+            <span class="speak-label-stop inline-flex items-center gap-1">
+              <i data-lucide="square" class="w-3 h-3"></i>
+              <span>Detener</span>
+            </span>
+          </button>
+          ${innerHtml}
+        </div>
+      `;
+    }
+
+    function toggleSpeakChunk(btn) {
+      const encoded = btn.getAttribute('data-speak-text') || '';
+      let text = '';
+      try {
+        text = decodeURIComponent(encoded);
+      } catch (e) {
+        text = encoded;
+      }
+      speakTextChunk(text, btn);
+    }
+
     function speakCurrentArticle() {
       if (!('speechSynthesis' in window)) {
         showToast('Tu navegador no soporta lectura en voz alta.');
@@ -2610,6 +3032,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
       if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
+        clearSpeakingUi();
         showToast('Lectura detenida.');
         return;
       }
@@ -2617,10 +3040,14 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       const art = articles.find(a => a.id === activeReaderArticleId);
       if (!art) return;
 
+      clearSpeakingUi();
       const fullText = `${art.headline}. ${art.subheadline || ''}. ${art.body.join(' ')}`;
       const utterance = new SpeechSynthesisUtterance(fullText);
       utterance.lang = 'en-US';
-      utterance.rate = art.level === 'A1' || art.level === 'A2' ? 0.85 : 0.96;
+      utterance.rate = getSpeakRateForLevel(art.level);
+
+      utterance.onend = () => clearSpeakingUi();
+      utterance.onerror = () => clearSpeakingUi();
 
       window.speechSynthesis.speak(utterance);
       showToast('Leyendo noticia en inglés...');

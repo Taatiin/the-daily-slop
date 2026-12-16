@@ -4,6 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Daily Slop — AI-Generated Broadsheet & English Press</title>
+  <meta name="description" content="The Daily Slop — English-learning broadsheet. Read satirical and adapted news at your CEFR level, with interactive vocabulary." />
+  <meta name="theme-color" content="#1a1917" />
+
+  <!-- Favicon (tab icon) -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+
+  <!-- Open Graph defaults (WhatsApp / social share of the homepage) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Daily Slop" />
+  <meta property="og:title" content="The Daily Slop — AI Broadsheet & English Press" />
+  <meta property="og:description" content="Interactive English newspaper: satire, real-news adaptations, and daily digests leveled from A1 to C1." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Daily Slop — AI Broadsheet & English Press" />
+  <meta name="twitter:description" content="Interactive English newspaper for language learners." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts for Classic & Modern Newspaper Aesthetics -->
@@ -1979,6 +2001,60 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       showToast('Noticia guardada en archivo .json.');
     }
 
+    // -------------------------------------------------------------------------
+    // Share article (WhatsApp / clipboard) with Open Graph preview URL
+    // -------------------------------------------------------------------------
+    function buildArticleShareUrl(art) {
+      if (!art) return window.location.origin + '/';
+      const params = new URLSearchParams();
+      params.set('title', (art.headline || 'The Daily Slop').slice(0, 180));
+      const descSource =
+        art.subheadline ||
+        (Array.isArray(art.body) && art.body[0]) ||
+        'Read this story on The Daily Slop.';
+      params.set('desc', String(descSource).slice(0, 220));
+      if (art.imageUrl && /^https?:\/\//i.test(art.imageUrl)) {
+        params.set('image', art.imageUrl);
+      }
+      if (art.level) params.set('level', art.level);
+      if (art.category) params.set('category', String(art.category).slice(0, 60));
+      return `${window.location.origin}/api/share?${params.toString()}`;
+    }
+
+    function shareArticleWhatsApp(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+      const shareUrl = buildArticleShareUrl(art);
+      const text = `📰 ${art.headline}\n\n${art.subheadline || ''}\n\n${shareUrl}`.trim();
+      const wa = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(wa, '_blank', 'noopener,noreferrer');
+      showToast('Abriendo WhatsApp para compartir la noticia…');
+    }
+
+    async function copyArticleShareLink(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+      const shareUrl = buildArticleShareUrl(art);
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Link de vista previa copiado. Al pegarlo en WhatsApp se verá la miniatura.');
+      } catch (e) {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Link copiado al portapapeles.');
+        } catch (err) {
+          showToast('No se pudo copiar. Copiá manualmente desde la barra de direcciones del share.');
+          window.open(shareUrl, '_blank');
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
     function importArticlesFromFile(event) {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -2613,6 +2689,18 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                 <i data-lucide="download" class="w-3.5 h-3.5 text-stone-800"></i>
                 <span>Guardar Noticia</span>
               </button>
+              <button onclick="shareArticleWhatsApp('${art.id}')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition cursor-pointer shadow-sm"
+                title="Compartir en WhatsApp con miniatura">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp</span>
+              </button>
+              <button onclick="copyArticleShareLink('${art.id}')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-stone-900 text-xs font-semibold transition cursor-pointer shadow-sm"
+                title="Copiar link con vista previa">
+                <i data-lucide="share-2" class="w-3.5 h-3.5 text-stone-800"></i>
+                <span>Copiar link</span>
+              </button>
             </div>
           </div>
 
@@ -2774,6 +2862,18 @@ If adapting a real news URL and no custom image URL was provided by the user, at
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer">
               <i data-lucide="download" class="w-3.5 h-3.5 text-stone-800"></i>
               <span>Guardar Noticia</span>
+            </button>
+            <button onclick="shareArticleWhatsApp('${art.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-emerald-800 hover:bg-emerald-700 text-amber-50 text-xs font-semibold transition cursor-pointer"
+              title="Compartir en WhatsApp con miniatura">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>WhatsApp</span>
+            </button>
+            <button onclick="copyArticleShareLink('${art.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer"
+              title="Copiar link con vista previa">
+              <i data-lucide="share-2" class="w-3.5 h-3.5 text-stone-800"></i>
+              <span>Copiar link</span>
             </button>
           </div>
         </div>

@@ -188,7 +188,7 @@ export default async function handler(req, res) {
   const rawImage = String((data && data.i) || '').trim();
   const safeImage = /^https?:\/\//i.test(rawImage)
     ? rawImage
-    : `${origin}/api/og?title=${encodeURIComponent(title)}&sub=${encodeURIComponent(subheadline)}`;
+    : `${origin}/og-image.jpg`;
 
   const canonicalShareUrl = shortId
     ? `${origin}/s/${shortId}`
@@ -207,6 +207,7 @@ export default async function handler(req, res) {
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:image" content="${esc(safeImage)}" />
+  <meta property="og:image:secure_url" content="${esc(safeImage)}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="${esc(canonicalShareUrl)}" />

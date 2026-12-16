@@ -31,7 +31,7 @@
   <!-- Google Fonts for Classic & Modern Newspaper Aesthetics -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Manufacturing Consent&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -67,7 +67,7 @@
     }
 
     .masthead-title {
-      font-family: 'Manufacturing Consent', 'Cinzel', serif;
+      font-family: 'UnifrakturMaguntia', 'Cinzel', serif;
       letter-spacing: 0.02em;
       line-height: 0.95;
     }
@@ -1124,14 +1124,17 @@
     // =========================================================================
     // 3. INITIALIZATION & DATE FORMATTING
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       loadPreferences();
       loadArticles();
       setFormattedDate();
       renderDigestImageInputs();
       updateGeneratedPrompt();
-      renderNewspaper();
       setupKeywordTooltipEvents();
+      const openedShared = await tryOpenSharedArticleFromUrl();
+      if (!openedShared) {
+        renderNewspaper();
+      }
       if (window.lucide) {
         lucide.createIcons();
       }
@@ -2002,44 +2005,100 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     }
 
     // -------------------------------------------------------------------------
-    // Share article (WhatsApp / clipboard) with Open Graph preview URL
+    // Share article (WhatsApp / clipboard) — compressed payload, opens in app
     // -------------------------------------------------------------------------
-    function buildArticleShareUrl(art) {
-      if (!art) return window.location.origin + '/';
-      const params = new URLSearchParams();
-      params.set('title', (art.headline || 'The Daily Slop').slice(0, 180));
-      const descSource =
-        art.subheadline ||
-        (Array.isArray(art.body) && art.body[0]) ||
-        'Read this story on The Daily Slop.';
-      params.set('desc', String(descSource).slice(0, 220));
-      if (art.imageUrl && /^https?:\/\//i.test(art.imageUrl)) {
-        params.set('image', art.imageUrl);
-      }
-      if (art.level) params.set('level', art.level);
-      if (art.category) params.set('category', String(art.category).slice(0, 60));
-      return `${window.location.origin}/api/share?${params.toString()}`;
+    function bytesToBase64Url(bytes) {
+      let binary = '';
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
     }
 
-    function shareArticleWhatsApp(articleId) {
+    function toBase64Url(str) {
+      return bytesToBase64Url(new TextEncoder().encode(str));
+    }
+
+    function fromBase64Url(str) {
+      const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+      const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function encodeSharePayload(payload) {
+      const json = JSON.stringify(payload);
+      try {
+        if (typeof CompressionStream !== 'undefined') {
+          const stream = new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+          const buf = await new Response(stream).arrayBuffer();
+          return 'z' + bytesToBase64Url(new Uint8Array(buf));
+        }
+      } catch (e) { /* fallback below */ }
+      return toBase64Url(json);
+    }
+
+    async function decodeSharePayload(raw) {
+      if (!raw) return null;
+      try {
+        let str = String(raw);
+        // In case it was URI-encoded twice
+        try { str = decodeURIComponent(str); } catch (e) { /* keep */ }
+
+        if (str.startsWith('z') && typeof DecompressionStream !== 'undefined') {
+          const bytes = fromBase64Url(str.slice(1));
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+          const json = await new Response(stream).text();
+          return JSON.parse(json);
+        }
+        const plain = new TextDecoder().decode(fromBase64Url(str.startsWith('z') ? str.slice(1) : str));
+        return JSON.parse(plain);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildSharePayload(art) {
+      return {
+        h: String(art.headline || 'The Daily Slop').slice(0, 160),
+        s: String(art.subheadline || '').slice(0, 180),
+        i: (art.imageUrl && /^https?:\/\//i.test(art.imageUrl)) ? art.imageUrl : '',
+        l: art.level || '',
+        c: String(art.category || '').slice(0, 40),
+        a: String(art.author || '').slice(0, 80),
+        b: (Array.isArray(art.body) ? art.body : [String(art.body || '')])
+          .map((p) => String(p).trim())
+          .filter(Boolean)
+          .slice(0, 6)
+          .map((p) => p.slice(0, 700))
+      };
+    }
+
+    async function buildArticleShareUrl(art) {
+      if (!art) return window.location.origin + '/';
+      const encoded = await encodeSharePayload(buildSharePayload(art));
+      // Keep the share endpoint for WhatsApp OG crawlers; humans get redirected into /?s=
+      return `${window.location.origin}/api/share?d=${encoded}`;
+    }
+
+    async function shareArticleWhatsApp(articleId) {
       const art = articles.find(a => a.id === articleId);
       if (!art) return;
-      const shareUrl = buildArticleShareUrl(art);
-      const text = `📰 ${art.headline}\n\n${art.subheadline || ''}\n\n${shareUrl}`.trim();
-      const wa = `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(wa, '_blank', 'noopener,noreferrer');
-      showToast('Abriendo WhatsApp para compartir la noticia…');
+      const shareUrl = await buildArticleShareUrl(art);
+      // Mensaje mínimo: WhatsApp ya muestra título + imagen en la miniatura
+      const text = `📰 ${art.headline}\n\n${shareUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      showToast('Abriendo WhatsApp…');
     }
 
     async function copyArticleShareLink(articleId) {
       const art = articles.find(a => a.id === articleId);
       if (!art) return;
-      const shareUrl = buildArticleShareUrl(art);
+      const shareUrl = await buildArticleShareUrl(art);
       try {
         await navigator.clipboard.writeText(shareUrl);
-        showToast('Link de vista previa copiado. Al pegarlo en WhatsApp se verá la miniatura.');
+        showToast('Link copiado. Quien lo abra verá la noticia dentro del diario.');
       } catch (e) {
-        // Fallback
         const ta = document.createElement('textarea');
         ta.value = shareUrl;
         document.body.appendChild(ta);
@@ -2048,11 +2107,59 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           document.execCommand('copy');
           showToast('Link copiado al portapapeles.');
         } catch (err) {
-          showToast('No se pudo copiar. Copiá manualmente desde la barra de direcciones del share.');
+          showToast('No se pudo copiar automáticamente.');
           window.open(shareUrl, '_blank');
         }
         document.body.removeChild(ta);
       }
+    }
+
+    async function tryOpenSharedArticleFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get('s') || params.get('d');
+      if (!raw) return false;
+
+      const data = await decodeSharePayload(raw);
+      if (!data || !data.h) return false;
+
+      const todayFormatted = new Date().toLocaleDateString('en-US', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      const sharedArticle = {
+        id: 'art-shared-' + Date.now(),
+        mode: 'real',
+        tone: 'serious',
+        level: data.l || 'B1',
+        category: (data.c || 'SHARED DISPATCH').toUpperCase(),
+        headline: data.h,
+        subheadline: data.s || '',
+        author: data.a || 'By The Daily Slop Wire',
+        date: todayFormatted,
+        imageUrl: data.i || '',
+        imageCaption: data.i ? 'Shared press photo.' : '',
+        vintageFilter: true,
+        body: Array.isArray(data.b) && data.b.length
+          ? data.b
+          : [data.s || 'Shared article.'],
+        vocabulary: []
+      };
+
+      articles = [sharedArticle, ...articles.filter(a => a.headline !== sharedArticle.headline)];
+      saveArticles();
+      activeReaderArticleId = sharedArticle.id;
+      currentLevelFilter = 'ALL';
+      updateFilterButtons();
+      renderNewspaper();
+
+      // Clean the URL so refresh doesn't keep re-importing
+      try {
+        const clean = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, '', clean || '/');
+      } catch (e) { /* ignore */ }
+
+      showToast('Noticia compartida abierta en el diario.');
+      return true;
     }
 
     function importArticlesFromFile(event) {

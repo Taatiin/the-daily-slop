@@ -7,17 +7,17 @@
  * - GET /api/edition?date=YYYY-MM-DD -> Returns a specific edition from the last 7 days.
  */
 
-import {
+const {
   getArgentinaIsoDate,
   kvGet,
   generateEditionArticles,
   saveEditionToArchive
-} from './cron.js';
+} = require('./cron.js');
 
 // Warm-instance memory cache fallback in case KV is not yet connected
 const memoryEditions = globalThis.__dailySlopEditions || (globalThis.__dailySlopEditions = new Map());
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const todayIso = getArgentinaIsoDate(0);
   const requestedDate = (req.query?.date && /^\d{4}-\d{2}-\d{2}$/.test(req.query.date))
     ? req.query.date
@@ -84,3 +84,6 @@ export default async function handler(req, res) {
     });
   }
 }
+
+module.exports = handler;
+module.exports.default = handler;

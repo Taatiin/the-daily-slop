@@ -145,19 +145,45 @@ For each article, extract 5 to 7 notable words or short expressions appearing ve
     }
   };
 
-  const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
-  const response = await fetch(geminiUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
+  const modelsToTry = [
+    'gemini-3.5-flash-lite',
+    'gemini-3-flash-preview',
+    'gemini-2.5-flash-lite'
+  ];
 
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`Gemini API failed (${response.status}): ${errText}`);
+  let result = null;
+  let lastError = null;
+
+  for (const modelName of modelsToTry) {
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const response = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (response.ok) {
+        result = await response.json();
+        break;
+      }
+
+      const errText = await response.text();
+      lastError = new Error(`Gemini API failed (${response.status}) on ${modelName}: ${errText}`);
+
+      if (response.status === 503 || response.status === 429) {
+        await new Promise((r) => setTimeout(r, 900 * (attempt + 1)));
+        continue;
+      }
+      break;
+    }
+    if (result) break;
   }
 
-  const result = await response.json();
+  if (!result) {
+    throw lastError || new Error('Gemini API failed across fallback models');
+  }
+
   const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!rawText) {
     throw new Error('Empty response from Gemini');
@@ -260,3 +286,4 @@ export default async function handler(req, res) {
     });
   }
 }
+```[cite: 4, 6]

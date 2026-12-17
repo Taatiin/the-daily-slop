@@ -8,8 +8,8 @@
  * - GET  /api/share?d=<blob> -> Legacy/fallback compressed payload support
  */
 
-import zlib from 'zlib';
-import crypto from 'crypto';
+const zlib = require('zlib');
+const crypto = require('crypto');
 
 // In-memory store for warm serverless instances (paired with Upstash/Vercel KV when configured)
 const memoryStore = globalThis.__dailySlopShares || (globalThis.__dailySlopShares = new Map());
@@ -122,7 +122,7 @@ function getOrigin(req) {
   return `${proto}://${host}`.replace(/\/$/, '');
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const origin = getOrigin(req);
 
   // 1. POST: Save article and return ultra-short link (/s/<id>)
@@ -226,3 +226,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   return res.status(200).send(html);
 }
+
+module.exports = handler;
+module.exports.default = handler;
+```[cite: 4]

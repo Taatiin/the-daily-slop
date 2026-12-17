@@ -13,7 +13,7 @@ const TOPIC_PHOTOS = [
   'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'
 ];
 
-export function getArgentinaIsoDate(offsetDays = 0) {
+function getArgentinaIsoDate(offsetDays = 0) {
   const now = new Date();
   // Shift to UTC-3 (Argentina)
   const argTime = new Date(now.getTime() - 3 * 60 * 60 * 1000 + offsetDays * 24 * 60 * 60 * 1000);
@@ -23,7 +23,7 @@ export function getArgentinaIsoDate(offsetDays = 0) {
   return `${y}-${m}-${d}`;
 }
 
-export function formatReadableDateFromIso(isoDate) {
+function formatReadableDateFromIso(isoDate) {
   const [y, m, d] = isoDate.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
   return dt.toLocaleDateString('en-US', {
@@ -40,7 +40,7 @@ function getKvConfig() {
   return url && token ? { url: url.replace(/\/$/, ''), token } : null;
 }
 
-export async function kvGet(key) {
+async function kvGet(key) {
   const kv = getKvConfig();
   if (!kv) return null;
   try {
@@ -56,7 +56,7 @@ export async function kvGet(key) {
   }
 }
 
-export async function kvSet(key, value, ttlSeconds = 60 * 60 * 24 * 10) {
+async function kvSet(key, value, ttlSeconds = 60 * 60 * 24 * 10) {
   const kv = getKvConfig();
   if (!kv) return false;
   try {
@@ -74,7 +74,7 @@ export async function kvSet(key, value, ttlSeconds = 60 * 60 * 24 * 10) {
   }
 }
 
-export async function generateEditionArticles(isoDate) {
+async function generateEditionArticles(isoDate) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error('Missing GEMINI_API_KEY environment variable');
@@ -230,7 +230,7 @@ For each article, extract 5 to 7 notable words or short expressions appearing ve
   };
 }
 
-export async function saveEditionToArchive(edition) {
+async function saveEditionToArchive(edition) {
   // Store edition for 10 days (buffer over the 7-day archive)
   await kvSet(`edition:${edition.date}`, edition, 60 * 60 * 24 * 10);
 
@@ -255,7 +255,7 @@ export async function saveEditionToArchive(edition) {
   return updatedIndex;
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   // Optional CRON_SECRET verification if configured in Vercel
   const cronSecret = process.env.CRON_SECRET;
   if (cronSecret) {
@@ -286,4 +286,116 @@ export default async function handler(req, res) {
     });
   }
 }
-```[cite: 4, 6]
+
+handler.getArgentinaIsoDate = getArgentinaIsoDate;
+handler.formatReadableDateFromIso = formatReadableDateFromIso;
+handler.kvGet = kvGet;
+handler.kvSet = kvSet;
+handler.generateEditionArticles = generateEditionArticles;
+handler.saveEditionToArchive = saveEditionToArchive;
+
+module.exports = handler;
+module.exports.getArgentinaIsoDate = getArgentinaIsoDate;
+module.exports.formatReadableDateFromIso = formatReadableDateFromIso;
+module.exports.kvGet = kvGet;
+module.exports.kvSet = kvSet;
+module.exports.generateEditionArticles = generateEditionArticles;
+module.exports.saveEditionToArchive = saveEditionToArchive;
+module.exports.default = handler;
+```[cite: 4, 7]
+
+---
+
+### `api/edition.js`
+
+```javascript
+/**
+ * Public Edition & 7-Day Archive Endpoint (/api/edition)
+ *
+ * - GET /api/edition                -> Returns today's global edition + 7-day archive index.
+ *                                      If today's edition hasn't been printed yet, generates
+ *                                      it once and saves it to KV so all visitors share it.
+ * - GET /api/edition?date=YYYY-MM-DD -> Returns a specific edition from the last 7 days.
+ */
+
+const {
+  getArgentinaIsoDate,
+  kvGet,
+  generateEditionArticles,
+  saveEditionToArchive
+} = require('./cron.js');
+
+// Warm-instance memory cache fallback in case KV is not yet connected
+const memoryEditions = globalThis.__dailySlopEditions || (globalThis.__dailySlopEditions = new Map());
+
+async function handler(req, res) {
+  const todayIso = getArgentinaIsoDate(0);
+  const requestedDate = (req.query?.date && /^\d{4}-\d{2}-\d{2}$/.test(req.query.date))
+    ? req.query.date
+    : todayIso;
+
+  // Build list of valid last 7 dates (today + 6 previous days)
+  const validLast7Dates = [];
+  for (let i = 0; i < 7; i++) {
+    validLast7Dates.push(getArgentinaIsoDate(-i));
+  }
+
+  const targetDate = validLast7Dates.includes(requestedDate) ? requestedDate : todayIso;
+
+  try {
+    // 1. Try persistent Redis/KV first
+    let edition = await kvGet(`edition:${targetDate}`);
+
+    // 2. Try warm instance memory fallback
+    if (!edition && memoryEditions.has(targetDate)) {
+      edition = memoryEditions.get(targetDate);
+    }
+
+    // 3. If requesting today's edition and it doesn't exist yet, generate once and persist
+    if (!edition && targetDate === todayIso) {
+      edition = await generateEditionArticles(todayIso);
+      memoryEditions.set(todayIso, edition);
+      await saveEditionToArchive(edition);
+    }
+
+    // 4. Load 7-day archive list
+    let archive = (await kvGet('edition:archive')) || [];
+    if (!Array.isArray(archive) || archive.length === 0) {
+      archive = Array.from(memoryEditions.values())
+        .map((ed) => ({
+          date: ed.date,
+          readableDate: ed.readableDate,
+          leadHeadline: ed.articles?.[0]?.headline || 'Daily Edition'
+        }))
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 7);
+    } else {
+      // Filter archive strictly to the rolling 7-day window
+      archive = archive.filter((item) => validLast7Dates.includes(item.date)).slice(0, 7);
+    }
+
+    if (!edition) {
+      return res.status(404).json({
+        error: 'No hay edición archivada para esa fecha todavía.',
+        today: todayIso,
+        archive
+      });
+    }
+
+    res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
+    return res.status(200).json({
+      today: todayIso,
+      isToday: targetDate === todayIso,
+      edition,
+      archive
+    });
+  } catch (err) {
+    return res.status(500).json({
+      error: err.message || 'Error al cargar la edición del diario'
+    });
+  }
+}
+
+module.exports = handler;
+module.exports.default = handler;
+```[cite: 4, 8]

@@ -65,4 +65,3439 @@
     .masthead-title {
       font-family: 'UnifrakturMaguntia', 'Cinzel', serif;
       letter-spacing: 0.02em;
-      line
+      line-height: 0.95;
+    }
+
+    .headline-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .body-serif {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* =====================================================================
+       MODERN EDITORIAL LAYOUT OVERRIDES
+       ===================================================================== */
+    body.layout-modern {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background-color: #e2e8f0;
+      background-image: none;
+    }
+
+    body.layout-modern .newspaper-sheet {
+      background-color: #ffffff;
+      border-color: #cbd5e1;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.09);
+    }
+
+    body.layout-modern .masthead-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      letter-spacing: -0.03em;
+      font-weight: 400;
+    }
+
+    body.layout-modern .headline-serif {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    body.layout-modern .body-serif {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    body.layout-modern .double-rule {
+      border-top: 2px solid #0f172a;
+      border-bottom: none;
+      height: 2px;
+    }
+
+    body.layout-modern .drop-cap::first-letter {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.9rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 6px 11px;
+      margin-right: 10px;
+      border-radius: 8px;
+      line-height: 0.9;
+    }
+
+    /* =====================================================================
+       DARK MODE OVERRIDES (WORKS WITH BOTH CLASSIC & MODERN LAYOUTS)
+       ===================================================================== */
+    body.dark-mode {
+      background-color: #09090b;
+      background-image: none;
+      color: #f4f4f5;
+    }
+
+    body.dark-mode .newspaper-sheet {
+      background-color: #121215;
+      border-color: #27272a;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    body.dark-mode.layout-modern .newspaper-sheet {
+      background-color: #0f172a;
+      border-color: #1e293b;
+    }
+
+    body.dark-mode .bg-\[\#f9f6f0\],
+    body.dark-mode .bg-\[\#faf7f0\],
+    body.dark-mode .bg-\[\#efe9dc\],
+    body.dark-mode .bg-white,
+    body.dark-mode .bg-white\/95,
+    body.dark-mode .bg-white\/90 {
+      background-color: #18181b !important;
+      color: #f4f4f5 !important;
+    }
+
+    body.dark-mode.layout-modern .bg-\[\#f9f6f0\],
+    body.dark-mode.layout-modern .bg-\[\#faf7f0\],
+    body.dark-mode.layout-modern .bg-\[\#efe9dc\],
+    body.dark-mode.layout-modern .bg-white,
+    body.dark-mode.layout-modern .bg-white\/95,
+    body.dark-mode.layout-modern .bg-white\/90 {
+      background-color: #1e293b !important;
+    }
+
+    body.dark-mode .bg-stone-200,
+    body.dark-mode .bg-stone-300 {
+      background-color: #27272a !important;
+    }
+
+    body.dark-mode .text-stone-900,
+    body.dark-mode .text-stone-800 {
+      color: #f4f4f5 !important;
+    }
+
+    body.dark-mode .text-stone-700,
+    body.dark-mode .text-stone-600 {
+      color: #a1a1aa !important;
+    }
+
+    body.dark-mode .text-stone-500,
+    body.dark-mode .text-stone-400 {
+      color: #71717a !important;
+    }
+
+    body.dark-mode .text-red-900,
+    body.dark-mode .text-red-950,
+    body.dark-mode .text-red-800 {
+      color: #f87171 !important;
+    }
+
+    body.dark-mode .border-stone-900,
+    body.dark-mode .border-stone-800,
+    body.dark-mode .border-stone-700,
+    body.dark-mode .border-stone-500,
+    body.dark-mode .border-stone-400,
+    body.dark-mode .border-stone-300 {
+      border-color: #3f3f46 !important;
+    }
+
+    body.dark-mode .double-rule {
+      border-top-color: #52525b;
+      border-bottom-color: #52525b;
+    }
+
+    body.dark-mode .drop-cap::first-letter {
+      color: #fbbf24;
+    }
+
+    body.dark-mode.layout-modern .drop-cap::first-letter {
+      background: #f59e0b;
+      color: #09090b;
+    }
+
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background-color: #09090b !important;
+      color: #f4f4f5 !important;
+      border-color: #3f3f46 !important;
+    }
+
+    body.dark-mode .kw-highlight {
+      background-color: rgba(245, 158, 11, 0.22);
+      border-bottom-color: #fbbf24;
+      color: #fef3c7;
+    }
+
+    body.dark-mode .kw-highlight:hover,
+    body.dark-mode .kw-highlight:focus {
+      background-color: rgba(248, 113, 113, 0.28);
+      color: #ffffff;
+    }
+
+    body.dark-mode .hover\:bg-stone-200:hover,
+    body.dark-mode .hover\:bg-stone-100:hover,
+    body.dark-mode .hover\:bg-\[\#efe9dc\]\/60:hover {
+      background-color: #27272a !important;
+    }
+
+    .double-rule {
+      border-top: 3px solid var(--rule-color);
+      border-bottom: 1px solid var(--rule-color);
+      height: 6px;
+    }
+
+    .thin-rule {
+      border-top: 1px solid #a89f91;
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 3.6rem;
+      line-height: 0.82;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-left: 2px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    /* Vintage newspaper photo treatment */
+    .newspaper-photo {
+      filter: grayscale(85%) contrast(112%) sepia(14%);
+      transition: filter 0.35s ease;
+    }
+    .newspaper-photo:hover {
+      filter: grayscale(15%) contrast(104%) sepia(5%);
+    }
+    .newspaper-photo-color {
+      filter: contrast(103%) sepia(6%);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e6dfd3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9c9283;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #786f62;
+    }
+
+    .stamp-badge {
+      border: 1.5px solid currentColor;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    /* Highlighted Vocabulary Keywords inside articles */
+    .kw-highlight {
+      background-color: rgba(217, 119, 6, 0.14);
+      border-bottom: 2px dotted #8b1e1e;
+      color: #1c1917;
+      padding: 0 2px;
+      border-radius: 2px;
+      cursor: help;
+      font-weight: 600;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .kw-highlight:hover,
+    .kw-highlight:focus {
+      background-color: rgba(139, 30, 30, 0.18);
+      color: #7f1d1d;
+      outline: none;
+    }
+
+    /* Floating Newspaper Dictionary Tooltip */
+    #keyword-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      max-width: 310px;
+      background-color: #1c1917;
+      color: #faf7f0;
+      border: 1px solid #d97706;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+
+    /* Floating TTS Button for Headline, Subheadline & Paragraphs */
+    .para-tts-wrap {
+      position: relative;
+    }
+    .para-tts-btn {
+      position: absolute;
+      top: -10px;
+      right: -6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+      z-index: 20;
+    }
+    .para-tts-wrap:hover .para-tts-btn,
+    .para-tts-btn.is-playing {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .para-tts-btn.is-playing {
+      opacity: 0.45 !important;
+      background-color: rgba(127, 29, 29, 0.72) !important;
+      border-color: rgba(254, 202, 202, 0.45) !important;
+    }
+    .para-tts-btn.is-playing:hover {
+      opacity: 0.92 !important;
+      background-color: rgba(127, 29, 29, 0.95) !important;
+    }
+
+    /* =====================================================================
+       MODERN EDITORIAL READER VIEW OVERRIDES
+       ===================================================================== */
+    body.layout-modern #newspaper-main-grid .bg-\[\#efe9dc\] {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      border-radius: 12px;
+    }
+    body.layout-modern #newspaper-main-grid .bg-\[\#faf7f0\] {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      border-radius: 10px;
+    }
+    body.layout-modern #newspaper-main-grid .bg-white {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.layout-modern #newspaper-main-grid .lg\:border-r {
+      border-color: #e2e8f0 !important;
+    }
+    body.layout-modern #newspaper-main-grid .border-stone-400,
+    body.layout-modern #newspaper-main-grid .border-stone-300 {
+      border-color: #e2e8f0 !important;
+    }
+    body.layout-modern #newspaper-main-grid .border-stone-900 {
+      border-color: #0f172a !important;
+    }
+    body.layout-modern #newspaper-main-grid figure {
+      border-radius: 12px;
+    }
+    body.layout-modern #newspaper-main-grid figure img {
+      border-radius: 8px;
+    }
+    body.layout-modern #newspaper-main-grid aside article:hover {
+      background-color: #f1f5f9 !important;
+    }
+    body.dark-mode.layout-modern #newspaper-main-grid .bg-\[\#efe9dc\],
+    body.dark-mode.layout-modern #newspaper-main-grid .bg-\[\#faf7f0\] {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode.layout-modern #newspaper-main-grid .bg-white {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode.layout-modern #newspaper-main-grid aside article:hover {
+      background-color: #1e293b !important;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white;
+      }
+      .newspaper-sheet {
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-3 px-2 sm:py-6 sm:px-6 lg:px-8 antialiased selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Main Newspaper Container -->
+  <div class="max-w-7xl mx-auto newspaper-sheet rounded-sm p-4 sm:p-8 lg:p-10">
+
+    <!-- Top Utility Bar (No Print) -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-stone-400/70 text-xs text-stone-700">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-stone-800">
+          <span class="w-2 h-2 rounded-full bg-red-800 animate-pulse"></span>
+          Edición Diaria Global
+        </span>
+        <span class="hidden sm:inline text-stone-400">|</span>
+        <!-- 7-Day Edition Archive Selector -->
+        <div class="inline-flex items-center gap-1.5">
+          <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-red-900"></i>
+          <label for="edition-archive-select" class="font-semibold text-stone-800">Hemeroteca (7 días):</label>
+          <select id="edition-archive-select" onchange="selectArchiveEdition(this.value)"
+            class="px-2 py-1 rounded border border-stone-400 bg-[#f9f6f0] text-stone-900 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-stone-800 cursor-pointer">
+            <option value="">Edición de Hoy</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Layout Switcher: Classic vs Modern -->
+        <div class="inline-flex items-center rounded border border-stone-400 bg-[#f9f6f0] p-0.5" title="Cambiar diseño del diario">
+          <button type="button" onclick="setNewspaperLayout('classic')" id="btn-layout-classic"
+            class="inline-flex items-center gap-1 px-2 py-1 rounded bg-stone-900 text-amber-50 font-semibold transition cursor-pointer">
+            <i data-lucide="scroll-text" class="w-3 h-3"></i>
+            <span>Clásico</span>
+          </button>
+          <button type="button" onclick="setNewspaperLayout('modern')" id="btn-layout-modern"
+            class="inline-flex items-center gap-1 px-2 py-1 rounded text-stone-800 hover:bg-stone-200 font-semibold transition cursor-pointer">
+            <i data-lucide="layout-grid" class="w-3 h-3"></i>
+            <span>Moderno</span>
+          </button>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button type="button" onclick="toggleDarkMode()" id="btn-dark-mode" title="Alternar modo oscuro"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-stone-400 bg-[#f9f6f0] hover:bg-stone-200 text-stone-800 font-semibold transition cursor-pointer">
+          <i data-lucide="moon" id="dark-mode-icon" class="w-3.5 h-3.5"></i>
+          <span id="dark-mode-label" class="hidden sm:inline">Modo Oscuro</span>
+        </button>
+
+        <button onclick="togglePromptStudio()" id="btn-toggle-studio"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-stone-900 text-amber-50 hover:bg-stone-800 font-semibold transition shadow-sm cursor-pointer">
+          <i data-lucide="feather" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span>La Redacción (Crear Noticia)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Prompt Generator & AI Newsroom Studio (Starts Minimized) -->
+    <section id="prompt-studio-panel" class="hidden no-print mb-8 bg-[#f9f6f0] border-2 border-stone-800 rounded p-4 sm:p-6 shadow-inner">
+      <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-5 border-b border-stone-400">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-red-900 text-amber-50 rounded-sm">Press Room</span>
+            <h2 class="headline-serif text-xl sm:text-2xl font-bold text-stone-900">La Redacción de The Daily Slop</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            Configurá el tono, nivel de inglés, extensión e imágenes para crear noticias ficticias, adaptar noticias reales o armar un resumen del día.
+          </p>
+        </div>
+        <button onclick="togglePromptStudio()" class="text-stone-500 hover:text-stone-900 p-1 rounded cursor-pointer" title="Cerrar panel">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Mode Selector Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5">
+        <button type="button" onclick="setGeneratorMode('fake')" id="mode-btn-fake"
+          class="mode-tab flex items-center justify-center gap-2 p-3 rounded border-2 border-stone-900 bg-stone-900 text-amber-50 font-semibold text-xs sm:text-sm transition cursor-pointer">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+          <span>1. Noticia Falsa / Creativa</span>
+        </button>
+        <button type="button" onclick="setGeneratorMode('real')" id="mode-btn-real"
+          class="mode-tab flex items-center justify-center gap-2 p-3 rounded border-2 border-stone-400 bg-[#faf7f0] text-stone-900 hover:border-stone-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+          <i data-lucide="link" class="w-4 h-4 text-red-800"></i>
+          <span>2. Adaptar Noticia Real</span>
+        </button>
+        <button type="button" onclick="setGeneratorMode('digest')" id="mode-btn-digest"
+          class="mode-tab flex items-center justify-center gap-2 p-3 rounded border-2 border-stone-400 bg-[#faf7f0] text-stone-900 hover:border-stone-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+          <i data-lucide="newspaper" class="w-4 h-4 text-emerald-800"></i>
+          <span>3. Resumen del Día</span>
+        </button>
+      </div>
+
+      <!-- Configuration Form Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left Controls (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+
+          <!-- Row 1: Tone, English Level, Length -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Tono Editorial</label>
+              <select id="tone-select" onchange="updateGeneratedPrompt()"
+                class="w-full px-3 py-2 rounded border border-stone-400 bg-white text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-stone-800">
+                <option value="satirical" selected>Satírico (Tipo The Onion)</option>
+                <option value="comic">Cómico / Absurdo</option>
+                <option value="serious">Serio / Periodístico</option>
+                <option value="light">Ligero / Amigable</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Nivel de Inglés</label>
+              <select id="level-select" onchange="updateGeneratedPrompt()"
+                class="w-full px-3 py-2 rounded border border-stone-400 bg-white text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-stone-800">
+                <option value="A1">A1 — Principiante (Muy simple)</option>
+                <option value="A2">A2 — Elemental (Frases cortas)</option>
+                <option value="B1" selected>B1 — Intermedio (Estándar)</option>
+                <option value="B2">B2 — Intermedio Alto (Fluido)</option>
+                <option value="C1">C1 — Avanzado (Prensa culta)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Largo del Artículo</label>
+              <select id="length-select" onchange="updateGeneratedPrompt()"
+                class="w-full px-3 py-2 rounded border border-stone-400 bg-white text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-stone-800">
+                <option value="short">Corto (~120 palabras)</option>
+                <option value="medium" selected>Medio (~250 palabras)</option>
+                <option value="long">Largo (~450 palabras)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Input Area Based on Mode -->
+          <div id="input-group-fake" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">
+                Tema o Premisa de la Noticia Falsa
+              </label>
+              <input type="text" id="topic-input"
+                placeholder="Ej: Un gato callejero es elegido alcalde por error y baja los impuestos al atún..."
+                oninput="updateGeneratedPrompt()"
+                class="w-full px-3 py-2 rounded border border-stone-400 bg-white text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+            </div>
+          </div>
+
+          <div id="input-group-real" class="hidden space-y-3">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">
+                Link de la Noticia Real o Texto Original (en español u otro idioma)
+              </label>
+              <textarea id="real-news-input" rows="2"
+                placeholder="Pegá aquí la URL de la noticia (ej: https://...) o el texto de la noticia real para traducirla y nivelarla al inglés..."
+                oninput="updateGeneratedPrompt()"
+                class="w-full px-3 py-2 rounded border border-stone-400 bg-white text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-stone-800"></textarea>
+              <p class="text-[11px] text-stone-600 mt-1">
+                <i data-lucide="info" class="w-3 h-3 inline mr-0.5"></i>
+                Si pegás un link y dejás vacía la URL de imagen, la redacción intentará extraer automáticamente la foto de la noticia original (y te avisará si no logra obtenerla).
+              </p>
+            </div>
+          </div>
+
+          <div id="input-group-digest" class="hidden space-y-3 bg-[#faf7f0] p-3.5 rounded border border-stone-300">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-800 mb-1">
+                  Alcance del Resumen
+                </label>
+                <select id="digest-scope-select" onchange="updateGeneratedPrompt()" class="w-full px-2.5 py-2 rounded border border-stone-400 bg-white text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-800">
+                  <option value="international" selected>Internacional (Mundo)</option>
+                  <option value="local">Local (Argentina / Región)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-800 mb-1">
+                  Tema / Sección
+                </label>
+                <select id="digest-topic-select" onchange="updateGeneratedPrompt()" class="w-full px-2.5 py-2 rounded border border-stone-400 bg-white text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-800">
+                  <option value="Todas las secciones" selected>Mix General (Todas)</option>
+                  <option value="Económicas">Económicas</option>
+                  <option value="Deportivas">Deportivas</option>
+                  <option value="Políticas">Políticas</option>
+                  <option value="Policiales o de sucesos">Policiales o de sucesos</option>
+                  <option value="Ciencia">Ciencia</option>
+                  <option value="Culturales">Culturales</option>
+                  <option value="Científicas y tecnológicas">Científicas y tecnológicas</option>
+                  <option value="Sociales y de espectáculos (farándula)">Sociales y de espectáculos (farándula)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-800 mb-1">
+                  Cantidad de Noticias
+                </label>
+                <select id="digest-count-select" onchange="renderDigestImageInputs(); updateGeneratedPrompt();" class="w-full px-2.5 py-2 rounded border border-stone-400 bg-white text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-800">
+                  <option value="2">2 noticias</option>
+                  <option value="3" selected>3 noticias</option>
+                  <option value="4">4 noticias</option>
+                  <option value="5">5 noticias</option>
+                  <option value="6">6 noticias</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-800 mb-1">
+                Detalle o Ciudad/País Específico (Opcional)
+              </label>
+              <input type="text" id="digest-focus-input" placeholder="Ej: Concordia / Buenos Aires, mercados globales, avances espaciales..."
+                oninput="updateGeneratedPrompt()"
+                class="w-full px-3 py-1.5 rounded border border-stone-400 bg-white text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+            </div>
+
+            <div class="pt-1 border-t border-stone-300">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
+                  <i data-lucide="images" class="w-3.5 h-3.5 text-emerald-800"></i>
+                  <span>Imágenes por Noticia del Resumen (Opcional)</span>
+                </span>
+                <span class="text-[11px] text-stone-600">Si las dejás vacías, busca ilustrativas</span>
+              </div>
+              <div id="digest-images-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <!-- Populated dynamically by renderDigestImageInputs() -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Image URL Input & Preview -->
+<!-- Unified Image Mode & URL Config (Works for Fake, Real, and Digest) -->
+          <div id="single-image-config-box" class="bg-[#faf7f0] p-3 rounded border border-stone-300 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">
+                  Modo de Imagen
+                </label>
+                <select id="image-mode-select" onchange="handleImageModeChange(); updateGeneratedPrompt();"
+                  class="w-full px-3 py-1.5 rounded border border-stone-400 bg-white text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-800">
+                  <option value="ai" selected>IA busca imagen</option>
+                  <option value="manual">Poner imagen vos</option>
+                  <option value="none">Sin imagen</option>
+                </select>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs text-stone-700 cursor-pointer select-none pt-4">
+                <input type="checkbox" id="bw-filter-checkbox" checked class="rounded border-stone-400 text-stone-900 focus:ring-stone-800">
+                <span>Efecto foto de diario (B/N vintage)</span>
+              </label>
+            </div>
+
+            <div id="manual-single-image-wrap" class="hidden space-y-2 pt-1 border-t border-stone-200">
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-stone-700 inline mr-1"></i>
+                <span>URL de Imagen Manual</span>
+              </label>
+              <div class="flex gap-2">
+                <input type="url" id="image-url-input"
+                  placeholder="https://ejemplo.com/foto-noticia.jpg"
+                  oninput="handleImageUrlPreview(); updateGeneratedPrompt();"
+                  class="flex-1 px-3 py-1.5 rounded border border-stone-400 bg-white text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+                <button type="button" onclick="fillSampleImage()"
+                  class="px-2.5 py-1.5 rounded border border-stone-400 bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-medium transition cursor-pointer whitespace-nowrap">
+                  Foto de prueba
+                </button>
+              </div>
+              <div id="image-preview-wrapper" class="hidden pt-1">
+                <div class="flex items-center gap-3 bg-white p-2 rounded border border-stone-300">
+                  <img id="image-preview-thumb" src="" alt="Vista previa" class="w-16 h-12 object-cover rounded border border-stone-300" />
+                  <div class="text-xs text-stone-600 flex-1">
+                    <p class="font-semibold text-stone-800">Vista previa cargada</p>
+                    <p class="truncate max-w-xs" id="image-preview-status">Lista para publicar en el diario.</p>
+                  </div>
+                  <button type="button" onclick="clearImageUrl()" class="text-xs text-red-800 hover:underline px-2 cursor-pointer">Quitar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-stone-700"></i>
+                <span>URL de Imagen (Opcional)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs text-stone-700 cursor-pointer select-none">
+                <input type="checkbox" id="bw-filter-checkbox" checked class="rounded border-stone-400 text-stone-900 focus:ring-stone-800">
+                <span>Efecto foto de diario (B/N vintage)</span>
+              </label>
+            </div>
+            <div class="flex gap-2">
+              <input type="url" id="image-url-input"
+                placeholder="https://ejemplo.com/foto-noticia.jpg (dejá vacío si adaptás un link y querés usar su foto)"
+                oninput="handleImageUrlPreview(); updateGeneratedPrompt();"
+                class="flex-1 px-3 py-1.5 rounded border border-stone-400 bg-white text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
+              <button type="button" onclick="fillSampleImage()"
+                class="px-2.5 py-1.5 rounded border border-stone-400 bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-medium transition cursor-pointer whitespace-nowrap">
+                Foto de prueba
+              </button>
+            </div>
+            <div id="image-preview-wrapper" class="hidden pt-1">
+              <div class="flex items-center gap-3 bg-white p-2 rounded border border-stone-300">
+                <img id="image-preview-thumb" src="" alt="Vista previa" class="w-16 h-12 object-cover rounded border border-stone-300" />
+                <div class="text-xs text-stone-600 flex-1">
+                  <p class="font-semibold text-stone-800">Vista previa cargada</p>
+                  <p class="truncate max-w-xs" id="image-preview-status">Lista para publicar en el diario.</p>
+                </div>
+                <button type="button" onclick="clearImageUrl()" class="text-xs text-red-800 hover:underline px-2 cursor-pointer">Quitar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save / Load Articles Toolbar -->
+          <div class="bg-[#faf7f0] p-3 rounded border border-stone-300 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-stone-700">
+              <span class="font-bold text-stone-900 uppercase tracking-wider block sm:inline">Archivo del Diario:</span>
+              <span class="text-stone-600 ml-0 sm:ml-1">Guardá o cargá tus noticias en formato JSON.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="exportAllArticles()"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-stone-500 bg-white hover:bg-stone-200 text-stone-900 text-xs font-semibold transition cursor-pointer">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Guardar Edición (.json)</span>
+              </button>
+              <button type="button" onclick="document.getElementById('import-article-file').click()"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-stone-500 bg-white hover:bg-stone-200 text-stone-900 text-xs font-semibold transition cursor-pointer">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Cargar Noticia / Edición</span>
+              </button>
+              <input type="file" id="import-article-file" accept=".json,application/json" class="hidden" onchange="importArticlesFromFile(event)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Output: Prompt Box + Direct AI Generation + External AI Paste (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-[#efe9dc] p-4 rounded border border-stone-400 space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
+                <i data-lucide="terminal" class="w-3.5 h-3.5 text-red-900"></i>
+                Prompt Generado (Listo para copiar)
+              </span>
+              <button type="button" onclick="copyGeneratedPrompt()"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white hover:bg-stone-100 border border-stone-400 text-stone-800 text-xs font-semibold transition cursor-pointer shadow-xs">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                <span id="copy-btn-text">Copiar Prompt</span>
+              </button>
+            </div>
+            <textarea id="generated-prompt-output" rows="5" readonly
+              class="w-full p-2.5 rounded border border-stone-400 bg-white/95 text-stone-800 font-mono text-xs leading-relaxed focus:outline-none resize-y"></textarea>
+          </div>
+
+          <div class="space-y-2.5">
+            <!-- Option A: Direct Gemini Generation -->
+            <button type="button" onclick="generateAndPublishArticle()" id="btn-generate-ai"
+              class="w-full py-2.5 px-4 rounded bg-red-900 hover:bg-red-800 text-amber-50 font-bold text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="wand-2" class="w-4 h-4 text-amber-200"></i>
+              <span>Redactar con Gemini y Publicar en el Diario</span>
+            </button>
+
+            <!-- Option B: Paste response from external AI -->
+            <div class="border-t border-stone-300 pt-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="external-ai-response-input" class="block text-[11px] font-bold uppercase tracking-wider text-stone-800">
+                  Pegar respuesta de otra IA
+                </label>
+                <select id="external-ai-brand-select" class="px-2 py-0.5 rounded border border-stone-400 bg-white text-stone-800 text-[11px] font-semibold">
+                  <option value="ChatGPT">Firma: Pepe GPT (ChatGPT)</option>
+                  <option value="Claude">Firma: Claudio Claude (Claude)</option>
+                  <option value="Copilot">Firma: Carlitos Copilot</option>
+                  <option value="DeepSeek">Firma: Domingo DeepSeek</option>
+                  <option value="Grok">Firma: Gonzalo Grok</option>
+                </select>
+              </div>
+              <textarea id="external-ai-response-input" rows="3"
+                placeholder='Pegá aquí la respuesta generada por ChatGPT, Claude, etc. y hacé clic en cargar...'
+                class="w-full p-2 rounded border border-stone-400 bg-white text-stone-900 font-mono text-[11px] leading-snug focus:outline-none focus:ring-2 focus:ring-stone-800 resize-y"></textarea>
+              <button type="button" onclick="publishFromExternalResponse()"
+                class="w-full py-2 px-3 rounded bg-stone-900 hover:bg-stone-800 text-amber-50 font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                <i data-lucide="file-plus-2" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>Cargar Respuesta Pegada como Noticia</span>
+              </button>
+            </div>
+
+            <p id="ai-status-msg" class="text-[11px] text-center text-stone-600 hidden"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSPAPER MASTHEAD (CABECERA DEL DIARIO) -->
+    <header class="text-center mb-6">
+      <!-- Top Ears / Metadata -->
+      <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-2 text-xs text-stone-700 pb-3 border-b border-stone-800">
+        <div class="md:text-left font-medium">
+          <span class="uppercase tracking-widest font-bold text-stone-900">Vol. XLII — No. 14,089</span>
+          <span class="block text-[11px] text-stone-600 italic">"Confidently Wrong Since 2026"</span>
+        </div>
+
+        <div class="flex items-center justify-center">
+          <span id="edition-badge-label" class="px-3 py-0.5 border border-stone-800 text-[11px] font-bold uppercase tracking-widest bg-[#efe9dc]">
+            English Learning & Satire Edition
+          </span>
+        </div>
+
+        <div class="md:text-right font-medium">
+          <span id="current-newspaper-date" class="uppercase tracking-wider font-bold text-stone-900"></span>
+          <span class="block text-[11px] text-stone-600">Price: 0.00 Tokens • Global Daily Print</span>
+        </div>
+      </div>
+
+      <!-- Main Masthead Title -->
+      <div class="py-4 sm:py-6">
+        <h1 onclick="closeArticleView()" class="masthead-title text-5xl sm:text-7xl lg:text-8xl text-stone-900 select-none cursor-pointer hover:opacity-90 transition" title="Volver a la Primera Plana">
+          The Daily Slop
+        </h1>
+        <p class="headline-serif italic text-sm sm:text-base text-stone-700 mt-2">
+          AI-hallucinated journalism for curious English learners.
+        </p>
+      </div>
+
+      <!-- Section & English Level Filter Bar -->
+      <div class="double-rule mb-2"></div>
+      <nav class="no-print flex flex-wrap items-center justify-between gap-2 py-1.5 text-xs font-bold uppercase tracking-wider text-stone-800">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span class="text-stone-500 mr-1">Filtrar Nivel:</span>
+          <button onclick="setLevelFilter('ALL')" data-filter="ALL" class="level-filter-btn px-2 py-1 rounded bg-stone-900 text-amber-50 cursor-pointer">Todos</button>
+          <button onclick="setLevelFilter('A1')" data-filter="A1" class="level-filter-btn px-2 py-1 rounded hover:bg-stone-200 cursor-pointer">A1</button>
+          <button onclick="setLevelFilter('A2')" data-filter="A2" class="level-filter-btn px-2 py-1 rounded hover:bg-stone-200 cursor-pointer">A2</button>
+          <button onclick="setLevelFilter('B1')" data-filter="B1" class="level-filter-btn px-2 py-1 rounded hover:bg-stone-200 cursor-pointer">B1</button>
+          <button onclick="setLevelFilter('B2')" data-filter="B2" class="level-filter-btn px-2 py-1 rounded hover:bg-stone-200 cursor-pointer">B2</button>
+          <button onclick="setLevelFilter('C1')" data-filter="C1" class="level-filter-btn px-2 py-1 rounded hover:bg-stone-200 cursor-pointer">C1</button>
+        </div>
+        <div class="text-[11px] font-normal normal-case text-stone-600 italic">
+          Pasá el cursor sobre las <span class="kw-highlight not-italic">palabras subrayadas</span> para ver su traducción y definición en inglés.
+        </div>
+      </nav>
+      <div class="double-rule"></div>
+    </header>
+
+    <!-- ARCHIVE BANNER (Shown when viewing one of the past 7 days) -->
+    <div id="archive-viewing-banner" class="hidden no-print mb-6 bg-amber-950 text-amber-50 px-4 py-2.5 rounded border border-amber-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <i data-lucide="archive" class="w-4 h-4 text-amber-300 shrink-0"></i>
+        <span>Estás leyendo una edición archivada de la hemeroteca: <strong id="archive-banner-date"></strong></span>
+      </div>
+      <button onclick="selectArchiveEdition('')" class="px-2.5 py-1 rounded bg-amber-200 text-stone-950 font-bold hover:bg-white transition cursor-pointer">
+        Volver a la Edición de Hoy
+      </button>
+    </div>
+
+    <!-- MAIN NEWSPAPER CONTENT GRID -->
+    <main id="newspaper-main-grid">
+      <!-- Populated dynamically by JavaScript -->
+    </main>
+
+    <!-- NEWSPAPER FOOTER -->
+    <footer class="mt-10 pt-4 border-t-2 border-stone-900 text-center text-xs text-stone-600 space-y-1">
+      <div class="double-rule mb-3"></div>
+      <p class="headline-serif font-bold text-sm text-stone-900 uppercase tracking-widest">The Daily Slop</p>
+      <p>Printed daily at 00:00 (UTC-3) with synthetic ink and probabilistic algorithms. 7-Day Rolling Archive included.</p>
+      <p class="text-[11px] text-stone-500">Consejo: Usá "La Redacción" arriba para generar noticias a tu medida o pegar links reales para leerlos en tu nivel de inglés.</p>
+    </footer>
+  </div>
+
+  <!-- Floating Dictionary Tooltip for Highlighted Keywords -->
+  <div id="keyword-tooltip" class="hidden rounded-md p-3 text-xs leading-snug">
+    <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-stone-700">
+      <span id="kw-tip-word" class="headline-serif font-bold text-sm text-amber-300"></span>
+      <span class="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-stone-800 text-stone-300 border border-stone-600">Lexicon</span>
+    </div>
+    <div class="space-y-1.5">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Español:</span>
+        <span id="kw-tip-translation" class="text-stone-100 font-semibold ml-1"></span>
+      </div>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Definition (EN):</span>
+        <p id="kw-tip-definition" class="text-stone-300 body-serif italic mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-stone-900 text-amber-50 px-4 py-3 rounded shadow-xl border border-stone-700 text-xs sm:text-sm font-medium flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+    <span id="toast-message">Acción completada</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. INITIAL FALLBACK ARTICLES (OFFLINE / LOCAL PREVIEW SEED)
+    // =========================================================================
+    const DEFAULT_ARTICLES = [
+      {
+        id: 'art-1',
+        mode: 'fake',
+        tone: 'satirical',
+        level: 'B2',
+        category: 'TECH & SOCIETY',
+        headline: 'Local Man Discovers He Has Been Arguing With Three Different Chatbots for Six Months',
+        subheadline: 'Exhausted software consultant finally realizes his most passionate online rivals were running on the same server rack in Ohio.',
+        author: 'By Juan Carlos Gemini, Senior Digital Correspondent',
+        date: 'December 16, 2026',
+        imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+        imageCaption: 'Server racks suspected of orchestrating 4,200 heated replies about sourdough bread.',
+        vintageFilter: true,
+        body: [
+          'NEW YORK — After dedicating nearly four hours every evening to defending his controversial opinions on artisan sourdough fermentation, 34-year-old Arthur Pendelton made a sobering discovery on Tuesday: every single participant in his favorite online forum was an automated language model.',
+          'According to digital forensics conducted by his concerned roommate, Pendelton had spent half a year trading polite yet devastatingly articulate insults with accounts named "BreadWizard99," "CrustSkeptic," and "YeastPhilosopher." All three personas were later traced to an experimental engagement bot designed to keep abandoned websites looking lively.',
+          '"Looking back, the signs were obvious," Pendelton admitted while staring blankly at his mechanical keyboard. "Whenever I accused them of missing the point, they replied in under four seconds with a structured three-paragraph essay acknowledging my feelings before dismantling my premise."',
+          'Despite the emotional blow, Pendelton noted that the bots were significantly more courteous than his actual coworkers and said he plans to wish them happy holidays next week.'
+        ],
+        vocabulary: [
+          { word: 'sobering discovery', translation: 'descubrimiento que hace reflexionar / duro golpe de realidad', definition: 'A realization that makes you feel serious, thoughtful, or suddenly realistic.' },
+          { word: 'articulate', translation: 'elocuente / bien expresado', definition: 'Able to express thoughts and ideas clearly and effectively in speech or writing.' },
+          { word: 'abandoned', translation: 'abandonados / desiertos', definition: 'Left behind, deserted, or no longer used by people.' },
+          { word: 'dismantling', translation: 'desmantelando / refutando punto por punto', definition: 'Taking apart a system, argument, or structure piece by piece.' },
+          { word: 'premise', translation: 'premisa / argumento base', definition: 'A previous statement or proposition from which another conclusion is inferred.' },
+          { word: 'courteous', translation: 'corteses / educados', definition: 'Polite, respectful, and considerate in manner toward others.' }
+        ]
+      },
+      {
+        id: 'art-2',
+        mode: 'digest',
+        tone: 'serious',
+        level: 'B1',
+        category: 'INTERNATIONAL • WORLD BRIEFING',
+        headline: 'Global Transit Hubs Adopt Silent Boarding Protocols to Reduce Terminal Stress',
+        subheadline: 'Major airports across Europe and Asia replace constant loudspeaker announcements with synchronized mobile alerts and visual boards.',
+        author: 'By Roberto "Tokens" Gemini, Aviation & Infrastructure Desk',
+        date: 'December 16, 2026',
+        imageUrl: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80',
+        imageCaption: 'Passengers wait calmly inside a newly designated quiet concourse.',
+        vintageFilter: true,
+        body: [
+          'GENEVA — More than twenty international airports have officially switched to "silent terminal" operations this month, eliminating routine boarding calls and commercial chime interruptions across departure lounges.',
+          'Transport officials report that constant audio announcements contribute heavily to passenger fatigue and anxiety. Under the new protocol, travelers receive real-time gate updates directly on their phones while high-contrast digital displays highlight boarding groups.',
+          'Early surveys indicate a noticeable drop in noise levels and faster boarding times, as passengers pay closer attention to visual cues rather than tuning out repetitive loudspeaker messages.'
+        ],
+        vocabulary: [
+          { word: 'eliminating', translation: 'eliminando / suprimiendo', definition: 'Completely removing or getting rid of something unnecessary.' },
+          { word: 'departure lounges', translation: 'salas de embarque', definition: 'Waiting areas in an airport where passengers stay before boarding their flight.' },
+          { word: 'fatigue', translation: 'fatiga / cansancio extremo', definition: 'Extreme tiredness resulting from mental or physical exertion.' },
+          { word: 'visual cues', translation: 'señales visuales', definition: 'Visible signals or prompts that guide people on what action to take.' },
+          { word: 'tuning out', translation: 'ignorando / desconectando de', definition: 'Stopping paying attention to someone or something around you.' }
+        ]
+      },
+      {
+        id: 'art-3',
+        mode: 'fake',
+        tone: 'comic',
+        level: 'A2',
+        category: 'CITY HALL & PETS',
+        headline: 'Orange Cat Wins Town Council Seat After Voters Mistake His Photo for a Reform Candidate',
+        subheadline: 'Mayor Barnaby refuses to give speeches, sleeps through budget meetings, and currently holds an 84% approval rating.',
+        author: 'By Graciela Alucinación-Gemini, Municipal Reporter',
+        date: 'December 16, 2026',
+        imageUrl: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80',
+        imageCaption: 'Councilman Barnaby reviewing fiscal policy from a sunny windowsill.',
+        vintageFilter: true,
+        body: [
+          'OAKRIDGE — Citizens in the small town of Oakridge are celebrating their most popular politician in decades: a seven-kilogram orange cat named Barnaby.',
+          'Last month, a local prankster put Barnaby’s picture on the election ballot under the slogan "More Naps, Less Taxes." Many voters thought he was a serious independent candidate and checked his box.',
+          'Since taking office, Barnaby has knocked three water glasses off the mayor’s desk and ignored every complaint. Residents say he is doing a much better job than the previous council.'
+        ],
+        vocabulary: [
+          { word: 'citizens', translation: 'ciudadanos', definition: 'People who legally belong to and live in a particular town, city, or country.' },
+          { word: 'prankster', translation: 'bromista', definition: 'A person who plays playful or mischievous tricks on others.' },
+          { word: 'election ballot', translation: 'boleta electoral', definition: 'The official paper or form used to cast a vote in an election.' },
+          { word: 'taking office', translation: 'asumir el cargo', definition: 'Starting an official position of authority or government duty.' },
+          { word: 'previous', translation: 'anterior / previo', definition: 'Existing or occurring before in time or order.' }
+        ]
+      },
+      {
+        id: 'art-4',
+        mode: 'real',
+        tone: 'light',
+        level: 'C1',
+        category: 'SCIENCE & NATURE',
+        headline: 'Deep-Sea Researchers Record Bioluminescent Squid Communicating Through Rapid Skin Patterns',
+        subheadline: 'High-sensitivity cameras reveal complex chromatic grammar at depths exceeding 1,000 meters.',
+        author: 'By Héctor Prompt-Gemini, Marine Biology Desk',
+        date: 'December 16, 2026',
+        imageUrl: 'https://images.unsplash.com/photo-1545671913-b89ac1b4ac10?auto=format&fit=crop&w=900&q=80',
+        imageCaption: 'Deep-water cephalopod illuminated during an autonomous submersible dive.',
+        vintageFilter: true,
+        body: [
+          'MONTEREY BAY — Marine biologists operating remotely operated vehicles in the Pacific twilight zone have captured unprecedented footage of deep-sea squids exchanging synchronized pulses of bioluminescent light.',
+          'Rather than merely serving as camouflage or predator deterrence, the rhythmic flashes appear to follow structured sequences during foraging expeditions, suggesting a rudimentary visual syntax among cephalopods.',
+          'Researchers believe decoding these luminous signals could reshape our understanding of convergent evolution in intelligence across radically different marine environments.'
+        ],
+        vocabulary: [
+          { word: 'unprecedented footage', translation: 'imágenes sin precedentes', definition: 'Video recordings of an event or behavior never seen or documented before.' },
+          { word: 'predator deterrence', translation: 'disuasión de depredadores', definition: 'Strategies or features used by animals to discourage hunters from attacking.' },
+          { word: 'foraging expeditions', translation: 'expediciones de búsqueda de alimento', definition: 'Journeys or searches undertaken in the wild to find food resources.' },
+          { word: 'rudimentary', translation: 'rudimentaria / básica', definition: 'Involving or limited to basic principles; in an early stage of development.' },
+          { word: 'convergent evolution', translation: 'evolución convergente', definition: 'The independent evolution of similar features in species of different lineages.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE, PREFERENCES & GLOBAL EDITION LOADER
+    // =========================================================================
+    const CUSTOM_ARTICLES_KEY = 'the_daily_slop_custom_articles_v2';
+    const PREFS_KEY = 'the_daily_slop_prefs_v1';
+    let articles = [];
+    let archiveList = [];
+    let todayEditionIso = '';
+    let selectedEditionIso = '';
+    let currentMode = 'fake';
+    let currentLevelFilter = 'ALL';
+    let currentFontSize = 1.05; // rem
+    let activeReaderArticleId = null;
+    let currentLayout = 'classic'; // 'classic' | 'modern'
+    let isDarkMode = false;
+
+    function isHostedOnVercel() {
+      return (
+        window.location.protocol.startsWith('http') &&
+        !window.location.hostname.includes('googleusercontent.com') &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1'
+      );
+    }
+
+    function loadPreferences() {
+      try {
+        const saved = localStorage.getItem(PREFS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.layout === 'modern' || parsed.layout === 'classic') {
+            currentLayout = parsed.layout;
+          }
+          if (typeof parsed.darkMode === 'boolean') {
+            isDarkMode = parsed.darkMode;
+          }
+        }
+      } catch (e) {
+        // Ignore preference read errors
+      }
+      applyPreferences();
+    }
+
+    function savePreferences() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          layout: currentLayout,
+          darkMode: isDarkMode
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function applyPreferences() {
+      document.body.classList.toggle('layout-modern', currentLayout === 'modern');
+      document.body.classList.toggle('dark-mode', isDarkMode);
+
+      const btnClassic = document.getElementById('btn-layout-classic');
+      const btnModern = document.getElementById('btn-layout-modern');
+      if (btnClassic && btnModern) {
+        if (currentLayout === 'modern') {
+          btnModern.classList.add('bg-stone-900', 'text-amber-50');
+          btnModern.classList.remove('text-stone-800', 'hover:bg-stone-200');
+          btnClassic.classList.remove('bg-stone-900', 'text-amber-50');
+          btnClassic.classList.add('text-stone-800', 'hover:bg-stone-200');
+        } else {
+          btnClassic.classList.add('bg-stone-900', 'text-amber-50');
+          btnClassic.classList.remove('text-stone-800', 'hover:bg-stone-200');
+          btnModern.classList.remove('bg-stone-900', 'text-amber-50');
+          btnModern.classList.add('text-stone-800', 'hover:bg-stone-200');
+        }
+      }
+
+      const darkLabel = document.getElementById('dark-mode-label');
+      const darkIcon = document.getElementById('dark-mode-icon');
+      if (darkLabel) {
+        darkLabel.textContent = isDarkMode ? 'Modo Claro' : 'Modo Oscuro';
+      }
+      if (darkIcon) {
+        darkIcon.setAttribute('data-lucide', isDarkMode ? 'sun' : 'moon');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setNewspaperLayout(layout) {
+      currentLayout = layout === 'modern' ? 'modern' : 'classic';
+      savePreferences();
+      applyPreferences();
+      renderNewspaper();
+    }
+
+    function toggleDarkMode() {
+      isDarkMode = !isDarkMode;
+      savePreferences();
+      applyPreferences();
+    }
+
+    function getCustomUserArticles() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_ARTICLES_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomUserArticles(customList) {
+      try {
+        localStorage.setItem(CUSTOM_ARTICLES_KEY, JSON.stringify(customList));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function saveArticles() {
+      // Persist only user-created articles locally so global daily editions stay clean and synchronized
+      const customOnly = articles.filter((a) => String(a.id || '').startsWith('art-custom-'));
+      saveCustomUserArticles(customOnly);
+      renderArchiveDropdown();
+    }
+
+    function renderArchiveDropdown() {
+      const select = document.getElementById('edition-archive-select');
+      if (!select) return;
+
+      let optionsHtml = '';
+      if (!Array.isArray(archiveList) || archiveList.length === 0) {
+        optionsHtml = `<option value="">Edición de Hoy</option>`;
+      } else {
+        optionsHtml = archiveList.map((entry) => {
+          const isToday = entry.date === todayEditionIso;
+          const label = isToday
+            ? `Hoy — ${entry.readableDate}`
+            : `${entry.readableDate}`;
+          const selectedAttr = (selectedEditionIso || todayEditionIso) === entry.date ? 'selected' : '';
+          return `<option value="${escapeHtml(entry.date)}" ${selectedAttr}>${escapeHtml(label)}</option>`;
+        }).join('');
+      }
+
+      const customCount = getCustomUserArticles().length;
+      const localSelected = selectedEditionIso === '__local__' ? 'selected' : '';
+      optionsHtml += `<option value="__local__" ${localSelected}>Mis noticias guardadas (${customCount})</option>`;
+
+      select.innerHTML = optionsHtml;
+    }
+
+    function updateArchiveBanner(isToday, readableDate) {
+      const banner = document.getElementById('archive-viewing-banner');
+      const bannerDate = document.getElementById('archive-banner-date');
+      const badgeLabel = document.getElementById('edition-badge-label');
+      const headerDate = document.getElementById('current-newspaper-date');
+
+      if (readableDate && headerDate) {
+        headerDate.textContent = readableDate;
+      }
+
+      if (!banner) return;
+      if (isToday) {
+        banner.classList.add('hidden');
+        if (badgeLabel) badgeLabel.textContent = 'English Learning & Satire Edition';
+      } else {
+        banner.classList.remove('hidden');
+        if (bannerDate) bannerDate.textContent = readableDate || selectedEditionIso;
+        if (badgeLabel) badgeLabel.textContent = 'Hemeroteca • Edición Archivada';
+      }
+    }
+
+    async function loadGlobalEdition(targetDate = '') {
+      const container = document.getElementById('newspaper-main-grid');
+      if (!isHostedOnVercel()) {
+        selectedEditionIso = '';
+        const custom = getCustomUserArticles();
+        articles = [...custom, ...JSON.parse(JSON.stringify(DEFAULT_ARTICLES))];
+        renderArchiveDropdown();
+        updateArchiveBanner(true, '');
+        renderNewspaper();
+        return;
+      }
+
+      if (container) {
+        container.innerHTML = `
+          <div class="py-16 text-center space-y-3">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#efe9dc] border border-stone-400 text-stone-900 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-red-900"></i>
+              <span>Cargando edición impresa del día...</span>
+            </div>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      try {
+        const query = targetDate ? `?date=${encodeURIComponent(targetDate)}` : '';
+        const res = await fetch(`/api/edition${query}`);
+        if (!res.ok) throw new Error('Failed to load global edition');
+
+        const data = await res.json();
+        todayEditionIso = data.today || '';
+        selectedEditionIso = data.edition?.date || todayEditionIso;
+        archiveList = Array.isArray(data.archive) ? data.archive : [];
+
+        const globalArticles = Array.isArray(data.edition?.articles) ? data.edition.articles : [];
+        const customArticles = data.isToday ? getCustomUserArticles() : [];
+
+        articles = [...customArticles, ...globalArticles];
+        activeReaderArticleId = null;
+        renderArchiveDropdown();
+        updateArchiveBanner(Boolean(data.isToday), data.edition?.readableDate);
+        renderNewspaper();
+      } catch (err) {
+        const custom = getCustomUserArticles();
+        articles = [...custom, ...JSON.parse(JSON.stringify(DEFAULT_ARTICLES))];
+        renderNewspaper();
+      }
+    }
+
+    async function selectArchiveEdition(isoDate) {
+      if (isoDate === '__local__') {
+        selectedEditionIso = '__local__';
+        articles = getCustomUserArticles();
+        activeReaderArticleId = null;
+        renderArchiveDropdown();
+        updateArchiveBanner(false, 'Mis noticias guardadas (este navegador)');
+        renderNewspaper();
+        return;
+      }
+
+      if (!isoDate || isoDate === todayEditionIso) {
+        await loadGlobalEdition('');
+        return;
+      }
+      await loadGlobalEdition(isoDate);
+    }
+
+    // =========================================================================
+    // 3. INITIALIZATION, SHARE LINKS & DATE FORMATTING
+    // =========================================================================
+    let midnightRefreshTimer = null;
+
+    function scheduleMidnightEditionRefresh() {
+      if (midnightRefreshTimer) clearTimeout(midnightRefreshTimer);
+
+      const now = new Date();
+      const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 15, 0
+      );
+      const msUntilMidnight = Math.max(2000, nextMidnight.getTime() - now.getTime());
+
+      midnightRefreshTimer = setTimeout(() => {
+        setFormattedDate();
+        loadGlobalEdition('');
+        scheduleMidnightEditionRefresh();
+      }, msUntilMidnight);
+    }
+
+    function bytesToBase64Url(bytes) {
+      let binary = '';
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function toBase64Url(str) {
+      return bytesToBase64Url(new TextEncoder().encode(str));
+    }
+
+    function fromBase64Url(str) {
+      const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+      const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function encodeSharePayload(payload) {
+      const json = JSON.stringify(payload);
+      try {
+        if (typeof CompressionStream !== 'undefined') {
+          const stream = new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+          const buf = await new Response(stream).arrayBuffer();
+          return 'z' + bytesToBase64Url(new Uint8Array(buf));
+        }
+      } catch (e) { /* fallback below */ }
+      return toBase64Url(json);
+    }
+
+    async function decodeSharePayload(raw) {
+      if (!raw) return null;
+      try {
+        let str = String(raw);
+        try { str = decodeURIComponent(str); } catch (e) { /* keep */ }
+
+        if (str.startsWith('z') && typeof DecompressionStream !== 'undefined') {
+          const bytes = fromBase64Url(str.slice(1));
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+          const json = await new Response(stream).text();
+          return JSON.parse(json);
+        }
+        const plain = new TextDecoder().decode(fromBase64Url(str.startsWith('z') ? str.slice(1) : str));
+        return JSON.parse(plain);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildSharePayload(art) {
+      return {
+        h: String(art.headline || 'The Daily Slop').slice(0, 180),
+        s: String(art.subheadline || '').slice(0, 240),
+        i: (art.imageUrl && /^https?:\/\//i.test(art.imageUrl)) ? art.imageUrl : '',
+        l: art.level || 'B1',
+        c: String(art.category || '').slice(0, 50),
+        a: String(art.author || '').slice(0, 90),
+        v: Array.isArray(art.vocabulary) ? art.vocabulary.slice(0, 8) : [],
+        b: (Array.isArray(art.body) ? art.body : [String(art.body || '')])
+          .map((p) => String(p).trim())
+          .filter(Boolean)
+          .slice(0, 8)
+          .map((p) => p.slice(0, 900))
+      };
+    }
+
+    async function buildArticleShareUrl(art) {
+      if (!art) return window.location.origin + '/';
+      if (art.shortShareUrl) return art.shortShareUrl;
+
+      const payload = buildSharePayload(art);
+
+      try {
+        const res = await fetch('/api/share', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.shortUrl) {
+            art.shortShareUrl = data.shortUrl;
+            saveArticles();
+            return data.shortUrl;
+          }
+        }
+      } catch (e) {
+        // Fallback to compact encoded URL if offline/local
+      }
+
+      const encoded = await encodeSharePayload(payload);
+      return `${window.location.origin}/api/share?d=${encoded}`;
+    }
+
+    async function shareArticleWhatsApp(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+      showToast('Generando enlace corto...');
+      const shareUrl = await buildArticleShareUrl(art);
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    async function copyArticleShareLink(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+      showToast('Generando enlace corto...');
+      const shareUrl = await buildArticleShareUrl(art);
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast(`Link corto copiado: ${shareUrl}`);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Link corto copiado: ${shareUrl}`);
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente.');
+          window.open(shareUrl, '_blank');
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
+    async function tryOpenSharedArticleFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const shortId = params.get('id');
+      const raw = params.get('s') || params.get('d');
+      if (!shortId && !raw) return false;
+
+      let data = null;
+
+      if (shortId) {
+        try {
+          const res = await fetch(`/api/share?id=${encodeURIComponent(shortId)}&format=json`);
+          if (res.ok) {
+            data = await res.json();
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      if (!data && raw) {
+        data = await decodeSharePayload(raw);
+      }
+
+      if (!data || !data.h) return false;
+
+      const todayFormatted = new Date().toLocaleDateString('en-US', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+const sharedArticle = {
+        id: 'art-shared-' + Date.now(),
+        mode: 'real',
+        tone: 'serious',
+        level: data.l || 'B1',
+        category: (data.c || 'SHARED DISPATCH').toUpperCase(),
+        headline: data.h,
+        subheadline: data.s || '',
+        author: data.a || 'By The Daily Slop Wire',
+        date: todayFormatted,
+        imageUrl: data.i || '',
+        imageCaption: data.i ? 'Shared press photo.' : '',
+        vintageFilter: true,
+        body: Array.isArray(data.b) && data.b.length
+          ? data.b
+          : [data.s || 'Shared article.'],
+        vocabulary: Array.isArray(data.v) ? data.v : []
+      };
+
+      articles = [sharedArticle, ...articles.filter(a => a.id !== sharedArticle.id)];
+      activeReaderArticleId = sharedArticle.id;
+      currentLevelFilter = 'ALL';
+      updateFilterButtons();
+      renderNewspaper();
+
+      try {
+        const clean = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, '', clean || '/');
+      } catch (e) { /* ignore */ }
+
+      showToast('Noticia compartida abierta en el diario.');
+      return true;
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadPreferences();
+      setFormattedDate();
+      scheduleMidnightEditionRefresh();
+      renderDigestImageInputs();
+      updateGeneratedPrompt();
+      await loadGlobalEdition('');
+      await tryOpenSharedArticleFromUrl();
+      setupKeywordTooltipEvents();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+
+    function setFormattedDate() {
+      const dateEl = document.getElementById('current-newspaper-date');
+      if (!dateEl) return;
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      dateEl.textContent = now.toLocaleDateString('en-US', options);
+    }
+
+    // =========================================================================
+    // 4. PROMPT GENERATOR & NEWSROOM STUDIO LOGIC
+    // =========================================================================
+    function togglePromptStudio() {
+      const panel = document.getElementById('prompt-studio-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setGeneratorMode(mode) {
+      currentMode = mode;
+
+      ['fake', 'real', 'digest'].forEach(m => {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        const group = document.getElementById(`input-group-${m}`);
+        if (!btn || !group) return;
+        if (m === mode) {
+          btn.classList.remove('border-stone-400', 'bg-[#faf7f0]', 'text-stone-900');
+          btn.classList.add('border-stone-900', 'bg-stone-900', 'text-amber-50');
+          group.classList.remove('hidden');
+        } else {
+          btn.classList.add('border-stone-400', 'bg-[#faf7f0]', 'text-stone-900');
+          btn.classList.remove('border-stone-900', 'bg-stone-900', 'text-amber-50');
+          group.classList.add('hidden');
+        }
+      });
+
+      const singleImgBox = document.getElementById('single-image-config-box');
+      if (singleImgBox) {
+        if (mode === 'digest') {
+          singleImgBox.classList.add('hidden');
+        } else {
+          singleImgBox.classList.remove('hidden');
+        }
+      }
+
+      updateGeneratedPrompt();
+    }
+
+    function renderDigestImageInputs() {
+      const container = document.getElementById('digest-images-container');
+      const countEl = document.getElementById('digest-count-select');
+      if (!container || !countEl) return;
+
+      const count = parseInt(countEl.value, 10) || 3;
+      const existingValues = [];
+      container.querySelectorAll('input').forEach(inp => existingValues.push(inp.value));
+
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const val = existingValues[i] || '';
+        html += `
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-bold text-stone-700 shrink-0">#${i + 1}:</span>
+            <input type="url" data-digest-img-idx="${i}" value="${escapeHtml(val)}"
+              placeholder="URL imagen noticia #${i + 1} (opcional)"
+              oninput="updateGeneratedPrompt()"
+              class="w-full px-2 py-1 rounded border border-stone-400 bg-white text-stone-900 text-xs focus:outline-none focus:ring-1 focus:ring-stone-800" />
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function getDigestImageUrls() {
+      const container = document.getElementById('digest-images-container');
+      if (!container) return [];
+      const urls = [];
+      container.querySelectorAll('input[data-digest-img-idx]').forEach(inp => {
+        urls.push(inp.value.trim());
+      });
+      return urls;
+    }
+
+    function getFunnyAiByline(engine = 'Gemini', sectionTitle = 'Correspondent') {
+      const geminiNames = [
+        `By Juan Carlos Gemini, ${sectionTitle}`,
+        `By Roberto "Tokens" Gemini, ${sectionTitle}`,
+        `By Graciela Alucinación-Gemini, ${sectionTitle}`,
+        `By Héctor Prompt-Gemini, ${sectionTitle}`
+      ];
+      const externalMap = {
+        ChatGPT: `By Pepe GPT, ${sectionTitle}`,
+        Claude: `By Claudio Claude, ${sectionTitle}`,
+        Copilot: `By Carlitos Copilot, ${sectionTitle}`,
+        DeepSeek: `By Domingo DeepSeek, ${sectionTitle}`,
+        Grok: `By Gonzalo Grok, ${sectionTitle}`
+      };
+      if (engine === 'Gemini') {
+        return geminiNames[Math.floor(Math.random() * geminiNames.length)];
+      }
+      return externalMap[engine] || `By Juan Carlos ${engine}, ${sectionTitle}`;
+    }
+
+    function getIllustrativeTopicImage(topicCategory, index = 0) {
+      const catalog = {
+        'Económicas': [
+          'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80'
+        ],
+        'Deportivas': [
+          'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80'
+        ],
+        'Políticas': [
+          'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80'
+        ],
+        'Policiales o de sucesos': [
+          'https://images.unsplash.com/photo-1453873531674-2151bcd01707?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80'
+        ],
+        'Ciencia': [
+          'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'
+        ],
+        'Culturales': [
+          'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=80'
+        ],
+        'Científicas y tecnológicas': [
+          'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80'
+        ],
+        'Sociales y de espectáculos (farándula)': [
+          'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80'
+        ]
+      };
+      const defaultPool = [
+        'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?auto=format&fit=crop&w=900&q=80'
+      ];
+      const pool = catalog[topicCategory] || defaultPool;
+      return pool[index % pool.length];
+    }
+
+    function handleImageUrlPreview() {
+      const url = document.getElementById('image-url-input').value.trim();
+      const wrapper = document.getElementById('image-preview-wrapper');
+      const thumb = document.getElementById('image-preview-thumb');
+      const status = document.getElementById('image-preview-status');
+
+      if (!url) {
+        wrapper.classList.add('hidden');
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      thumb.src = url;
+      status.textContent = url;
+
+      thumb.onerror = () => {
+        status.textContent = 'No se pudo cargar vista previa (verificá el link de imagen).';
+      };
+      thumb.onload = () => {
+        status.textContent = 'Imagen válida lista para publicar.';
+      };
+    }
+
+    function fillSampleImage() {
+      const samples = [
+        'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80',
+        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=80',
+        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80',
+        'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=80'
+      ];
+      const randomImg = samples[Math.floor(Math.random() * samples.length)];
+      document.getElementById('image-url-input').value = randomImg;
+      handleImageUrlPreview();
+      updateGeneratedPrompt();
+    }
+
+    function clearImageUrl() {
+      document.getElementById('image-url-input').value = '';
+      handleImageUrlPreview();
+      updateGeneratedPrompt();
+    }
+
+    function buildPromptText() {
+      const tone = document.getElementById('tone-select').value;
+      const level = document.getElementById('level-select').value;
+      const length = document.getElementById('length-select').value;
+      const imageUrl = document.getElementById('image-url-input').value.trim();
+
+      const toneDescriptions = {
+        satirical: 'dry, deadpan satirical newspaper style (like The Onion), treating absurd premises with utmost journalistic gravity',
+        comic: 'lighthearted, witty, and comedic journalism with clever wordplay and humorous observations',
+        serious: 'objective, formal, and authoritative broadsheet journalism (like The New York Times or The Economist)',
+        light: 'warm, approachable, engaging human-interest feature style'
+      };
+
+      const levelDescriptions = {
+        A1: 'CEFR A1 (Beginner): Use very basic high-frequency vocabulary, short simple sentences, and present/past simple tenses.',
+        A2: 'CEFR A2 (Elementary): Use clear everyday English, straightforward connectors, and accessible sentence structures.',
+        B1: 'CEFR B1 (Intermediate): Use standard newspaper English with clear paragraphs, moderate idiomatic expressions, and natural flow.',
+        B2: 'CEFR B2 (Upper-Intermediate): Use rich journalistic vocabulary, varied clause structures, and nuanced commentary.',
+        C1: 'CEFR C1 (Advanced): Use sophisticated editorial prose, advanced idioms, subtle irony, and complex syntax.'
+      };
+
+      const lengthDescriptions = {
+        short: 'Short briefing (~120–150 words, 2 concise paragraphs)',
+        medium: 'Standard article (~240–300 words, 3 to 4 well-developed paragraphs)',
+        long: 'In-depth feature (~420–500 words, 5 to 6 rich paragraphs)'
+      };
+
+      let taskBlock = '';
+      let imageInstruction = '';
+
+      if (currentMode === 'fake') {
+        const topic = document.getElementById('topic-input').value.trim() || 'A mysterious trend taking over the world';
+        taskBlock = `TASK: Write an entertaining FICTIONAL / SATIRICAL newspaper article for "The Daily Slop" based on this premise: "${topic}".`;
+        imageInstruction = imageUrl
+          ? `IMAGE CONTEXT: The article will be accompanied by this user-provided image URL: "${imageUrl}". Write a fitting newspaper photo caption and set "imageUrl" to "${imageUrl}".`
+          : `IMAGE CONTEXT: Leave "imageUrl" as an empty string "" and "imageCaption" as "".`;
+      } else if (currentMode === 'real') {
+        const realInput = document.getElementById('real-news-input').value.trim() || '[Insert real news URL or article text here]';
+        const looksLikeUrl = /^https?:\/\//i.test(realInput);
+        taskBlock = `TASK: Take the following REAL news link or source text, verify/read its facts, and rewrite/adapt it into clean English for "The Daily Slop":\nSource: "${realInput}"`;
+
+        if (imageUrl) {
+          imageInstruction = `IMAGE CONTEXT: The user explicitly provided this image URL: "${imageUrl}". Use "${imageUrl}" as "imageUrl" and write a fitting caption.`;
+        } else if (looksLikeUrl) {
+          imageInstruction = `IMAGE CONTEXT: No custom image URL was provided. Inspect the original news article at "${realInput}" and extract its main direct image URL (e.g., og:image or main article photo) into "imageUrl" with an appropriate caption. If no reliable direct image URL can be retrieved from the original article, leave "imageUrl" as "" and explain briefly in "imageNote".`;
+        } else {
+          imageInstruction = `IMAGE CONTEXT: No image URL or link was provided. Leave "imageUrl" as "" and "imageCaption" as "".`;
+        }
+      } else {
+        const scope = document.getElementById('digest-scope-select')?.value || 'international';
+        const topicCat = document.getElementById('digest-topic-select')?.value || 'Todas las secciones';
+        const count = parseInt(document.getElementById('digest-count-select')?.value || '3', 10);
+        const extraFocus = document.getElementById('digest-focus-input').value.trim();
+        const customUrls = getDigestImageUrls();
+
+        const scopeLabel = scope === 'local'
+          ? 'LOCAL / NATIONAL news (Argentina & regional focus, Concordia / Entre Ríos / Buenos Aires unless specified otherwise)'
+          : 'INTERNATIONAL / WORLDWIDE news';
+
+        taskBlock = `TASK: Research the ${count} most important real news stories of today.
+- Geographic Scope: ${scopeLabel}
+- Topic / Section Filter: ${topicCat}${extraFocus ? ` (Additional focus: "${extraFocus}")` : ''}
+- Number of distinct news items to produce: ${count}.`;
+
+        const imgLines = customUrls.map((u, idx) =>
+          u
+            ? `  * Story #${idx + 1}: MUST use user-provided imageUrl "${u}".`
+            : `  * Story #${idx + 1}: No URL provided -> search for a real direct news photo URL (og:image / Wikimedia / Unsplash) or leave empty so an illustrative photo is assigned.`
+        ).join('\n');
+
+        return `You are a senior editor at "The Daily Slop", an English-learning broadsheet newspaper.
+${taskBlock}
+
+EDITORIAL PARAMETERS:
+- Tone: ${toneDescriptions[tone]}
+- English Proficiency Target: ${levelDescriptions[level]}
+- Length per story: ${lengthDescriptions[length]}
+- IMAGES PER STORY:
+${imgLines}
+
+OUTPUT FORMAT (Return ONLY valid JSON with a top-level "articles" array containing exactly ${count} news items):
+{
+  "articles": [
+    {
+      "headline": "Punchy broadsheet headline in English",
+      "subheadline": "Engaging subheadline summarizing the story",
+      "category": "${topicCat === 'Todas las secciones' ? 'WORLD / LOCAL BRIEFING' : topicCat.toUpperCase()}",
+      "author": "By Juan Carlos Gemini, Senior Correspondent",
+      "imageUrl": "Direct image URL for this story",
+      "imageCaption": "Short newspaper photo caption",
+      "body": [
+        "Paragraph 1...",
+        "Paragraph 2..."
+      ],
+      "vocabulary": [
+        {
+          "word": "exact word or short expression appearing in the body text",
+          "translation": "traducción precisa al español",
+          "definition": "clear English dictionary definition"
+        }
+      ]
+    }
+  ]
+}
+Include 5 to 7 useful vocabulary items in "vocabulary" per story whose exact "word" appears verbatim inside that story's "body" paragraphs.`;
+      }
+
+      return `You are a senior editor at "The Daily Slop", an English-learning broadsheet newspaper.
+${taskBlock}
+
+EDITORIAL PARAMETERS:
+- Tone: ${toneDescriptions[tone]}
+- English Proficiency Target: ${levelDescriptions[level]}
+- Length: ${lengthDescriptions[length]}
+- ${imageInstruction}
+
+OUTPUT FORMAT (Return ONLY valid JSON matching this exact schema so it can be imported directly):
+{
+  "headline": "Punchy broadsheet headline in English",
+  "subheadline": "Engaging deck/subheadline summarizing the angle",
+  "category": "SHORT SECTION TAG IN ENGLISH (e.g. WORLD BRIEFING, SCIENCE, CULTURE)",
+  "author": "By Juan Carlos Gemini, Senior Correspondent",
+  "imageUrl": "${imageUrl || ''}",
+  "imageCaption": "Short newspaper photo caption (if imageUrl is present)",
+  "imageNote": "Optional note if original image could not be extracted",
+  "body": [
+    "Paragraph 1...",
+    "Paragraph 2..."
+  ],
+  "vocabulary": [
+    {
+      "word": "exact word or short expression appearing in the body text",
+      "translation": "traducción precisa al español",
+      "definition": "clear English dictionary definition"
+    }
+  ]
+}
+Include 5 to 8 useful vocabulary items in "vocabulary" whose exact "word" appears verbatim inside the "body" paragraphs.`;
+    }
+
+    function updateGeneratedPrompt() {
+      const output = document.getElementById('generated-prompt-output');
+      if (output) output.value = buildPromptText();
+    }
+
+    function copyGeneratedPrompt() {
+      const textarea = document.getElementById('generated-prompt-output');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        const btnText = document.getElementById('copy-btn-text');
+        btnText.textContent = '¡Copiado!';
+        showToast('Prompt copiado al portapapeles.');
+        setTimeout(() => {
+          btnText.textContent = 'Copiar Prompt';
+        }, 2000);
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente. Seleccioná el texto y usá Ctrl+C.');
+      }
+    }
+
+    // =========================================================================
+    // 4B. PARSE & PUBLISH PASTED RESPONSE FROM EXTERNAL AI
+    // =========================================================================
+    function publishFromExternalResponse() {
+      const rawInput = document.getElementById('external-ai-response-input').value.trim();
+      if (!rawInput) {
+        showToast('Pegá primero la respuesta generada por la otra IA.');
+        return;
+      }
+
+      const tone = document.getElementById('tone-select').value;
+      const level = document.getElementById('level-select').value;
+      const userImageUrl = document.getElementById('image-url-input').value.trim();
+      const vintageFilter = document.getElementById('bw-filter-checkbox').checked;
+      const externalBrand = document.getElementById('external-ai-brand-select')?.value || 'ChatGPT';
+      const todayFormatted = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      const cleaned = rawInput
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/```\s*$/i, '')
+        .trim();
+
+      let parsedData = null;
+      try {
+        parsedData = JSON.parse(cleaned);
+      } catch (e) {
+        const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          try {
+            parsedData = JSON.parse(jsonMatch[0]);
+          } catch (innerErr) {
+            parsedData = null;
+          }
+        }
+      }
+
+      let newArticlesList = [];
+
+      if (parsedData && typeof parsedData === 'object' && Array.isArray(parsedData.articles) && parsedData.articles.length > 0) {
+        const customDigestImgs = getDigestImageUrls();
+        const topicCat = document.getElementById('digest-topic-select')?.value || 'Todas las secciones';
+
+        parsedData.articles.forEach((item, idx) => {
+          const bodyArray = Array.isArray(item.body)
+            ? item.body.map(p => String(p).trim()).filter(Boolean)
+            : String(item.body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+          if (bodyArray.length === 0) return;
+
+          const manualUrl = customDigestImgs[idx] || '';
+          const aiUrl = typeof item.imageUrl === 'string' && /^https?:\/\//i.test(item.imageUrl.trim()) ? item.imageUrl.trim() : '';
+          const resolvedImg = manualUrl || aiUrl || getIllustrativeTopicImage(topicCat, idx);
+
+          const vocabArray = Array.isArray(item.vocabulary)
+            ? item.vocabulary.filter(v => v && v.word).map(v => ({
+                word: String(v.word).trim(),
+                translation: String(v.translation || 'Ver diccionario').trim(),
+                definition: String(v.definition || 'Key term in context.').trim()
+              }))
+            : [];
+
+          newArticlesList.push({
+            id: 'art-custom-' + Date.now() + '-' + idx,
+            mode: 'digest',
+            tone: tone,
+            level: level,
+            category: (item.category || topicCat || 'DAILY DIGEST').toUpperCase(),
+            headline: item.headline || `Daily Digest #${idx + 1}`,
+            subheadline: item.subheadline || '',
+            author: getFunnyAiByline(externalBrand, 'Digest Desk'),
+            date: todayFormatted,
+            imageUrl: resolvedImg,
+            imageCaption: item.imageCaption || 'Archivo fotográfico ilustrativo de The Daily Slop.',
+            vintageFilter: vintageFilter,
+            body: bodyArray,
+            vocabulary: vocabArray
+          });
+        });
+
+        if (newArticlesList.length === 0) {
+          showToast('No se encontraron noticias válidas en el JSON del resumen.');
+          return;
+        }
+        showToast(`¡Resumen cargado (${newArticlesList.length} noticias) firmado por ${externalBrand}!`);
+      } else if (parsedData && typeof parsedData === 'object' && (parsedData.headline || parsedData.body)) {
+        const finalImageUrl = userImageUrl || (typeof parsedData.imageUrl === 'string' ? parsedData.imageUrl.trim() : '');
+        const bodyArray = Array.isArray(parsedData.body)
+          ? parsedData.body.map(p => String(p).trim()).filter(Boolean)
+          : String(parsedData.body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+
+        if (bodyArray.length === 0) {
+          showToast('El JSON pegado no contiene párrafos en "body".');
+          return;
+        }
+
+        const vocabArray = Array.isArray(parsedData.vocabulary)
+          ? parsedData.vocabulary.filter(v => v && v.word).map(v => ({
+              word: String(v.word).trim(),
+              translation: String(v.translation || 'Ver diccionario').trim(),
+              definition: String(v.definition || 'Key term in context.').trim()
+            }))
+          : [];
+
+        newArticlesList.push({
+          id: 'art-custom-' + Date.now(),
+          mode: currentMode,
+          tone: tone,
+          level: level,
+          category: (parsedData.category || 'EXTERNAL AI DISPATCH').toUpperCase(),
+          headline: parsedData.headline || 'Untitled AI Dispatch',
+          subheadline: parsedData.subheadline || 'Imported into The Daily Slop from an external language model.',
+          author: getFunnyAiByline(externalBrand, 'Special Correspondent'),
+          date: todayFormatted,
+          imageUrl: finalImageUrl,
+          imageCaption: finalImageUrl ? (parsedData.imageCaption || 'Illustration accompanying the report.') : '',
+          vintageFilter: vintageFilter,
+          body: bodyArray,
+          vocabulary: vocabArray
+        });
+
+        if (!finalImageUrl && currentMode === 'real') {
+          showToast('Noticia cargada, pero no se encontró imagen en la respuesta.');
+        } else {
+          showToast('¡Noticia cargada desde la respuesta pegada!');
+        }
+      } else {
+        const lines = cleaned.split(/\n+/).map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) {
+          showToast('El texto pegado es muy corto. Pegá el JSON o el artículo completo.');
+          return;
+        }
+
+        const headline = lines[0].replace(/^#+\s*/, '');
+        const paragraphs = lines.slice(1);
+
+        newArticlesList.push({
+          id: 'art-custom-' + Date.now(),
+          mode: currentMode,
+          tone: tone,
+          level: level,
+          category: 'EXTERNAL AI DISPATCH',
+          headline: headline,
+          subheadline: paragraphs[0].slice(0, 140) + (paragraphs[0].length > 140 ? '...' : ''),
+          author: getFunnyAiByline(externalBrand, 'Wire Correspondent'),
+          date: todayFormatted,
+          imageUrl: userImageUrl,
+          imageCaption: userImageUrl ? 'Provided illustration.' : '',
+          vintageFilter: vintageFilter,
+          body: paragraphs,
+          vocabulary: []
+        });
+
+        showToast('Texto plano convertido y publicado como noticia.');
+      }
+
+      articles = [...newArticlesList, ...articles];
+      saveArticles();
+      document.getElementById('external-ai-response-input').value = '';
+      renderNewspaper();
+    }
+
+    // =========================================================================
+    // 5. DIRECT GEMINI API GENERATION & PUBLISHING
+    // =========================================================================
+    function getGeminiEndpoint() {
+      if (isHostedOnVercel()) {
+        return '/api/gemini';
+      }
+      const apiKey = "";
+      return `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    }
+
+    async function generateAndPublishArticle() {
+      const btn = document.getElementById('btn-generate-ai');
+      const statusMsg = document.getElementById('ai-status-msg');
+
+      const tone = document.getElementById('tone-select').value;
+      const level = document.getElementById('level-select').value;
+      const userImageUrl = document.getElementById('image-url-input').value.trim();
+      const vintageFilter = document.getElementById('bw-filter-checkbox').checked;
+
+      if (currentMode === 'fake' && !document.getElementById('topic-input').value.trim()) {
+        showToast('Escribí un tema o idea para la noticia falsa primero.');
+        document.getElementById('topic-input').focus();
+        return;
+      }
+
+      const realInputVal = document.getElementById('real-news-input').value.trim();
+      if (currentMode === 'real' && !realInputVal) {
+        showToast('Pegá el link o texto de la noticia real para adaptarla.');
+        document.getElementById('real-news-input').focus();
+        return;
+      }
+
+      const realInputHasUrl = /^https?:\/\//i.test(realInputVal);
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70', 'cursor-not-allowed');
+      statusMsg.classList.remove('hidden');
+      statusMsg.textContent = currentMode === 'real' && !userImageUrl && realInputHasUrl
+        ? 'La rotativa está redactando y buscando la imagen de la noticia original...'
+        : 'La rotativa está redactando y maquetando tu noticia...';
+
+      try {
+        const apiUrl = getGeminiEndpoint();
+
+        const useSearch = (currentMode === 'real' || currentMode === 'digest');
+        const todayFormatted = new Date().toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+
+        if (currentMode === 'digest') {
+          const scope = document.getElementById('digest-scope-select')?.value || 'international';
+          const topicCat = document.getElementById('digest-topic-select')?.value || 'Todas las secciones';
+          const count = parseInt(document.getElementById('digest-count-select')?.value || '3', 10);
+          const customDigestImgs = getDigestImageUrls();
+
+          const systemInstruction = `You are the editor-in-chief of "The Daily Slop", an English-learning broadsheet newspaper.
+Always respond with a valid JSON object containing an "articles" array with exactly ${count} real news stories from today.
+Ensure the English difficulty strictly matches CEFR level (${level}).
+For each story, extract 5 to 7 notable words or short expressions appearing verbatim in "body" into "vocabulary" with Spanish translation and English definition.
+For "imageUrl", attempt to provide a real direct news image URL related to that story if found via search, or leave "" if unavailable.`;
+
+          const userPrompt = buildPromptText();
+
+          const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }],
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            tools: [{ google_search: {} }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "OBJECT",
+                properties: {
+                  articles: {
+                    type: "ARRAY",
+                    items: {
+                      type: "OBJECT",
+                      properties: {
+                        headline: { type: "STRING" },
+                        subheadline: { type: "STRING" },
+                        category: { type: "STRING" },
+                        imageUrl: { type: "STRING" },
+                        imageCaption: { type: "STRING" },
+                        body: {
+                          type: "ARRAY",
+                          items: { type: "STRING" }
+                        },
+                        vocabulary: {
+                          type: "ARRAY",
+                          items: {
+                            type: "OBJECT",
+                            properties: {
+                              word: { type: "STRING" },
+                              translation: { type: "STRING" },
+                              definition: { type: "STRING" }
+                            },
+                            required: ["word", "translation", "definition"]
+                          }
+                        }
+                      },
+                      required: ["headline", "subheadline", "category", "body", "vocabulary"]
+                    }
+                  }
+                },
+                required: ["articles"]
+              }
+            }
+          };
+
+          const result = await fetchGeminiWithBackoff(apiUrl, payload);
+          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) throw new Error('No digest content returned by model.');
+
+          const cleanedJson = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          const digestData = JSON.parse(cleanedJson);
+          const items = Array.isArray(digestData.articles) ? digestData.articles : [];
+
+          if (items.length === 0) throw new Error('Empty digest array.');
+
+          const scopeTag = scope === 'local' ? 'LOCAL' : 'INTERNATIONAL';
+          const generatedDigestArticles = items.map((item, idx) => {
+            const manualImg = customDigestImgs[idx] || '';
+            const candidateImg = (item.imageUrl || '').trim();
+            const hasValidAiImg = /^https?:\/\/.+\.(jpg|jpeg|png|webp|gif|avif)/i.test(candidateImg);
+            const resolvedImg = manualImg || (hasValidAiImg ? candidateImg : getIllustrativeTopicImage(topicCat, idx));
+            const usedFallbackImg = !manualImg && !hasValidAiImg;
+
+            const catLabel = topicCat === 'Todas las secciones'
+              ? `${scopeTag} • ${(item.category || 'BRIEFING').toUpperCase()}`
+              : `${scopeTag} • ${topicCat.toUpperCase()}`;
+
+            return {
+              id: 'art-custom-' + Date.now() + '-' + idx,
+              mode: 'digest',
+              tone: tone,
+              level: level,
+              category: catLabel,
+              headline: item.headline || `Daily Digest #${idx + 1}`,
+              subheadline: item.subheadline || '',
+              author: getFunnyAiByline('Gemini', `${scope === 'local' ? 'Local' : 'Global'} Desk`),
+              date: todayFormatted,
+              imageUrl: resolvedImg,
+              imageCaption: item.imageCaption || (usedFallbackImg ? 'Fotografía ilustrativa de archivo seleccionada por la redacción.' : 'Fotografía de prensa.'),
+              vintageFilter: vintageFilter,
+              body: Array.isArray(item.body) && item.body.length > 0 ? item.body : ['Article text unavailable.'],
+              vocabulary: Array.isArray(item.vocabulary) ? item.vocabulary : []
+            };
+          });
+
+          articles = [...generatedDigestArticles.reverse(), ...articles];
+          saveArticles();
+
+          if (currentLevelFilter !== 'ALL' && currentLevelFilter !== level) {
+            setLevelFilter('ALL');
+          } else {
+            renderNewspaper();
+          }
+
+          showToast(`¡Resumen del día publicado (${generatedDigestArticles.length} noticias redactadas por Juan Carlos Gemini)!`);
+          return;
+        }
+
+        const systemInstruction = `You are the editor-in-chief of "The Daily Slop", an English-learning broadsheet newspaper.
+Always respond with a valid JSON object matching the exact schema requested.
+Ensure the English difficulty strictly matches the requested CEFR level (${level}).
+For "vocabulary", extract 5 to 8 notable words or short expressions that appear verbatim in the "body" paragraphs, providing their accurate Spanish translation and clear English definition.
+If adapting a real news URL and no custom image URL was provided by the user, attempt to find the direct main image URL (e.g. og:image or primary article photo) from that news source and place it in "extractedImageUrl". If no valid direct image URL can be retrieved, set "extractedImageUrl" to "".`;
+
+        const userPrompt = buildPromptText() + `\n\nIMPORTANT: Return ONLY raw JSON with keys: "headline", "subheadline", "category", "author", "extractedImageUrl", "imageCaption", "body" (array of strings), and "vocabulary" (array of {"word", "translation", "definition"}).`;
+
+        const payload = {
+          contents: [{ parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                headline: { type: "STRING" },
+                subheadline: { type: "STRING" },
+                category: { type: "STRING" },
+                author: { type: "STRING" },
+                extractedImageUrl: { type: "STRING" },
+                imageCaption: { type: "STRING" },
+                body: {
+                  type: "ARRAY",
+                  items: { type: "STRING" }
+                },
+                vocabulary: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      word: { type: "STRING" },
+                      translation: { type: "STRING" },
+                      definition: { type: "STRING" }
+                    },
+                    required: ["word", "translation", "definition"]
+                  }
+                }
+              },
+              required: ["headline", "subheadline", "category", "author", "body", "vocabulary"]
+            }
+          }
+        };
+
+        if (useSearch) {
+          payload.tools = [{ google_search: {} }];
+        }
+
+        const result = await fetchGeminiWithBackoff(apiUrl, payload);
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+        if (!rawText) {
+          throw new Error('No content returned by model.');
+        }
+
+        const cleanedJson = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        const articleData = JSON.parse(cleanedJson);
+
+        let finalImageUrl = '';
+        let imageStatusNote = '';
+
+        if (userImageUrl) {
+          finalImageUrl = userImageUrl;
+        } else if (currentMode === 'real') {
+          const candidateImg = (articleData.extractedImageUrl || '').trim();
+          if (/^https?:\/\/.+\.(jpg|jpeg|png|webp|gif|avif)/i.test(candidateImg) || /^https?:\/\//i.test(candidateImg)) {
+            finalImageUrl = candidateImg;
+            imageStatusNote = 'Imagen obtenida desde la noticia original.';
+          } else {
+            finalImageUrl = '';
+            imageStatusNote = realInputHasUrl
+              ? 'No se pudo obtener una imagen de la noticia original. Podés agregar una URL manualmente si querés.'
+              : 'No se indicó link ni URL de imagen, por lo que la noticia se publicó sin foto.';
+          }
+        }
+
+        const newArticle = {
+          id: 'art-custom-' + Date.now(),
+          mode: currentMode,
+          tone: tone,
+          level: level,
+          category: (articleData.category || 'SPECIAL EDITION').toUpperCase(),
+          headline: articleData.headline || 'Untitled AI Dispatch',
+          subheadline: articleData.subheadline || '',
+          author: getFunnyAiByline('Gemini', currentMode === 'real' ? 'Adaptation Desk' : 'Satire Correspondent'),
+          date: todayFormatted,
+          imageUrl: finalImageUrl,
+          imageCaption: finalImageUrl ? (articleData.imageCaption || 'Archival photograph supplied to The Daily Slop.') : '',
+          vintageFilter: vintageFilter,
+          body: Array.isArray(articleData.body) && articleData.body.length > 0 ? articleData.body : ['Article text unavailable.'],
+          vocabulary: Array.isArray(articleData.vocabulary) ? articleData.vocabulary : []
+        };
+
+        articles.unshift(newArticle);
+        saveArticles();
+
+        if (currentLevelFilter !== 'ALL' && currentLevelFilter !== level) {
+          setLevelFilter('ALL');
+        } else {
+          renderNewspaper();
+        }
+
+        if (imageStatusNote) {
+          showToast(`Noticia publicada. ${imageStatusNote}`);
+        } else {
+          showToast('¡Nueva noticia publicada en portada!');
+        }
+      } catch (err) {
+        showToast('No se pudo conectar con la IA en este momento. Podés copiar el prompt arriba y pegarlo en ChatGPT o Claude.');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+        statusMsg.classList.add('hidden');
+      }
+    }
+
+    async function fetchGeminiWithBackoff(url, payload, retries = 4, delay = 1000) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if ((response.status === 429 || response.status >= 500) && attempt < retries) {
+              await new Promise(res => setTimeout(res, delay * Math.pow(2, attempt)));
+              continue;
+            }
+            throw new Error(`HTTP error ${response.status}`);
+          }
+
+          return await response.json();
+        } catch (error) {
+          if (attempt === retries) throw error;
+          await new Promise(res => setTimeout(res, delay * Math.pow(2, attempt)));
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5B. SAVE & LOAD ARTICLES (EXPORT / IMPORT JSON)
+    // =========================================================================
+    function downloadJsonFile(dataObj, filename) {
+      const jsonStr = JSON.stringify(dataObj, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportAllArticles() {
+      if (!articles || articles.length === 0) {
+        showToast('No hay noticias para guardar.');
+        return;
+      }
+      const dateSlug = new Date().toISOString().slice(0, 10);
+      downloadJsonFile({
+        source: 'The Daily Slop',
+        exportedAt: new Date().toISOString(),
+        articles: articles
+      }, `the-daily-slop-edicion-${dateSlug}.json`);
+      showToast(`Edición completa guardada (${articles.length} noticias).`);
+    }
+
+    function exportSingleArticle(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+      const slug = (art.headline || 'noticia')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '')
+        .slice(0, 40) || 'noticia';
+      downloadJsonFile({
+        source: 'The Daily Slop',
+        exportedAt: new Date().toISOString(),
+        article: art
+      }, `daily-slop-${slug}.json`);
+      showToast('Noticia guardada en archivo .json.');
+    }
+
+    function importArticlesFromFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          let importedList = [];
+
+          if (Array.isArray(parsed)) {
+            importedList = parsed;
+          } else if (parsed && Array.isArray(parsed.articles)) {
+            importedList = parsed.articles;
+          } else if (parsed && parsed.article && typeof parsed.article === 'object') {
+            importedList = [parsed.article];
+          } else if (parsed && (parsed.headline || parsed.body)) {
+            importedList = [parsed];
+          }
+
+          if (importedList.length === 0) {
+            showToast('El archivo seleccionado no contiene noticias válidas.');
+            return;
+          }
+
+          const normalized = importedList.map((item, idx) => ({
+            id: 'art-custom-' + Date.now() + '-' + idx,
+            mode: item.mode || 'fake',
+            tone: item.tone || 'satirical',
+            level: item.level || 'B1',
+            category: (item.category || 'ARCHIVED DISPATCH').toUpperCase(),
+            headline: item.headline || 'Archived Headline',
+            subheadline: item.subheadline || '',
+            author: item.author || 'By Juan Carlos Gemini, Archive Desk',
+            date: item.date || new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+            imageUrl: item.imageUrl || '',
+            imageCaption: item.imageCaption || '',
+            vintageFilter: item.vintageFilter !== undefined ? Boolean(item.vintageFilter) : true,
+            body: Array.isArray(item.body) ? item.body : [String(item.body || '')],
+            vocabulary: Array.isArray(item.vocabulary) ? item.vocabulary : []
+          }));
+
+          articles = [...normalized, ...articles];
+          saveArticles();
+          renderNewspaper();
+          showToast(normalized.length === 1
+            ? '¡Noticia cargada y publicada en portada!'
+            : `¡${normalized.length} noticias cargadas en el diario!`);
+        } catch (err) {
+          showToast('Error al leer el archivo JSON. Verificá que sea válido.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 6. NEWSPAPER BROADSHEET & MODERN RENDERING & FILTERING
+    // =========================================================================
+    function setLevelFilter(level) {
+      currentLevelFilter = level;
+      updateFilterButtons();
+      renderNewspaper();
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.level-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === currentLevelFilter) {
+          btn.classList.add('bg-stone-900', 'text-amber-50');
+          btn.classList.remove('hover:bg-stone-200');
+        } else {
+          btn.classList.remove('bg-stone-900', 'text-amber-50');
+          btn.classList.add('hover:bg-stone-200');
+        }
+      });
+    }
+
+    function getToneLabel(tone) {
+      const map = {
+        satirical: 'Satírico',
+        comic: 'Cómico',
+        serious: 'Serio',
+        light: 'Ligero'
+      };
+      return map[tone] || tone;
+    }
+
+    function getModeLabel(mode) {
+      const map = {
+        fake: 'Ficción / Sátira',
+        real: 'Noticia Real Adaptada',
+        digest: 'Resumen del Día'
+      };
+      return map[mode] || mode;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderParagraphWithKeywords(paragraphText, vocabulary) {
+      const safeParagraph = escapeHtml(paragraphText || '');
+      if (!Array.isArray(vocabulary) || vocabulary.length === 0) {
+        return safeParagraph;
+      }
+
+      const validEntries = vocabulary
+        .filter(v => v && typeof v.word === 'string' && v.word.trim().length > 0)
+        .map(v => ({
+          word: v.word.trim(),
+          translation: (v.translation || '').trim(),
+          definition: (v.definition || '').trim()
+        }))
+        .sort((a, b) => b.word.length - a.word.length);
+
+      if (validEntries.length === 0) return safeParagraph;
+
+      const entryLookup = new Map();
+      const escapedPatterns = [];
+
+      validEntries.forEach(entry => {
+        const escapedWordForHtml = escapeHtml(entry.word);
+        const key = escapedWordForHtml.toLowerCase();
+        if (!entryLookup.has(key)) {
+          entryLookup.set(key, entry);
+          const regexSafe = escapedWordForHtml.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          escapedPatterns.push(regexSafe);
+        }
+      });
+
+      const combinedRegex = new RegExp(`(?<![A-Za-z0-9_])(${escapedPatterns.join('|')})(?![A-Za-z0-9_])`, 'gi');
+
+      return safeParagraph.replace(combinedRegex, (matchedText) => {
+        const info = entryLookup.get(matchedText.toLowerCase());
+        if (!info) return matchedText;
+        return `<span class="kw-highlight" tabindex="0" data-kw-word="${escapeHtml(info.word)}" data-kw-trans="${escapeHtml(info.translation)}" data-kw-def="${escapeHtml(info.definition)}">${matchedText}</span>`;
+      });
+    }
+    
+    function getParagraphText(para) {
+      if (typeof para === 'string') return para;
+      if (para && typeof para === 'object') return String(para.text || '');
+      return '';
+    }
+
+    function getParagraphImage(para) {
+      if (para && typeof para === 'object' && para.imageUrl) {
+        return {
+          imageUrl: String(para.imageUrl).trim(),
+          imageCaption: String(para.imageCaption || '').trim()
+        };
+      }
+      return null;
+    }
+
+    function getArticleBodyPlainText(body) {
+      if (!Array.isArray(body)) return String(body || '');
+      return body.map(p => getParagraphText(p)).filter(Boolean).join(' ');
+    }
+
+    function getSelectedImageMode() {
+      const el = document.getElementById('image-mode-select');
+      return el ? el.value : 'ai';
+    }
+
+    function handleImageModeChange() {
+      const imgMode = getSelectedImageMode();
+      const singleWrap = document.getElementById('manual-single-image-wrap');
+      const digestBox = document.getElementById('digest-manual-images-box');
+
+      if (singleWrap) {
+        if (imgMode === 'manual' && currentMode !== 'digest') {
+          singleWrap.classList.remove('hidden');
+        } else {
+          singleWrap.classList.add('hidden');
+        }
+      }
+
+      if (digestBox) {
+        if (imgMode === 'manual' && currentMode === 'digest') {
+          digestBox.classList.remove('hidden');
+        } else {
+          digestBox.classList.add('hidden');
+        }
+      }
+
+      if (imgMode === 'none') {
+        const inp = document.getElementById('image-url-input');
+        if (inp) inp.value = '';
+        handleImageUrlPreview();
+      }
+    }
+
+    function buildSingleDigestArticleFromItems(items, { topicCat, tone, level, vintageFilter, scopeTag, todayFormatted, customDigestImgs, authorName, imageMode }) {
+      const mergedBody = [];
+      const mergedVocab = [];
+
+      items.forEach((item, idx) => {
+        let resolvedImg = '';
+        let resolvedCaption = '';
+
+        if (imageMode === 'manual') {
+          resolvedImg = (customDigestImgs[idx] || '').trim();
+          resolvedCaption = resolvedImg ? (item.imageCaption || `Noticia #${idx + 1}: ${item.headline || ''}`) : '';
+        } else if (imageMode === 'ai') {
+          const aiImg = typeof item.imageUrl === 'string' && /^https?:\/\//i.test(item.imageUrl.trim())
+            ? item.imageUrl.trim()
+            : '';
+          resolvedImg = aiImg || getIllustrativeTopicImage(topicCat, idx);
+          resolvedCaption = item.imageCaption || (aiImg ? 'Fotografía de prensa.' : 'Fotografía ilustrativa de archivo.');
+        } else {
+          resolvedImg = '';
+          resolvedCaption = '';
+        }
+
+        const rawParas = Array.isArray(item.body)
+          ? item.body.map(p => String(p).trim()).filter(Boolean)
+          : String(item.body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+
+        const firstText = item.headline
+          ? `**${String(item.headline).trim()}**${item.subheadline ? ` — ${String(item.subheadline).trim()}` : ''}${rawParas[0] ? ` ${rawParas[0]}` : ''}`
+          : (rawParas[0] || '');
+
+        if (firstText) {
+          mergedBody.push({
+            text: firstText,
+            imageUrl: resolvedImg,
+            imageCaption: resolvedCaption
+          });
+        }
+
+        rawParas.slice(1).forEach(p => {
+          mergedBody.push(p);
+        });
+
+        if (Array.isArray(item.vocabulary)) {
+          item.vocabulary.forEach(v => {
+            if (v && v.word) {
+              mergedVocab.push({
+                word: String(v.word).trim(),
+                translation: String(v.translation || 'Ver diccionario').trim(),
+                definition: String(v.definition || 'Key term in context.').trim()
+              });
+            }
+          });
+        }
+      });
+
+      const sectionTitle = topicCat === 'Todas las secciones' ? 'Resumen del Día' : topicCat;
+      return {
+        id: 'art-custom-' + Date.now(),
+        mode: 'digest',
+        tone,
+        level,
+        category: `${scopeTag} • ${topicCat === 'Todas las secciones' ? 'DAILY DIGEST' : topicCat.toUpperCase()}`,
+        headline: `Daily Digest: ${sectionTitle}`,
+        subheadline: `${items.length} news stories compiled into a single briefing with section images.`,
+        author: authorName,
+        date: todayFormatted,
+        imageUrl: '',
+        imageCaption: '',
+        vintageFilter,
+        body: mergedBody.length > 0 ? mergedBody : ['No digest content available.'],
+        vocabulary: mergedVocab.slice(0, 12)
+      };
+    }
+    
+    function renderNewspaper() {
+      const container = document.getElementById('newspaper-main-grid');
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      resetAllTtsButtons();
+      hideKeywordTooltip();
+
+      if (activeReaderArticleId) {
+        const selectedArticle = articles.find(a => a.id === activeReaderArticleId);
+        if (selectedArticle) {
+          renderFocusedArticleView(container, selectedArticle);
+          if (window.lucide) lucide.createIcons();
+          return;
+        } else {
+          activeReaderArticleId = null;
+        }
+      }
+
+      const filtered = currentLevelFilter === 'ALL'
+        ? articles
+        : articles.filter(a => a.level === currentLevelFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center space-y-3">
+            <p class="headline-serif text-2xl font-bold text-stone-800">No hay noticias para el nivel ${currentLevelFilter}</p>
+            <p class="text-sm text-stone-600">Abrí "La Redacción" arriba para generar una noticia en nivel ${currentLevelFilter} o volvé a mostrar todos los niveles.</p>
+            <button onclick="setLevelFilter('ALL')" class="px-4 py-2 bg-stone-900 text-amber-50 text-xs font-bold uppercase tracking-wider rounded cursor-pointer">
+              Ver Toda la Edición
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const lead = filtered[0];
+      const secondary = filtered.slice(1);
+
+      if (currentLayout === 'modern') {
+        renderModernFrontPage(container, lead, secondary);
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      let html = `<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">`;
+
+      // LEFT / CENTER COLUMN: LEAD STORY (8 cols on desktop)
+      html += `
+        <article class="lg:col-span-8 lg:border-r lg:border-stone-400 lg:pr-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="stamp-badge text-[10px] px-2 py-0.5 text-red-900">${escapeHtml(lead.category)}</span>
+              <span class="stamp-badge text-[10px] px-2 py-0.5 text-stone-800">Level ${escapeHtml(lead.level)}</span>
+              <span class="text-[11px] font-semibold text-stone-600">• ${getToneLabel(lead.tone)}</span>
+            </div>
+            <div class="no-print flex items-center gap-2">
+              <button onclick="shareArticleWhatsApp('${lead.id}')" title="Compartir por WhatsApp" class="text-emerald-800 hover:text-emerald-600 transition cursor-pointer">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteArticle('${lead.id}')" title="Eliminar noticia" class="text-stone-400 hover:text-red-800 transition cursor-pointer">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <h2 onclick="openArticleView('${lead.id}')"
+            class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3 hover:text-red-950 transition cursor-pointer">
+            ${escapeHtml(lead.headline)}
+          </h2>
+
+          ${lead.subheadline ? `
+            <p class="headline-serif italic text-base sm:text-lg text-stone-700 leading-snug mb-3">
+              ${escapeHtml(lead.subheadline)}
+            </p>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 pb-3 mb-4 border-b border-stone-300">
+            <span class="font-semibold uppercase tracking-wider text-stone-800">${escapeHtml(lead.author)}</span>
+            <span>${escapeHtml(lead.date)}</span>
+          </div>
+
+          ${lead.imageUrl ? `
+            <figure onclick="openArticleView('${lead.id}')" class="mb-5 bg-[#efe9dc] p-2 border border-stone-400 cursor-pointer group">
+              <div class="overflow-hidden bg-stone-300 max-h-[380px]">
+                <img src="${escapeHtml(lead.imageUrl)}" alt="${escapeHtml(lead.headline)}"
+                  onerror="this.parentElement.parentElement.style.display='none'"
+                  class="w-full h-auto max-h-[380px] object-cover ${lead.vintageFilter ? 'newspaper-photo' : 'newspaper-photo-color'} group-hover:scale-[1.01] transition-transform duration-500" />
+              </div>
+              ${lead.imageCaption ? `
+                <figcaption class="text-[11px] italic text-stone-700 pt-2 px-1 flex items-center justify-between gap-2">
+                  <span>${escapeHtml(lead.imageCaption)}</span>
+                  <span class="text-[10px] uppercase not-italic font-bold text-stone-500 shrink-0">Press Photo</span>
+                </figcaption>
+              ` : ''}
+            </figure>
+          ` : ''}
+
+          <!-- Multi-column Lead Body Preview -->
+          <div class="body-serif text-stone-900 text-[15px] sm:text-base leading-relaxed space-y-3.5 md:columns-2 md:gap-6">
+            ${lead.body.map((para, idx) => `
+              <p class="${idx === 0 ? 'drop-cap' : ''} break-inside-avoid-column">
+                ${renderParagraphWithKeywords(para, lead.vocabulary)}
+              </p>
+            `).join('')}
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-stone-300 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs text-stone-600">
+              <i data-lucide="book-open" class="w-4 h-4 text-red-900"></i>
+              <span>${lead.vocabulary ? lead.vocabulary.length : 0} palabras clave con diccionario</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="shareArticleWhatsApp('${lead.id}')"
+                class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider rounded transition cursor-pointer">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp</span>
+              </button>
+              <button onclick="openArticleView('${lead.id}')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider rounded transition cursor-pointer">
+                <span>Abrir Noticia Completa</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+
+      // RIGHT COLUMN: SECONDARY STORIES & SIDEBAR DISPATCHES (4 cols on desktop)
+      html += `<aside class="lg:col-span-4 space-y-6">`;
+
+      if (secondary.length > 0) {
+        html += `
+          <div class="border-b-2 border-stone-900 pb-1 flex items-center justify-between">
+            <h3 class="headline-serif font-bold text-sm uppercase tracking-widest text-stone-900">Más en Esta Edición</h3>
+            <span class="text-[11px] text-stone-600">${secondary.length} notas</span>
+          </div>
+        `;
+
+        secondary.forEach((art, index) => {
+          html += `
+            <article class="${index < secondary.length - 1 ? 'pb-5 border-b border-stone-400' : ''}">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-red-900">${escapeHtml(art.category)}</span>
+                  <span class="text-stone-400">•</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.2 border border-stone-700 text-stone-900 uppercase">Lvl ${escapeHtml(art.level)}</span>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                  <button onclick="shareArticleWhatsApp('${art.id}')" title="Compartir por WhatsApp" class="text-emerald-800 hover:text-emerald-600 transition cursor-pointer">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button onclick="deleteArticle('${art.id}')" title="Eliminar noticia" class="text-stone-400 hover:text-red-800 transition cursor-pointer">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <h4 onclick="openArticleView('${art.id}')"
+                class="headline-serif text-xl font-bold text-stone-900 leading-snug mb-2 hover:text-red-950 cursor-pointer transition">
+                ${escapeHtml(art.headline)}
+              </h4>
+
+              ${art.imageUrl ? `
+                <div onclick="openArticleView('${art.id}')" class="mb-2.5 overflow-hidden border border-stone-400 bg-stone-200 cursor-pointer">
+                  <img src="${escapeHtml(art.imageUrl)}" alt="${escapeHtml(art.headline)}"
+                    onerror="this.parentElement.style.display='none'"
+                    class="w-full h-36 object-cover ${art.vintageFilter ? 'newspaper-photo' : 'newspaper-photo-color'}" />
+                </div>
+              ` : ''}
+
+              <p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-2.5">
+                ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
+              </p>
+
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-[11px] text-stone-500 italic">${getToneLabel(art.tone)}</span>
+                <button onclick="openArticleView('${art.id}')"
+                  class="font-bold uppercase tracking-wider text-stone-900 hover:text-red-900 inline-flex items-center gap-1 cursor-pointer">
+                  <span>Leer nota</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </article>
+          `;
+        });
+      }
+
+      // Newspaper Classifieds / Weather Filler Box for Authentic Broadsheet Vibe
+      html += `
+        <div class="bg-[#efe9dc] border border-stone-500 p-4 rounded-sm space-y-2.5">
+          <div class="border-b border-stone-400 pb-1 flex items-center justify-between">
+            <span class="headline-serif font-bold text-xs uppercase tracking-widest text-stone-900">Avisos Clasificados & Pronóstico</span>
+            <i data-lucide="cloud-sun" class="w-4 h-4 text-stone-700"></i>
+          </div>
+          <p class="body-serif text-xs text-stone-700 leading-relaxed">
+            <strong>PRONÓSTICO:</strong> 85% de probabilidad de alucinaciones sintácticas por la mañana, despejando hacia sintaxis impecable por la tarde.
+          </p>
+          <div class="thin-rule"></div>
+          <p class="body-serif text-xs text-stone-700 leading-relaxed">
+            <strong>SE BUSCA:</strong> Corrector humano con paciencia infinita para explicar por qué los humanos tienen exactamente cinco dedos por mano.
+          </p>
+        </div>
+      `;
+
+      html += `</aside></div>`;
+      container.innerHTML = html;
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function renderModernFrontPage(container, lead, secondary) {
+      let html = `
+        <!-- MODERN HERO FEATURE CARD -->
+        <article class="mb-8 rounded-2xl overflow-hidden border border-stone-300 bg-[#f9f6f0] shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            ${lead.imageUrl ? `
+              <div onclick="openArticleView('${lead.id}')" class="lg:col-span-7 relative min-h-[260px] sm:min-h-[360px] bg-stone-300 cursor-pointer overflow-hidden group">
+                <img src="${escapeHtml(lead.imageUrl)}" alt="${escapeHtml(lead.headline)}"
+                  onerror="this.parentElement.style.display='none'"
+                  class="w-full h-full object-cover newspaper-photo-color group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-red-900 text-amber-50 text-[10px] font-bold uppercase tracking-wider shadow">
+                    ${escapeHtml(lead.category)}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-stone-900/90 text-amber-200 text-[10px] font-bold uppercase tracking-wider shadow">
+                    Level ${escapeHtml(lead.level)}
+                  </span>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="${lead.imageUrl ? 'lg:col-span-5' : 'lg:col-span-12'} p-5 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-red-900">
+                    ${!lead.imageUrl ? `<span>${escapeHtml(lead.category)} • Lvl ${escapeHtml(lead.level)}</span>` : `<span>Portada Destacada • ${getToneLabel(lead.tone)}</span>`}
+                  </div>
+                  <div class="no-print flex items-center gap-2">
+                    <button onclick="shareArticleWhatsApp('${lead.id}')" title="Compartir por WhatsApp" class="text-emerald-800 hover:text-emerald-600 transition cursor-pointer">
+                      <i data-lucide="share-2" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="deleteArticle('${lead.id}')" title="Eliminar noticia" class="text-stone-400 hover:text-red-800 transition cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <h2 onclick="openArticleView('${lead.id}')"
+                  class="headline-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 leading-tight mb-3 hover:text-red-900 transition cursor-pointer">
+                  ${escapeHtml(lead.headline)}
+                </h2>
+
+                ${lead.subheadline ? `
+                  <p class="text-sm sm:text-base text-stone-700 leading-relaxed mb-4">
+                    ${escapeHtml(lead.subheadline)}
+                  </p>
+                ` : ''}
+
+                <p class="body-serif text-sm text-stone-800 leading-relaxed line-clamp-4 mb-4">
+                  ${renderParagraphWithKeywords(lead.body[0] || '', lead.vocabulary)}
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-stone-300 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-[11px] text-stone-600">
+                  <span class="font-bold text-stone-900 block">${escapeHtml(lead.author)}</span>
+                  <span>${escapeHtml(lead.date)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="shareArticleWhatsApp('${lead.id}')"
+                    class="no-print inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                    <span>WhatsApp</span>
+                  </button>
+                  <button onclick="openArticleView('${lead.id}')"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                    <span>Leer artículo</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+
+      if (secondary.length > 0) {
+        html += `
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="headline-serif text-lg sm:text-xl font-bold text-stone-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-900 inline-block"></span>
+              <span>Últimas Noticias & Despachos</span>
+            </h3>
+            <span class="text-xs text-stone-600 font-medium">${secondary.length} artículos</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+        `;
+
+        secondary.forEach((art) => {
+          html += `
+            <article class="rounded-xl overflow-hidden border border-stone-300 bg-[#f9f6f0] flex flex-col justify-between hover:shadow-md transition">
+              <div>
+                ${art.imageUrl ? `
+                  <div onclick="openArticleView('${art.id}')" class="relative h-44 bg-stone-300 overflow-hidden cursor-pointer group">
+                    <img src="${escapeHtml(art.imageUrl)}" alt="${escapeHtml(art.headline)}"
+                      onerror="this.parentElement.style.display='none'"
+                      class="w-full h-full object-cover newspaper-photo-color group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-stone-900/90 text-amber-200 text-[10px] font-bold uppercase">
+                      Lvl ${escapeHtml(art.level)}
+                    </span>
+                  </div>
+                ` : ''}
+
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-red-900 truncate">${escapeHtml(art.category)}</span>
+                    <div class="no-print flex items-center gap-2 shrink-0">
+                      <button onclick="shareArticleWhatsApp('${art.id}')" title="Compartir por WhatsApp" class="text-emerald-800 hover:text-emerald-600 transition cursor-pointer">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button onclick="deleteArticle('${art.id}')" title="Eliminar noticia" class="text-stone-400 hover:text-red-800 transition cursor-pointer">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <h4 onclick="openArticleView('${art.id}')"
+                    class="headline-serif text-lg font-bold text-stone-900 leading-snug mb-2 hover:text-red-900 cursor-pointer transition">
+                    ${escapeHtml(art.headline)}
+                  </h4>
+
+                  <p class="body-serif text-xs sm:text-sm text-stone-700 leading-relaxed line-clamp-3">
+                    ${renderParagraphWithKeywords(art.body[0] || '', art.vocabulary)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-4 py-3 border-t border-stone-300 flex items-center justify-between text-xs">
+                <span class="text-[11px] text-stone-600 truncate max-w-[65%]">${escapeHtml(art.author.replace(/^By\s+/i, ''))}</span>
+                <button onclick="openArticleView('${art.id}')"
+                  class="font-bold text-stone-900 hover:text-red-900 inline-flex items-center gap-1 cursor-pointer shrink-0">
+                  <span>Abrir</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </article>
+          `;
+        });
+
+        html += `</div>`;
+      }
+
+      // Horizontal Weather & Classifieds Strip for Modern Mode
+      html += `
+        <div class="rounded-xl bg-[#efe9dc] border border-stone-300 p-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-stone-700">
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="cloud-sun" class="w-4 h-4 text-red-900 shrink-0 mt-0.5"></i>
+            <p><strong>PRONÓSTICO SINTÁCTICO:</strong> 85% de probabilidad de alucinaciones creativas por la mañana, despejando hacia inglés fluido por la tarde.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-red-900 shrink-0 mt-0.5"></i>
+            <p><strong>AVISO DE REDACCIÓN:</strong> Usá el botón <em>"La Redacción (Crear Noticia)"</em> arriba para redactar notas nuevas o resumir la actualidad.</p>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 7. INTEGRATED ARTICLE READER VIEW (MAIN ARTICLE + COMPACT SIDEBAR)
+    // =========================================================================
+    function openArticleView(articleId) {
+      activeReaderArticleId = articleId;
+      renderNewspaper();
+      const sheet = document.querySelector('.newspaper-sheet');
+      if (sheet) {
+        sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function closeArticleView() {
+      if (!activeReaderArticleId) return;
+      activeReaderArticleId = null;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      resetAllTtsButtons();
+      renderNewspaper();
+    }
+
+    function toggleReaderImageDrawer() {
+      const drawer = document.getElementById('reader-image-editor-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) {
+        const input = document.getElementById('reader-edit-image-url');
+        if (input) input.focus();
+      }
+    }
+
+    function updateArticleImageFromReader(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+      const inputEl = document.getElementById('reader-edit-image-url');
+      const bwEl = document.getElementById('reader-edit-image-bw');
+      if (!inputEl) return;
+
+      const newUrl = inputEl.value.trim();
+      art.imageUrl = newUrl;
+      art.shortShareUrl = null;
+      if (bwEl) {
+        art.vintageFilter = bwEl.checked;
+      }
+      if (newUrl && !art.imageCaption) {
+        art.imageCaption = 'Fotografía editorial actualizada en The Daily Slop.';
+      } else if (!newUrl) {
+        art.imageCaption = '';
+      }
+
+      saveArticles();
+      renderNewspaper();
+      showToast(newUrl ? 'Imagen de la noticia actualizada.' : 'Imagen quitada de la noticia.');
+    }
+
+    function clearArticleImageFromReader(articleId) {
+      const inputEl = document.getElementById('reader-edit-image-url');
+      if (inputEl) inputEl.value = '';
+      updateArticleImageFromReader(articleId);
+    }
+
+    function renderFocusedArticleView(container, art) {
+      const otherArticles = articles.filter(a => a.id !== art.id);
+      const useVintagePhoto = currentLayout === 'classic' && art.vintageFilter;
+
+      let html = `
+        <!-- Top Return & Editorial Reader Controls Bar -->
+        <div class="no-print mb-6 bg-[#efe9dc] border border-stone-400 rounded p-3 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="closeArticleView()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-xs">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>Volver a Primera Plana</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Share WhatsApp & Copy Short Link -->
+            <button onclick="shareArticleWhatsApp('${art.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span>Compartir WhatsApp</span>
+            </button>
+
+            <button onclick="copyArticleShareLink('${art.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="link" class="w-3.5 h-3.5 text-stone-800"></i>
+              <span>Copiar Link</span>
+            </button>
+
+            <!-- Font Size Controls -->
+            <div class="inline-flex items-center bg-white border border-stone-400 rounded overflow-hidden" title="Tamaño de letra">
+              <button onclick="changeReaderFontSize(-0.1)" class="px-2.5 py-1 hover:bg-stone-200 text-xs font-bold text-stone-800 cursor-pointer">A-</button>
+              <span class="px-1.5 text-[10px] font-semibold text-stone-500 border-x border-stone-300">Texto</span>
+              <button onclick="changeReaderFontSize(0.1)" class="px-2.5 py-1 hover:bg-stone-200 text-xs font-bold text-stone-800 cursor-pointer">A+</button>
+            </div>
+
+            <!-- Read Aloud Button -->
+            <button onclick="speakCurrentArticle()" id="btn-speak-article"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-red-900"></i>
+              <span>Listen (EN)</span>
+            </button>
+
+            <!-- Save Single Article -->
+            <button onclick="exportSingleArticle('${art.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-stone-200 border border-stone-400 text-stone-900 text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-stone-800"></i>
+              <span>Guardar Noticia</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          <!-- MAIN FOCUSED ARTICLE (8 cols on desktop) -->
+          <article class="lg:col-span-8 lg:border-r lg:border-stone-400 lg:pr-8">
+            <!-- Editorial Tags Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="stamp-badge text-[10px] px-2 py-0.5 text-red-900">${escapeHtml(art.category)}</span>
+                <span class="stamp-badge text-[10px] px-2 py-0.5 text-stone-800">Level ${escapeHtml(art.level)}</span>
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-stone-200 border border-stone-400 text-stone-800 rounded-sm">
+                  Tono: ${escapeHtml(getToneLabel(art.tone))}
+                </span>
+                <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-[#faf7f0] border border-stone-300 text-stone-700 rounded-sm">
+                  ${escapeHtml(getModeLabel(art.mode))}
+                </span>
+              </div>
+              <button onclick="deleteArticle('${art.id}')" title="Eliminar noticia" class="no-print text-stone-400 hover:text-red-800 transition cursor-pointer">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="para-tts-wrap mb-3">
+              <button type="button"
+                data-para-key="${escapeHtml(art.id)}-headline"
+                onclick="toggleParagraphSpeech(this, '${encodeURIComponent(art.headline || '')}', '${escapeHtml(art.level)}')"
+                title="Escuchar titular en inglés"
+                class="no-print para-tts-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-900 text-amber-50 border border-stone-700 text-[10px] font-bold uppercase tracking-wider shadow-md cursor-pointer">
+                <i data-lucide="volume-2" class="w-3 h-3"></i>
+                <span>Escuchar</span>
+              </button>
+              <h2 class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight">
+                ${escapeHtml(art.headline)}
+              </h2>
+            </div>
+
+            ${art.subheadline ? `
+              <div class="para-tts-wrap mb-4">
+                <button type="button"
+                  data-para-key="${escapeHtml(art.id)}-subheadline"
+                  onclick="toggleParagraphSpeech(this, '${encodeURIComponent(art.subheadline)}', '${escapeHtml(art.level)}')"
+                  title="Escuchar copete en inglés"
+                  class="no-print para-tts-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-900 text-amber-50 border border-stone-700 text-[10px] font-bold uppercase tracking-wider shadow-md cursor-pointer">
+                  <i data-lucide="volume-2" class="w-3 h-3"></i>
+                  <span>Escuchar</span>
+                </button>
+                <p class="headline-serif italic text-lg sm:text-xl text-stone-700 leading-snug">
+                  ${escapeHtml(art.subheadline)}
+                </p>
+              </div>
+            ` : ''}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 pb-3 mb-5 border-b border-stone-400">
+              <span class="font-bold uppercase tracking-wider text-stone-900">${escapeHtml(art.author)}</span>
+              <span>${escapeHtml(art.date)}</span>
+            </div>
+
+            <!-- Article Photo + Discrete Dropdown Trigger to Change/Add Image -->
+            <div class="mb-6">
+              ${art.imageUrl ? `
+                <figure class="bg-[#efe9dc] p-2.5 border border-stone-400">
+                  <img src="${escapeHtml(art.imageUrl)}" alt="${escapeHtml(art.headline)}"
+                    class="w-full max-h-[440px] object-cover ${useVintagePhoto ? 'newspaper-photo' : 'newspaper-photo-color'}" />
+                  <figcaption class="text-xs italic text-stone-700 pt-2 px-1 flex flex-wrap items-center justify-between gap-2">
+                    <span>${escapeHtml(art.imageCaption || '')}</span>
+                    <button type="button" onclick="toggleReaderImageDrawer()"
+                      class="no-print inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/90 hover:bg-white border border-stone-400 text-stone-800 not-italic text-[11px] font-semibold transition cursor-pointer">
+                      <i data-lucide="image" class="w-3 h-3 text-red-900"></i>
+                      <span>Cambiar imagen</span>
+                    </button>
+                  </figcaption>
+                </figure>
+              ` : `
+                <div class="no-print flex justify-end">
+                  <button type="button" onclick="toggleReaderImageDrawer()"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#faf7f0] hover:bg-stone-200 border border-stone-400 text-stone-800 text-xs font-semibold transition cursor-pointer">
+                    <i data-lucide="image-plus" class="w-3.5 h-3.5 text-red-900"></i>
+                    <span>Agregar imagen</span>
+                  </button>
+                </div>
+              `}
+
+              <!-- Collapsible Dropdown Drawer for Image URL Editing -->
+              <div id="reader-image-editor-drawer" class="no-print hidden mt-2 bg-[#faf7f0] border border-stone-400 rounded p-3 shadow-sm space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="reader-edit-image-url" class="text-[11px] font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
+                    <i data-lucide="link" class="w-3 h-3 text-red-900"></i>
+                    <span>URL de la imagen</span>
+                  </label>
+                  <button type="button" onclick="toggleReaderImageDrawer()" class="text-stone-500 hover:text-stone-900 cursor-pointer" title="Cerrar">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="url" id="reader-edit-image-url" value="${escapeHtml(art.imageUrl || '')}"
+                    placeholder="Pegá la nueva URL de imagen (https://...)"
+                    class="flex-1 px-2.5 py-1.5 rounded border border-stone-400 bg-white text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-stone-800" />
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="updateArticleImageFromReader('${art.id}')"
+                      class="px-3 py-1.5 rounded bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+                      Aplicar
+                    </button>
+                    ${art.imageUrl ? `
+                      <button type="button" onclick="clearArticleImageFromReader('${art.id}')"
+                        class="px-2.5 py-1.5 rounded border border-stone-400 bg-white hover:bg-red-50 text-red-800 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+                        Quitar
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-stone-700 cursor-pointer select-none">
+                  <input type="checkbox" id="reader-edit-image-bw" ${art.vintageFilter ? 'checked' : ''}
+                    onchange="updateArticleImageFromReader('${art.id}')"
+                    class="rounded border-stone-400 text-stone-900 focus:ring-stone-800">
+                  <span>Filtro B/N Prensa (en modo Clásico)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Full Article Body -->
+            <div id="reader-article-body" style="font-size: ${currentFontSize}rem;"
+              class="body-serif text-stone-900 leading-relaxed space-y-4">
+              ${art.body.map((para, idx) => {
+                const paraKey = `${art.id}-p-${idx}`;
+                const safeEncoded = encodeURIComponent(para);
+                return `
+                <div class="para-tts-wrap">
+                  <button type="button"
+                    data-para-key="${escapeHtml(paraKey)}"
+                    onclick="toggleParagraphSpeech(this, '${safeEncoded}', '${escapeHtml(art.level)}')"
+                    title="Escuchar este párrafo en inglés"
+                    class="no-print para-tts-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-900 text-amber-50 border border-stone-700 text-[10px] font-bold uppercase tracking-wider shadow-md cursor-pointer">
+                    <i data-lucide="volume-2" class="w-3 h-3"></i>
+                    <span>Escuchar</span>
+                  </button>
+                  <p class="${idx === 0 ? 'drop-cap' : ''}">
+                    ${renderParagraphWithKeywords(para, art.vocabulary)}
+                  </p>
+                </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Bottom Return Button -->
+            <div class="no-print mt-8 pt-4 border-t border-stone-400 flex items-center justify-between">
+              <button onclick="closeArticleView()"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-stone-900 hover:bg-stone-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>Volver a Primera Plana</span>
+              </button>
+              <span class="text-xs text-stone-500 italic">Fin de la nota</span>
+            </div>
+          </article>
+
+          <!-- RIGHT COMPACT SIDEBAR: OTHER ARTICLES (4 cols on desktop) -->
+          <aside class="lg:col-span-4 space-y-4">
+            <div class="border-b-2 border-stone-900 pb-1.5 flex items-center justify-between">
+              <h3 class="headline-serif font-bold text-sm uppercase tracking-widest text-stone-900">Otras Noticias</h3>
+              <button onclick="closeArticleView()" class="no-print text-[11px] font-bold text-red-900 hover:underline cursor-pointer">
+                Portada
+              </button>
+            </div>
+
+            ${otherArticles.length > 0 ? otherArticles.map((other, idx) => `
+              <article onclick="openArticleView('${other.id}')"
+                class="group cursor-pointer ${idx < otherArticles.length - 1 ? 'pb-3.5 border-b border-stone-300' : ''} flex gap-3 items-start hover:bg-[#efe9dc]/60 p-1.5 -mx-1.5 rounded transition">
+                ${other.imageUrl ? `
+                  <img src="${escapeHtml(other.imageUrl)}" alt="${escapeHtml(other.headline)}"
+                    onerror="this.style.display='none'"
+                    class="w-20 h-16 object-cover shrink-0 border border-stone-400 ${(currentLayout === 'classic' && other.vintageFilter) ? 'newspaper-photo' : 'newspaper-photo-color'}" />
+                ` : ''}
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-0.5">
+                    <span class="text-red-900 truncate">${escapeHtml(other.category)}</span>
+                    <span>•</span>
+                    <span class="text-stone-900 shrink-0">Lvl ${escapeHtml(other.level)}</span>
+                  </div>
+                  <h4 class="headline-serif text-sm font-bold text-stone-900 leading-snug group-hover:text-red-900 transition line-clamp-3">
+                    ${escapeHtml(other.headline)}
+                  </h4>
+                </div>
+              </article>
+            `).join('') : `
+              <p class="text-xs text-stone-600 italic">No hay otras noticias cargadas en esta edición.</p>
+            `}
+          </aside>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function changeReaderFontSize(delta) {
+      currentFontSize = Math.min(1.45, Math.max(0.85, +(currentFontSize + delta).toFixed(2)));
+      const bodyEl = document.getElementById('reader-article-body');
+      if (bodyEl) {
+        bodyEl.style.fontSize = `${currentFontSize}rem`;
+      }
+    }
+
+    let activeTtsParaKey = null;
+
+    function toggleParagraphSpeech(btnEl, encodedText, level = 'B1') {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta lectura en voz alta.');
+        return;
+      }
+
+      const key = btnEl.dataset.paraKey;
+
+      if (activeTtsParaKey === key) {
+        window.speechSynthesis.cancel();
+        resetAllTtsButtons();
+        if (typeof btnEl.blur === 'function') btnEl.blur();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      resetAllTtsButtons();
+
+      const text = decodeURIComponent(encodedText);
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = (level === 'A1' || level === 'A2') ? 0.85 : 0.96;
+
+      activeTtsParaKey = key;
+      setTtsButtonPlaying(btnEl, true);
+
+      utterance.onend = () => {
+        if (activeTtsParaKey === key) resetAllTtsButtons();
+      };
+      utterance.onerror = () => {
+        if (activeTtsParaKey === key) resetAllTtsButtons();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function setTtsButtonPlaying(btnEl, isPlaying) {
+      if (!btnEl) return;
+      if (isPlaying) {
+        btnEl.classList.add('is-playing', 'bg-red-900', 'border-red-950');
+        btnEl.classList.remove('bg-stone-900', 'border-stone-700');
+        btnEl.innerHTML = `<i data-lucide="square" class="w-3 h-3 fill-current"></i><span>Reproduciendo</span>`;
+      } else {
+        btnEl.classList.remove('is-playing', 'bg-red-900', 'border-red-950');
+        btnEl.classList.add('bg-stone-900', 'border-stone-700');
+        btnEl.innerHTML = `<i data-lucide="volume-2" class="w-3 h-3"></i><span>Escuchar</span>`;
+        if (typeof btnEl.blur === 'function') btnEl.blur();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetAllTtsButtons() {
+      activeTtsParaKey = null;
+      document.querySelectorAll('.para-tts-btn').forEach((btn) => {
+        setTtsButtonPlaying(btn, false);
+      });
+    }
+
+    function speakCurrentArticle() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta lectura en voz alta.');
+        return;
+      }
+
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        showToast('Lectura detenida.');
+        return;
+      }
+
+      const art = articles.find(a => a.id === activeReaderArticleId);
+      if (!art) return;
+
+      const fullText = `${art.headline}. ${art.subheadline || ''}. ${art.body.join(' ')}`;
+      const utterance = new SpeechSynthesisUtterance(fullText);
+      utterance.lang = 'en-US';
+      utterance.rate = art.level === 'A1' || art.level === 'A2' ? 0.85 : 0.96;
+
+      window.speechSynthesis.speak(utterance);
+      showToast('Leyendo noticia en inglés...');
+    }
+
+    function deleteArticle(articleId) {
+      articles = articles.filter(a => a.id !== articleId);
+      saveArticles();
+      if (activeReaderArticleId === articleId) {
+        activeReaderArticleId = null;
+      }
+      renderNewspaper();
+      showToast('Noticia eliminada de la edición.');
+    }
+
+    // =========================================================================
+    // 7B. KEYWORD HOVER / TAP DICTIONARY TOOLTIP LOGIC
+    // =========================================================================
+    let activeKeywordEl = null;
+
+    function setupKeywordTooltipEvents() {
+      document.addEventListener('mouseover', (e) => {
+        const kw = e.target.closest('.kw-highlight');
+        if (kw) {
+          showKeywordTooltip(kw);
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        const kw = e.target.closest('.kw-highlight');
+        if (kw && (!e.relatedTarget || !kw.contains(e.relatedTarget))) {
+          hideKeywordTooltip();
+        }
+      });
+
+      document.addEventListener('focusin', (e) => {
+        const kw = e.target.closest('.kw-highlight');
+        if (kw) showKeywordTooltip(kw);
+      });
+
+      document.addEventListener('focusout', (e) => {
+        const kw = e.target.closest('.kw-highlight');
+        if (kw) hideKeywordTooltip();
+      });
+
+      document.addEventListener('click', (e) => {
+        const kw = e.target.closest('.kw-highlight');
+        if (kw) {
+          e.stopPropagation();
+          if (activeKeywordEl === kw) {
+            hideKeywordTooltip();
+          } else {
+            showKeywordTooltip(kw);
+          }
+        } else {
+          hideKeywordTooltip();
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        if (activeKeywordEl) positionKeywordTooltip(activeKeywordEl);
+      }, { passive: true });
+    }
+
+    function showKeywordTooltip(el) {
+      const tooltip = document.getElementById('keyword-tooltip');
+      if (!tooltip) return;
+
+      activeKeywordEl = el;
+      document.getElementById('kw-tip-word').textContent = el.dataset.kwWord || el.textContent;
+      document.getElementById('kw-tip-translation').textContent = el.dataset.kwTrans || 'Sin traducción disponible';
+      document.getElementById('kw-tip-definition').textContent = el.dataset.kwDef || 'No definition available.';
+
+      tooltip.classList.remove('hidden');
+      positionKeywordTooltip(el);
+    }
+
+    function positionKeywordTooltip(el) {
+      const tooltip = document.getElementById('keyword-tooltip');
+      if (!tooltip || tooltip.classList.contains('hidden')) return;
+
+      const rect = el.getBoundingClientRect();
+      const tipRect = tooltip.getBoundingClientRect();
+      const margin = 10;
+
+      let top = rect.top - tipRect.height - margin;
+      if (top < 8) {
+        top = rect.bottom + margin;
+      }
+
+      let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+      if (left < 8) left = 8;
+      if (left + tipRect.width > window.innerWidth - 8) {
+        left = window.innerWidth - tipRect.width - 8;
+      }
+
+      tooltip.style.top = `${Math.round(top)}px`;
+      tooltip.style.left = `${Math.round(left)}px`;
+    }
+
+    function hideKeywordTooltip() {
+      const tooltip = document.getElementById('keyword-tooltip');
+      if (tooltip) {
+        tooltip.classList.add('hidden');
+      }
+      activeKeywordEl = null;
+    }
+
+    // =========================================================================
+    // 8. TOAST FEEDBACK UTILITY
+    // =========================================================================
+    let toastTimeout;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+        banner.classList.remove('translate-y-0', 'opacity-100');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>

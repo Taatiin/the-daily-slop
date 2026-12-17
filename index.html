@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Daily Slop" />
   <meta property="og:title" content="The Daily Slop — AI Broadsheet & English Press" />
-  <meta property="og:description" content="Interactive English newspaper: satire, real-news adaptations, and daily digests leveled from A1 to C1." />
+  <meta property="og:description" content="AI-hallucinated journalism for curious English learners." />
   <meta property="og:image" content="https://thedailyslop.vercel.app/og-image.jpg" />
   <meta property="og:image:secure_url" content="https://thedailyslop.vercel.app/og-image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -19,7 +19,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Daily Slop — AI Broadsheet & English Press" />
-  <meta name="twitter:description" content="Interactive English newspaper for language learners." />
+  <meta name="twitter:description" content="AI-hallucinated journalism for curious English learners." />
   <meta name="twitter:image" content="https://thedailyslop.vercel.app/og-image.jpg" />
 
   <!-- Tailwind CSS -->
@@ -324,6 +324,84 @@
       border: 1px solid #d97706;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+
+    /* Floating TTS Button for Headline, Subheadline & Paragraphs */
+    .para-tts-wrap {
+      position: relative;
+    }
+    .para-tts-btn {
+      position: absolute;
+      top: -10px;
+      right: -6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+      z-index: 20;
+    }
+    .para-tts-wrap:hover .para-tts-btn,
+    .para-tts-btn.is-playing {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .para-tts-btn.is-playing {
+      opacity: 0.45 !important;
+      background-color: rgba(127, 29, 29, 0.72) !important;
+      border-color: rgba(254, 202, 202, 0.45) !important;
+    }
+    .para-tts-btn.is-playing:hover {
+      opacity: 0.92 !important;
+      background-color: rgba(127, 29, 29, 0.95) !important;
+    }
+
+    /* =====================================================================
+       MODERN EDITORIAL READER VIEW OVERRIDES
+       ===================================================================== */
+    body.layout-modern #newspaper-main-grid .bg-\[\#efe9dc\] {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      border-radius: 12px;
+    }
+    body.layout-modern #newspaper-main-grid .bg-\[\#faf7f0\] {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      border-radius: 10px;
+    }
+    body.layout-modern #newspaper-main-grid .bg-white {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.layout-modern #newspaper-main-grid .lg\:border-r {
+      border-color: #e2e8f0 !important;
+    }
+    body.layout-modern #newspaper-main-grid .border-stone-400,
+    body.layout-modern #newspaper-main-grid .border-stone-300 {
+      border-color: #e2e8f0 !important;
+    }
+    body.layout-modern #newspaper-main-grid .border-stone-900 {
+      border-color: #0f172a !important;
+    }
+    body.layout-modern #newspaper-main-grid figure {
+      border-radius: 12px;
+    }
+    body.layout-modern #newspaper-main-grid figure img {
+      border-radius: 8px;
+    }
+    body.layout-modern #newspaper-main-grid aside article:hover {
+      background-color: #f1f5f9 !important;
+    }
+    body.dark-mode.layout-modern #newspaper-main-grid .bg-\[\#efe9dc\],
+    body.dark-mode.layout-modern #newspaper-main-grid .bg-\[\#faf7f0\] {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode.layout-modern #newspaper-main-grid .bg-white {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode.layout-modern #newspaper-main-grid aside article:hover {
+      background-color: #1e293b !important;
     }
 
     @media print {
@@ -684,7 +762,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-2 text-xs text-stone-700 pb-3 border-b border-stone-800">
         <div class="md:text-left font-medium">
           <span class="uppercase tracking-widest font-bold text-stone-900">Vol. XLII — No. 14,089</span>
-          <span class="block text-[11px] text-stone-600 italic">"All the News That's Fit to Hallucinate"</span>
+          <span class="block text-[11px] text-stone-600 italic">"Confidently Wrong Since 2026"</span>
         </div>
 
         <div class="flex items-center justify-center">
@@ -704,6 +782,9 @@
         <h1 onclick="closeArticleView()" class="masthead-title text-5xl sm:text-7xl lg:text-8xl text-stone-900 select-none cursor-pointer hover:opacity-90 transition" title="Volver a la Primera Plana">
           The Daily Slop
         </h1>
+        <p class="headline-serif italic text-sm sm:text-base text-stone-700 mt-2">
+          AI-hallucinated journalism for curious English learners.
+        </p>
       </div>
 
       <!-- Section & English Level Filter Bar -->
@@ -1008,25 +1089,32 @@
       // Persist only user-created articles locally so global daily editions stay clean and synchronized
       const customOnly = articles.filter((a) => String(a.id || '').startsWith('art-custom-'));
       saveCustomUserArticles(customOnly);
+      renderArchiveDropdown();
     }
 
     function renderArchiveDropdown() {
       const select = document.getElementById('edition-archive-select');
       if (!select) return;
 
+      let optionsHtml = '';
       if (!Array.isArray(archiveList) || archiveList.length === 0) {
-        select.innerHTML = `<option value="">Edición de Hoy</option>`;
-        return;
+        optionsHtml = `<option value="">Edición de Hoy</option>`;
+      } else {
+        optionsHtml = archiveList.map((entry) => {
+          const isToday = entry.date === todayEditionIso;
+          const label = isToday
+            ? `Hoy — ${entry.readableDate}`
+            : `${entry.readableDate}`;
+          const selectedAttr = (selectedEditionIso || todayEditionIso) === entry.date ? 'selected' : '';
+          return `<option value="${escapeHtml(entry.date)}" ${selectedAttr}>${escapeHtml(label)}</option>`;
+        }).join('');
       }
 
-      select.innerHTML = archiveList.map((entry) => {
-        const isToday = entry.date === todayEditionIso;
-        const label = isToday
-          ? `Hoy — ${entry.readableDate}`
-          : `${entry.readableDate}`;
-        const selectedAttr = (selectedEditionIso || todayEditionIso) === entry.date ? 'selected' : '';
-        return `<option value="${escapeHtml(entry.date)}" ${selectedAttr}>${escapeHtml(label)}</option>`;
-      }).join('');
+      const customCount = getCustomUserArticles().length;
+      const localSelected = selectedEditionIso === '__local__' ? 'selected' : '';
+      optionsHtml += `<option value="__local__" ${localSelected}>Mis noticias guardadas (${customCount})</option>`;
+
+      select.innerHTML = optionsHtml;
     }
 
     function updateArchiveBanner(isToday, readableDate) {
@@ -1053,8 +1141,11 @@
     async function loadGlobalEdition(targetDate = '') {
       const container = document.getElementById('newspaper-main-grid');
       if (!isHostedOnVercel()) {
+        selectedEditionIso = '';
         const custom = getCustomUserArticles();
         articles = [...custom, ...JSON.parse(JSON.stringify(DEFAULT_ARTICLES))];
+        renderArchiveDropdown();
+        updateArchiveBanner(true, '');
         renderNewspaper();
         return;
       }
@@ -1097,6 +1188,16 @@
     }
 
     async function selectArchiveEdition(isoDate) {
+      if (isoDate === '__local__') {
+        selectedEditionIso = '__local__';
+        articles = getCustomUserArticles();
+        activeReaderArticleId = null;
+        renderArchiveDropdown();
+        updateArchiveBanner(false, 'Mis noticias guardadas (este navegador)');
+        renderNewspaper();
+        return;
+      }
+
       if (!isoDate || isoDate === todayEditionIso) {
         await loadGlobalEdition('');
         return;
@@ -2343,6 +2444,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     function renderNewspaper() {
       const container = document.getElementById('newspaper-main-grid');
       if (window.speechSynthesis) window.speechSynthesis.cancel();
+      resetAllTtsButtons();
       hideKeywordTooltip();
 
       if (activeReaderArticleId) {
@@ -2726,6 +2828,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       if (!activeReaderArticleId) return;
       activeReaderArticleId = null;
       if (window.speechSynthesis) window.speechSynthesis.cancel();
+      resetAllTtsButtons();
       renderNewspaper();
     }
 
@@ -2839,14 +2942,34 @@ If adapting a real news URL and no custom image URL was provided by the user, at
               </button>
             </div>
 
-            <h2 class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight mb-3">
-              ${escapeHtml(art.headline)}
-            </h2>
+            <div class="para-tts-wrap mb-3">
+              <button type="button"
+                data-para-key="${escapeHtml(art.id)}-headline"
+                onclick="toggleParagraphSpeech(this, '${encodeURIComponent(art.headline || '')}', '${escapeHtml(art.level)}')"
+                title="Escuchar titular en inglés"
+                class="no-print para-tts-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-900 text-amber-50 border border-stone-700 text-[10px] font-bold uppercase tracking-wider shadow-md cursor-pointer">
+                <i data-lucide="volume-2" class="w-3 h-3"></i>
+                <span>Escuchar</span>
+              </button>
+              <h2 class="headline-serif text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 leading-[1.08] tracking-tight">
+                ${escapeHtml(art.headline)}
+              </h2>
+            </div>
 
             ${art.subheadline ? `
-              <p class="headline-serif italic text-lg sm:text-xl text-stone-700 leading-snug mb-4">
-                ${escapeHtml(art.subheadline)}
-              </p>
+              <div class="para-tts-wrap mb-4">
+                <button type="button"
+                  data-para-key="${escapeHtml(art.id)}-subheadline"
+                  onclick="toggleParagraphSpeech(this, '${encodeURIComponent(art.subheadline)}', '${escapeHtml(art.level)}')"
+                  title="Escuchar copete en inglés"
+                  class="no-print para-tts-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-900 text-amber-50 border border-stone-700 text-[10px] font-bold uppercase tracking-wider shadow-md cursor-pointer">
+                  <i data-lucide="volume-2" class="w-3 h-3"></i>
+                  <span>Escuchar</span>
+                </button>
+                <p class="headline-serif italic text-lg sm:text-xl text-stone-700 leading-snug">
+                  ${escapeHtml(art.subheadline)}
+                </p>
+              </div>
             ` : ''}
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 pb-3 mb-5 border-b border-stone-400">
@@ -2919,11 +3042,25 @@ If adapting a real news URL and no custom image URL was provided by the user, at
             <!-- Full Article Body -->
             <div id="reader-article-body" style="font-size: ${currentFontSize}rem;"
               class="body-serif text-stone-900 leading-relaxed space-y-4">
-              ${art.body.map((para, idx) => `
-                <p class="${idx === 0 ? 'drop-cap' : ''}">
-                  ${renderParagraphWithKeywords(para, art.vocabulary)}
-                </p>
-              `).join('')}
+              ${art.body.map((para, idx) => {
+                const paraKey = `${art.id}-p-${idx}`;
+                const safeEncoded = encodeURIComponent(para);
+                return `
+                <div class="para-tts-wrap">
+                  <button type="button"
+                    data-para-key="${escapeHtml(paraKey)}"
+                    onclick="toggleParagraphSpeech(this, '${safeEncoded}', '${escapeHtml(art.level)}')"
+                    title="Escuchar este párrafo en inglés"
+                    class="no-print para-tts-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-900 text-amber-50 border border-stone-700 text-[10px] font-bold uppercase tracking-wider shadow-md cursor-pointer">
+                    <i data-lucide="volume-2" class="w-3 h-3"></i>
+                    <span>Escuchar</span>
+                  </button>
+                  <p class="${idx === 0 ? 'drop-cap' : ''}">
+                    ${renderParagraphWithKeywords(para, art.vocabulary)}
+                  </p>
+                </div>
+                `;
+              }).join('')}
             </div>
 
             <!-- Bottom Return Button -->
@@ -2981,6 +3118,66 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       if (bodyEl) {
         bodyEl.style.fontSize = `${currentFontSize}rem`;
       }
+    }
+
+    let activeTtsParaKey = null;
+
+    function toggleParagraphSpeech(btnEl, encodedText, level = 'B1') {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta lectura en voz alta.');
+        return;
+      }
+
+      const key = btnEl.dataset.paraKey;
+
+      if (activeTtsParaKey === key) {
+        window.speechSynthesis.cancel();
+        resetAllTtsButtons();
+        if (typeof btnEl.blur === 'function') btnEl.blur();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      resetAllTtsButtons();
+
+      const text = decodeURIComponent(encodedText);
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = (level === 'A1' || level === 'A2') ? 0.85 : 0.96;
+
+      activeTtsParaKey = key;
+      setTtsButtonPlaying(btnEl, true);
+
+      utterance.onend = () => {
+        if (activeTtsParaKey === key) resetAllTtsButtons();
+      };
+      utterance.onerror = () => {
+        if (activeTtsParaKey === key) resetAllTtsButtons();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function setTtsButtonPlaying(btnEl, isPlaying) {
+      if (!btnEl) return;
+      if (isPlaying) {
+        btnEl.classList.add('is-playing', 'bg-red-900', 'border-red-950');
+        btnEl.classList.remove('bg-stone-900', 'border-stone-700');
+        btnEl.innerHTML = `<i data-lucide="square" class="w-3 h-3 fill-current"></i><span>Reproduciendo</span>`;
+      } else {
+        btnEl.classList.remove('is-playing', 'bg-red-900', 'border-red-950');
+        btnEl.classList.add('bg-stone-900', 'border-stone-700');
+        btnEl.innerHTML = `<i data-lucide="volume-2" class="w-3 h-3"></i><span>Escuchar</span>`;
+        if (typeof btnEl.blur === 'function') btnEl.blur();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetAllTtsButtons() {
+      activeTtsParaKey = null;
+      document.querySelectorAll('.para-tts-btn').forEach((btn) => {
+        setTtsButtonPlaying(btn, false);
+      });
     }
 
     function speakCurrentArticle() {

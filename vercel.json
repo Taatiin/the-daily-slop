@@ -1,14 +1,18 @@
 {
-"rewrites": [
-{
-"source": "/s/:id",
-"destination": "/api/share?id=:id"
-}
-],
-"crons": [
-{
-"path": "/api/cron",
-"schedule": "0 3 * * *"
-}
-]
+  "rewrites": [
+    {
+      "source": "/s/:id",
+      "destination": "/api/share?id=:id"
+    },
+    {
+      "source": "/nota/:slug",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron",
+      "schedule": "0 3 * * *"
+    }
+  ]
 }

@@ -2924,32 +2924,139 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       }
     }
 
+    function getArticleImages(art) {
+      const imgs = [];
+      const seen = new Set();
+      const push = (url, caption) => {
+        const u = String(url || '').trim();
+        if (!u || seen.has(u)) return;
+        seen.add(u);
+        imgs.push({ imageUrl: u, imageCaption: String(caption || '').trim() });
+      };
+      if (art && art.imageUrl) push(art.imageUrl, art.imageCaption);
+      if (art && Array.isArray(art.body)) {
+        art.body.forEach(p => {
+          const info = getParagraphImage(p);
+          if (info && info.imageUrl) push(info.imageUrl, info.imageCaption);
+        });
+      }
+      return imgs;
+    }
+
+    function renderCarouselHtml(art, variant) {
+      const imgs = getArticleImages(art);
+      if (imgs.length === 0) return '';
+      const multiple = imgs.length > 1;
+      const hero = variant === 'hero';
+      const wrapClass = hero
+        ? 'lg:col-span-7 relative min-h-[260px] sm:min-h-[360px] bg-stone-300 overflow-hidden'
+        : 'relative h-44 bg-stone-300 overflow-hidden';
+      const slides = imgs.map((img, i) => `
+        <div data-slide-idx="${i}" data-caption="${escapeHtml(img.imageCaption)}"
+          onclick="openArticleView('${art.id}')"
+          style="position:absolute;inset:0;${i > 0 ? 'display:none;' : ''}"
+          class="cursor-pointer overflow-hidden group">
+          <img src="${escapeHtml(img.imageUrl)}" alt="${escapeHtml(img.imageCaption || art.headline)}"
+            ${i > 0 ? 'loading="lazy"' : ''}
+            onerror="this.parentElement.setAttribute('data-broken','1');this.parentElement.style.display='none';const c=this.closest('[data-carousel]');if(c&&c.getAttribute('data-idx')===this.parentElement.getAttribute('data-slide-idx')){carouselMove(c.getAttribute('data-carousel'),1);}"
+            class="w-full h-full object-cover newspaper-photo-color group-hover:scale-105 transition-transform duration-500" />
+        </div>
+      `).join('');
+      const badges = hero ? `
+        <div class="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none">
+          <span class="px-2.5 py-1 rounded-full bg-red-900 text-amber-50 text-[10px] font-bold uppercase tracking-wider shadow">${escapeHtml(art.category)}</span>
+          <span class="px-2.5 py-1 rounded-full bg-stone-900/90 text-amber-200 text-[10px] font-bold uppercase tracking-wider shadow">Level ${escapeHtml(art.level)}</span>
+        </div>
+      ` : `
+        <span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-stone-900/90 text-amber-200 text-[10px] font-bold uppercase pointer-events-none">Lvl ${escapeHtml(art.level)}</span>
+      `;
+      const controls = multiple ? `
+        <button type="button" onclick="event.stopPropagation();carouselMove('${art.id}',-1)" title="Imagen anterior"
+          class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full bg-stone-900/70 hover:bg-stone-900 text-amber-50 text-xl font-bold cursor-pointer select-none">&lsaquo;</button>
+        <button type="button" onclick="event.stopPropagation();carouselMove('${art.id}',1)" title="Imagen siguiente"
+          class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full bg-stone-900/70 hover:bg-stone-900 text-amber-50 text-xl font-bold cursor-pointer select-none">&rsaquo;</button>
+        <span data-carousel-counter class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-stone-900/80 text-amber-50 text-[10px] font-bold pointer-events-none">1 / ${imgs.length}</span>
+        ${hero ? `<div data-carousel-caption class="absolute bottom-0 inset-x-0 z-10 bg-gradient-to-t from-stone-900/85 to-transparent text-amber-50 text-[11px] italic px-3 pt-6 pb-6 truncate pointer-events-none">${escapeHtml(imgs[0].imageCaption)}</div>` : ''}
+        <div class="absolute ${hero ? 'bottom-2' : 'bottom-1.5'} inset-x-0 z-20 flex items-center justify-center gap-1.5">
+          ${imgs.map((_, i) => `<button type="button" data-dot-idx="${i}" onclick="event.stopPropagation();carouselGo('${art.id}',${i})" title="Imagen ${i + 1}" class="w-2 h-2 rounded-full cursor-pointer ${i === 0 ? 'bg-amber-300' : 'bg-stone-100/60 hover:bg-stone-100'}"></button>`).join('')}
+        </div>
+      ` : '';
+      if (multiple) startCarouselAutoAdvance();
+      return `
+        <div data-carousel="${art.id}" data-idx="0" class="${wrapClass}"
+          onmouseenter="this.setAttribute('data-hover','1')" onmouseleave="this.setAttribute('data-hover','0')">
+          ${slides}
+          ${badges}
+          ${controls}
+        </div>
+      `;
+    }
+
+    function carouselShow(container, idx) {
+      const slides = Array.from(container.querySelectorAll('[data-slide-idx]'));
+      const total = slides.length;
+      if (total === 0) return;
+      let target = ((idx % total) + total) % total;
+      let intentos = 0;
+      while (slides[target].getAttribute('data-broken') === '1' && intentos < total) {
+        target = (target + 1) % total;
+        intentos++;
+      }
+      if (intentos >= total) { container.style.display = 'none'; return; }
+      slides.forEach((s, i) => { s.style.display = i === target ? '' : 'none'; });
+      container.setAttribute('data-idx', String(target));
+      const counter = container.querySelector('[data-carousel-counter]');
+      if (counter) counter.textContent = (target + 1) + ' / ' + total;
+      const caption = container.querySelector('[data-carousel-caption]');
+      if (caption) caption.textContent = slides[target].getAttribute('data-caption') || '';
+      container.querySelectorAll('[data-dot-idx]').forEach(dot => {
+        const i = parseInt(dot.getAttribute('data-dot-idx'), 10);
+        dot.className = 'w-2 h-2 rounded-full cursor-pointer ' + (i === target ? 'bg-amber-300' : 'bg-stone-100/60 hover:bg-stone-100');
+        if (slides[i] && slides[i].getAttribute('data-broken') === '1') dot.style.display = 'none';
+      });
+    }
+
+    function findCarousel(id) {
+      return document.querySelector('[data-carousel="' + id + '"]');
+    }
+
+    function carouselMove(id, dir) {
+      const c = findCarousel(id);
+      if (!c) return;
+      const actual = parseInt(c.getAttribute('data-idx') || '0', 10);
+      carouselShow(c, actual + dir);
+    }
+
+    function carouselGo(id, idx) {
+      const c = findCarousel(id);
+      if (c) carouselShow(c, idx);
+    }
+
+    function startCarouselAutoAdvance() {
+      if (window.__slopCarouselTimer) return;
+      window.__slopCarouselTimer = setInterval(() => {
+        if (document.hidden) return;
+        document.querySelectorAll('[data-carousel]').forEach(c => {
+          if (c.getAttribute('data-hover') === '1') return;
+          if (c.querySelectorAll('[data-slide-idx]').length < 2) return;
+          const actual = parseInt(c.getAttribute('data-idx') || '0', 10);
+          carouselShow(c, actual + 1);
+        });
+      }, 5000);
+    }
+
     function renderModernFrontPage(container, lead, secondary) {
       let html = `
         <!-- MODERN HERO FEATURE CARD -->
         <article class="mb-8 rounded-2xl overflow-hidden border border-stone-300 bg-[#f9f6f0] shadow-sm">
           <div class="grid grid-cols-1 lg:grid-cols-12">
-            ${lead.imageUrl ? `
-              <div onclick="openArticleView('${lead.id}')" class="lg:col-span-7 relative min-h-[260px] sm:min-h-[360px] bg-stone-300 cursor-pointer overflow-hidden group">
-                <img src="${escapeHtml(lead.imageUrl)}" alt="${escapeHtml(lead.headline)}"
-                  onerror="this.parentElement.style.display='none'"
-                  class="w-full h-full object-cover newspaper-photo-color group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                  <span class="px-2.5 py-1 rounded-full bg-red-900 text-amber-50 text-[10px] font-bold uppercase tracking-wider shadow">
-                    ${escapeHtml(lead.category)}
-                  </span>
-                  <span class="px-2.5 py-1 rounded-full bg-stone-900/90 text-amber-200 text-[10px] font-bold uppercase tracking-wider shadow">
-                    Level ${escapeHtml(lead.level)}
-                  </span>
-                </div>
-              </div>
-            ` : ''}
+            ${renderCarouselHtml(lead, 'hero')}
 
-            <div class="${lead.imageUrl ? 'lg:col-span-5' : 'lg:col-span-12'} p-5 sm:p-7 flex flex-col justify-between">
+            <div class="${getArticleImages(lead).length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'} p-5 sm:p-7 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-red-900">
-                    ${!lead.imageUrl ? `<span>${escapeHtml(lead.category)} • Lvl ${escapeHtml(lead.level)}</span>` : `<span>Portada Destacada • ${getToneLabel(lead.tone)}</span>`}
+                    ${getArticleImages(lead).length === 0 ? `<span>${escapeHtml(lead.category)} • Lvl ${escapeHtml(lead.level)}</span>` : `<span>Portada Destacada • ${getToneLabel(lead.tone)}</span>`}
                   </div>
                   <div class="no-print flex items-center gap-2">
                     <button onclick="shareArticleWhatsApp('${lead.id}')" title="Compartir por WhatsApp" class="text-emerald-800 hover:text-emerald-600 transition cursor-pointer">
@@ -3017,16 +3124,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           html += `
             <article class="rounded-xl overflow-hidden border border-stone-300 bg-[#f9f6f0] flex flex-col justify-between hover:shadow-md transition">
               <div>
-                ${art.imageUrl ? `
-                  <div onclick="openArticleView('${art.id}')" class="relative h-44 bg-stone-300 overflow-hidden cursor-pointer group">
-                    <img src="${escapeHtml(art.imageUrl)}" alt="${escapeHtml(art.headline)}"
-                      onerror="this.parentElement.style.display='none'"
-                      class="w-full h-full object-cover newspaper-photo-color group-hover:scale-105 transition-transform duration-500" />
-                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-stone-900/90 text-amber-200 text-[10px] font-bold uppercase">
-                      Lvl ${escapeHtml(art.level)}
-                    </span>
-                  </div>
-                ` : ''}
+                ${renderCarouselHtml(art, 'card')}
 
                 <div class="p-4">
                   <div class="flex items-center justify-between gap-2 mb-2">

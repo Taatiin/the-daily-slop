@@ -2295,7 +2295,10 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           });
 
           if (!response.ok) {
-            if ((response.status === 429 || response.status >= 500) && attempt < retries) {
+            if (response.status === 429) {
+              throw new Error('HTTP error 429: cuota de Gemini agotada.');
+            }
+            if (response.status >= 500 && attempt < retries) {
               await new Promise(res => setTimeout(res, delay * Math.pow(2, attempt)));
               continue;
             }
@@ -2555,7 +2558,41 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         handleImageUrlPreview();
       }
     }
-
+    
+    function normalizeDigestSections(parsed) {
+      if (!parsed || typeof parsed !== 'object') return [];
+    
+      if (Array.isArray(parsed.sections) && parsed.sections.length > 0) {
+        return parsed.sections.map((sec, idx) => ({
+          headline: String(sec?.heading || sec?.headline || `Story #${idx + 1}`).trim(),
+          subheadline: String(sec?.subheadline || '').trim(),
+          category: String(sec?.category || parsed.category || 'DAILY DIGEST').trim(),
+          imageUrl: String(sec?.imageUrl || '').trim(),
+          imageCaption: String(sec?.imageCaption || '').trim(),
+          body: Array.isArray(sec?.body)
+            ? sec.body.map(p => String(p).trim()).filter(Boolean)
+            : [String(sec?.paragraph || sec?.text || '').trim()].filter(Boolean),
+          vocabulary: Array.isArray(sec?.vocabulary) ? sec.vocabulary : []
+        }));
+      }
+    
+      if (Array.isArray(parsed.articles) && parsed.articles.length > 0) {
+        return parsed.articles.map((art, idx) => ({
+          headline: String(art?.headline || `Story #${idx + 1}`).trim(),
+          subheadline: String(art?.subheadline || '').trim(),
+          category: String(art?.category || parsed.category || 'DAILY DIGEST').trim(),
+          imageUrl: String(art?.imageUrl || '').trim(),
+          imageCaption: String(art?.imageCaption || '').trim(),
+          body: Array.isArray(art?.body)
+            ? art.body.map(p => String(p).trim()).filter(Boolean)
+            : [String(art?.paragraph || art?.text || '').trim()].filter(Boolean),
+          vocabulary: Array.isArray(art?.vocabulary) ? art.vocabulary : []
+        }));
+      }
+    
+      return [];
+    }
+    
     function buildSingleDigestArticleFromItems(items, {
       topicCat,
       tone,

@@ -1768,17 +1768,17 @@ EDITORIAL PARAMETERS:
 - Images:
 ${imgPolicy}
 
-OUTPUT FORMAT (Return ONLY valid JSON):
+OUTPUT FORMAT (Return ONLY valid JSON for ONE single digest article):
 {
-  "headline": "Overall digest headline in English",
-  "subheadline": "Short deck summarizing the briefing",
+  "headline": "In Today's Digest: concise general summary of what the stories are about",
+  "subheadline": "More specific deck naming the concrete topics, regions, or entities covered",
   "category": "${topicCat === 'Todas las secciones' ? 'DAILY DIGEST' : topicCat.toUpperCase()}",
-  "articles": [
+  "sections": [
     {
-      "headline": "Short sub-story title",
+      "heading": "Short sub-story title",
       "imageUrl": "",
       "imageCaption": "",
-      "body": ["1 concise paragraph..."]
+      "paragraph": "1 concise summary paragraph..."
     }
   ],
   "vocabulary": [
@@ -1789,7 +1789,10 @@ OUTPUT FORMAT (Return ONLY valid JSON):
     }
   ]
 }
-Include exactly ${count} items in "articles" and 5 to 7 items in "vocabulary" total for the whole digest.`;
+Rules:
+- Start "headline" with "In Today's Digest: ".
+- Include exactly ${count} items in "sections" (do NOT use an "articles" array).
+- Include 5 to 7 items in "vocabulary" total for the whole digest.`;
       }
 
       return `You are a senior editor at "The Daily Slop", an English-learning broadsheet newspaper.
@@ -1885,51 +1888,41 @@ Include 5 to 8 useful vocabulary items in "vocabulary" whose exact "word" appear
 
       let newArticlesList = [];
 
-      if (parsedData && typeof parsedData === 'object' && Array.isArray(parsedData.articles) && parsedData.articles.length > 0) {
-        const customDigestImgs = getDigestImageUrls();
+      const digestItems = normalizeDigestSections(parsedData);
+
+      if (digestItems.length > 0) {
+        const scope = document.getElementById('digest-scope-select')?.value || 'international';
+        const scopeTag = scope === 'local' ? 'LOCAL' : 'INTERNATIONAL';
+        const customDigestImgs = typeof getDigestImageUrls === 'function' ? getDigestImageUrls() : [];
         const topicCat = document.getElementById('digest-topic-select')?.value || 'Todas las secciones';
 
-        parsedData.articles.forEach((item, idx) => {
-          const bodyArray = Array.isArray(item.body)
-            ? item.body.map(p => String(p).trim()).filter(Boolean)
-            : String(item.body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-          if (bodyArray.length === 0) return;
-
-          const manualUrl = customDigestImgs[idx] || '';
-          const aiUrl = typeof item.imageUrl === 'string' && /^https?:\/\//i.test(item.imageUrl.trim()) ? item.imageUrl.trim() : '';
-          const resolvedImg = manualUrl || aiUrl || getIllustrativeTopicImage(topicCat, idx);
-
-          const vocabArray = Array.isArray(item.vocabulary)
-            ? item.vocabulary.filter(v => v && v.word).map(v => ({
-                word: String(v.word).trim(),
-                translation: String(v.translation || 'Ver diccionario').trim(),
-                definition: String(v.definition || 'Key term in context.').trim()
-              }))
-            : [];
-
-          newArticlesList.push({
-            id: 'art-custom-' + Date.now() + '-' + idx,
-            mode: 'digest',
-            tone: tone,
-            level: level,
-            category: (item.category || topicCat || 'DAILY DIGEST').toUpperCase(),
-            headline: item.headline || `Daily Digest #${idx + 1}`,
-            subheadline: item.subheadline || '',
-            author: getFunnyAiByline(externalBrand, 'Digest Desk'),
-            date: todayFormatted,
-            imageUrl: resolvedImg,
-            imageCaption: item.imageCaption || 'Archivo fotográfico ilustrativo de The Daily Slop.',
-            vintageFilter: vintageFilter,
-            body: bodyArray,
-            vocabulary: vocabArray
-          });
+        const singleDigest = buildSingleDigestArticleFromItems(digestItems, {
+          topicCat,
+          tone,
+          level,
+          vintageFilter,
+          scopeTag,
+          todayFormatted,
+          customDigestImgs,
+          authorName: getFunnyAiByline(externalBrand, 'Digest Desk'),
+          imageMode: getSelectedImageMode()
         });
 
-        if (newArticlesList.length === 0) {
-          showToast('No se encontraron noticias válidas en el JSON del resumen.');
-          return;
+        // Conserva el título ("In Today's Digest: ...") y la bajada que devolvió la IA
+        if (parsedData.headline) singleDigest.headline = String(parsedData.headline).trim();
+        if (parsedData.subheadline) singleDigest.subheadline = String(parsedData.subheadline).trim();
+        if (Array.isArray(parsedData.vocabulary) && parsedData.vocabulary.length > 0) {
+          singleDigest.vocabulary = parsedData.vocabulary
+            .filter(v => v && v.word)
+            .map(v => ({
+              word: String(v.word).trim(),
+              translation: String(v.translation || 'Ver diccionario').trim(),
+              definition: String(v.definition || 'Key term in context.').trim()
+            }));
         }
-        showToast(`¡Resumen cargado (${newArticlesList.length} noticias) firmado por ${externalBrand}!`);
+
+        newArticlesList.push(singleDigest);
+        showToast(`¡Resumen publicado como una sola noticia por ${externalBrand}!`);
       } else if (parsedData && typeof parsedData === 'object' && (parsedData.headline || parsedData.body)) {
         const finalImageUrl = userImageUrl || (typeof parsedData.imageUrl === 'string' ? parsedData.imageUrl.trim() : '');
         const bodyArray = Array.isArray(parsedData.body)
@@ -2066,10 +2059,13 @@ Include 5 to 8 useful vocabulary items in "vocabulary" whose exact "word" appear
           const customDigestImgs = getDigestImageUrls();
 
           const systemInstruction = `You are the editor-in-chief of "The Daily Slop", an English-learning broadsheet newspaper.
-Always respond with a valid JSON object containing an "articles" array with exactly ${count} real news stories from today.
+Always respond with a valid JSON object representing ONE single digest article that summarizes ${count} real news stories from today.
+Start "headline" with "In Today's Digest: " followed by a concise general summary.
+Write a more specific "subheadline" naming the concrete topics or regions covered.
+Put the ${count} sub-stories inside a "sections" array (NOT "articles"), keeping each section concise so the entire digest fits the requested total word budget.
 Ensure the English difficulty strictly matches CEFR level (${level}).
-For each story, extract 5 to 7 notable words or short expressions appearing verbatim in "body" into "vocabulary" with Spanish translation and English definition.
-For "imageUrl", attempt to provide a real direct news image URL related to that story if found via search, or leave "" if unavailable.`;
+Extract 5 to 7 notable words or short expressions in total across the whole digest into the single top-level "vocabulary" array with Spanish translation and English definition.
+For "imageUrl", attempt to provide a real direct news image URL related to that sub-story if requested, or leave "" if unavailable.`;
 
           const userPrompt = buildPromptText();
 
@@ -2082,38 +2078,36 @@ For "imageUrl", attempt to provide a real direct news image URL related to that 
               responseSchema: {
                 type: "OBJECT",
                 properties: {
-                  articles: {
+                  headline: { type: "STRING" },
+                  subheadline: { type: "STRING" },
+                  category: { type: "STRING" },
+                  sections: {
                     type: "ARRAY",
                     items: {
                       type: "OBJECT",
                       properties: {
-                        headline: { type: "STRING" },
-                        subheadline: { type: "STRING" },
-                        category: { type: "STRING" },
+                        heading: { type: "STRING" },
                         imageUrl: { type: "STRING" },
                         imageCaption: { type: "STRING" },
-                        body: {
-                          type: "ARRAY",
-                          items: { type: "STRING" }
-                        },
-                        vocabulary: {
-                          type: "ARRAY",
-                          items: {
-                            type: "OBJECT",
-                            properties: {
-                              word: { type: "STRING" },
-                              translation: { type: "STRING" },
-                              definition: { type: "STRING" }
-                            },
-                            required: ["word", "translation", "definition"]
-                          }
-                        }
+                        paragraph: { type: "STRING" }
                       },
-                      required: ["headline", "subheadline", "category", "body", "vocabulary"]
+                      required: ["heading", "paragraph"]
+                    }
+                  },
+                  vocabulary: {
+                    type: "ARRAY",
+                    items: {
+                      type: "OBJECT",
+                      properties: {
+                        word: { type: "STRING" },
+                        translation: { type: "STRING" },
+                        definition: { type: "STRING" }
+                      },
+                      required: ["word", "translation", "definition"]
                     }
                   }
                 },
-                required: ["articles"]
+                required: ["headline", "subheadline", "category", "sections", "vocabulary"]
               }
             }
           };
@@ -2122,43 +2116,47 @@ For "imageUrl", attempt to provide a real direct news image URL related to that 
           const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (!rawText) throw new Error('No digest content returned by model.');
 
-          const cleanedJson = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          const cleanedJson = rawText
+            .replace(/^```(?:json)?\s*/i, '')
+            .replace(/```\s*$/i, '')
+            .trim();
           const digestData = JSON.parse(cleanedJson);
-          const items = Array.isArray(digestData.articles) ? digestData.articles : [];
+          const items = normalizeDigestSections(digestData);
 
-          if (items.length === 0) throw new Error('Empty digest array.');
+          if (items.length === 0) throw new Error('Empty digest sections.');
 
           const scopeTag = scope === 'local' ? 'LOCAL' : 'INTERNATIONAL';
-          const generatedDigestArticles = items.map((item, idx) => {
-            const manualImg = customDigestImgs[idx] || '';
-            const candidateImg = (item.imageUrl || '').trim();
-            const hasValidAiImg = /^https?:\/\/.+\.(jpg|jpeg|png|webp|gif|avif)/i.test(candidateImg);
-            const resolvedImg = manualImg || (hasValidAiImg ? candidateImg : getIllustrativeTopicImage(topicCat, idx));
-            const usedFallbackImg = !manualImg && !hasValidAiImg;
+          const imageMode = typeof getSelectedImageMode === 'function' ? getSelectedImageMode() : 'ai';
 
-            const catLabel = topicCat === 'Todas las secciones'
-              ? `${scopeTag} • ${(item.category || 'BRIEFING').toUpperCase()}`
-              : `${scopeTag} • ${topicCat.toUpperCase()}`;
-
-            return {
-              id: 'art-custom-' + Date.now() + '-' + idx,
-              mode: 'digest',
-              tone: tone,
-              level: level,
-              category: catLabel,
-              headline: item.headline || `Daily Digest #${idx + 1}`,
-              subheadline: item.subheadline || '',
-              author: getFunnyAiByline('Gemini', `${scope === 'local' ? 'Local' : 'Global'} Desk`),
-              date: todayFormatted,
-              imageUrl: resolvedImg,
-              imageCaption: item.imageCaption || (usedFallbackImg ? 'Fotografía ilustrativa de archivo seleccionada por la redacción.' : 'Fotografía de prensa.'),
-              vintageFilter: vintageFilter,
-              body: Array.isArray(item.body) && item.body.length > 0 ? item.body : ['Article text unavailable.'],
-              vocabulary: Array.isArray(item.vocabulary) ? item.vocabulary : []
-            };
+          const singleDigestArt = buildSingleDigestArticleFromItems(items, {
+            topicCat,
+            tone,
+            level,
+            vintageFilter,
+            scopeTag,
+            todayFormatted,
+            customDigestImgs,
+            authorName: getFunnyAiByline('Gemini', `${scope === 'local' ? 'Local' : 'Global'} Desk`),
+            imageMode
           });
 
-          articles = [...generatedDigestArticles.reverse(), ...articles];
+          if (digestData.headline) {
+            singleDigestArt.headline = String(digestData.headline).trim();
+          }
+          if (digestData.subheadline) {
+            singleDigestArt.subheadline = String(digestData.subheadline).trim();
+          }
+          if (Array.isArray(digestData.vocabulary) && digestData.vocabulary.length > 0) {
+            singleDigestArt.vocabulary = digestData.vocabulary
+              .filter(v => v && v.word)
+              .map(v => ({
+                word: String(v.word).trim(),
+                translation: String(v.translation || 'Ver diccionario').trim(),
+                definition: String(v.definition || 'Key term in context.').trim()
+              }));
+          }
+
+          articles = [singleDigestArt, ...articles];
           saveArticles();
 
           if (currentLevelFilter !== 'ALL' && currentLevelFilter !== level) {
@@ -2167,7 +2165,7 @@ For "imageUrl", attempt to provide a real direct news image URL related to that 
             renderNewspaper();
           }
 
-          showToast(`¡Resumen del día publicado (${generatedDigestArticles.length} noticias redactadas por Juan Carlos Gemini)!`);
+          showToast('¡Resumen del día publicado como una sola noticia por Juan Carlos Gemini!');
           return;
         }
 
@@ -2558,34 +2556,49 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       }
     }
 
-    function buildSingleDigestArticleFromItems(items, { topicCat, tone, level, vintageFilter, scopeTag, todayFormatted, customDigestImgs, authorName, imageMode }) {
+    function buildSingleDigestArticleFromItems(items, {
+      topicCat,
+      tone,
+      level,
+      vintageFilter,
+      scopeTag,
+      todayFormatted,
+      customDigestImgs = [],
+      authorName,
+      imageMode = 'ai'
+    }) {
+      const effectiveImageMode = imageMode || 'ai';
       const mergedBody = [];
       const mergedVocab = [];
+      const seenVocab = new Set();
 
       items.forEach((item, idx) => {
         let resolvedImg = '';
         let resolvedCaption = '';
 
-        if (imageMode === 'manual') {
+        if (effectiveImageMode === 'manual') {
           resolvedImg = (customDigestImgs[idx] || '').trim();
-          resolvedCaption = resolvedImg ? (item.imageCaption || `Noticia #${idx + 1}: ${item.headline || ''}`) : '';
-        } else if (imageMode === 'ai') {
-          const aiImg = typeof item.imageUrl === 'string' && /^https?:\/\//i.test(item.imageUrl.trim())
-            ? item.imageUrl.trim()
+          resolvedCaption = resolvedImg ? (item.imageCaption || `Noticia #${idx + 1}: ${item.headline || item.heading || ''}`) : '';
+        } else if (effectiveImageMode === 'ai') {
+          const candidateUrl = item.imageUrl || item.image || '';
+          const aiImg = typeof candidateUrl === 'string' && /^https?:\/\//i.test(candidateUrl.trim())
+            ? candidateUrl.trim()
             : '';
           resolvedImg = aiImg || getIllustrativeTopicImage(topicCat, idx);
           resolvedCaption = item.imageCaption || (aiImg ? 'Fotografía de prensa.' : 'Fotografía ilustrativa de archivo.');
-        } else {
-          resolvedImg = '';
-          resolvedCaption = '';
         }
 
-        const rawParas = Array.isArray(item.body)
-          ? item.body.map(p => String(p).trim()).filter(Boolean)
-          : String(item.body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+        const sourceBody = Array.isArray(item.body)
+          ? item.body
+          : (item.paragraph ?? item.text ?? item.body ?? '');
 
-        const firstText = item.headline
-          ? `**${String(item.headline).trim()}**${item.subheadline ? ` — ${String(item.subheadline).trim()}` : ''}${rawParas[0] ? ` ${rawParas[0]}` : ''}`
+        const rawParas = Array.isArray(sourceBody)
+          ? sourceBody.map(p => String(p).trim()).filter(Boolean)
+          : String(sourceBody).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+
+        const sectionHeading = String(item.headline || item.heading || '').trim();
+        const firstText = sectionHeading
+          ? `**${sectionHeading}**${item.subheadline ? ` — ${String(item.subheadline).trim()}` : ''}${rawParas[0] ? ` ${rawParas[0]}` : ''}`
           : (rawParas[0] || '');
 
         if (firstText) {
@@ -2602,13 +2615,16 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
         if (Array.isArray(item.vocabulary)) {
           item.vocabulary.forEach(v => {
-            if (v && v.word) {
-              mergedVocab.push({
-                word: String(v.word).trim(),
-                translation: String(v.translation || 'Ver diccionario').trim(),
-                definition: String(v.definition || 'Key term in context.').trim()
-              });
-            }
+            if (!v || !v.word) return;
+            const cleanWord = String(v.word).trim();
+            const key = cleanWord.toLowerCase();
+            if (seenVocab.has(key)) return;
+            seenVocab.add(key);
+            mergedVocab.push({
+              word: cleanWord,
+              translation: String(v.translation || 'Ver diccionario').trim(),
+              definition: String(v.definition || 'Key term in context.').trim()
+            });
           });
         }
       });
@@ -2620,7 +2636,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         tone,
         level,
         category: `${scopeTag} • ${topicCat === 'Todas las secciones' ? 'DAILY DIGEST' : topicCat.toUpperCase()}`,
-        headline: `Daily Digest: ${sectionTitle}`,
+        headline: `In Today's Digest: ${sectionTitle}`,
         subheadline: `${items.length} news stories compiled into a single briefing with section images.`,
         author: authorName,
         date: todayFormatted,
@@ -2631,7 +2647,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         vocabulary: mergedVocab.slice(0, 12)
       };
     }
-    
+
     function renderNewspaper() {
       const container = document.getElementById('newspaper-main-grid');
       if (window.speechSynthesis) window.speechSynthesis.cancel();
@@ -2730,11 +2746,24 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
           <!-- Multi-column Lead Body Preview -->
           <div class="body-serif text-stone-900 text-[15px] sm:text-base leading-relaxed space-y-3.5 md:columns-2 md:gap-6">
-            ${lead.body.map((para, idx) => `
-              <p class="${idx === 0 ? 'drop-cap' : ''} break-inside-avoid-column">
-                ${renderParagraphWithKeywords(para, lead.vocabulary)}
-              </p>
-            `).join('')}
+            ${lead.body.map((para, idx) => {
+              const imgData = typeof getParagraphImage === 'function' ? getParagraphImage(para) : null;
+              const figureHtml = imgData && imgData.imageUrl ? `
+                <figure class="my-4 bg-[#efe9dc] p-2 border border-stone-400 break-inside-avoid-column">
+                  <img src="${escapeHtml(imgData.imageUrl)}" alt="${escapeHtml(imgData.imageCaption || lead.headline)}"
+                    onerror="this.parentElement.style.display='none'"
+                    class="w-full h-auto max-h-64 object-cover ${lead.vintageFilter ? 'newspaper-photo' : 'newspaper-photo-color'}" />
+                  ${imgData.imageCaption ? `<figcaption class="text-[11px] italic text-stone-700 pt-1.5">${escapeHtml(imgData.imageCaption)}</figcaption>` : ''}
+                </figure>
+              ` : '';
+
+              return `
+                ${figureHtml}
+                <p class="${idx === 0 ? 'drop-cap' : ''} break-inside-avoid-column">
+                  ${renderParagraphWithKeywords(para, lead.vocabulary)}
+                </p>
+              `;
+            }).join('')}
           </div>
 
           <div class="mt-5 pt-3 border-t border-stone-300 flex flex-wrap items-center justify-between gap-3">
@@ -3519,4 +3548,3 @@ If adapting a real news URL and no custom image URL was provided by the user, at
   </script>
 </body>
 </html>
-

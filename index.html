@@ -2112,7 +2112,16 @@ For "imageUrl", attempt to provide a real direct news image URL related to that 
             }
           };
 
-          const result = await fetchGeminiWithBackoff(apiUrl, payload);
+          let result;
+          let digestSinBusqueda = false;
+          try {
+            result = await fetchGeminiWithBackoff(apiUrl, payload);
+          } catch (quotaErr) {
+            if (!String(quotaErr.message).includes('429')) throw quotaErr;
+            delete payload.tools;
+            result = await fetchGeminiWithBackoff(apiUrl, payload);
+            digestSinBusqueda = true;
+          }
           const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (!rawText) throw new Error('No digest content returned by model.');
 
@@ -2165,7 +2174,9 @@ For "imageUrl", attempt to provide a real direct news image URL related to that 
             renderNewspaper();
           }
 
-          showToast('¡Resumen del día publicado como una sola noticia por Juan Carlos Gemini!');
+          showToast(digestSinBusqueda
+            ? 'Resumen publicado SIN búsqueda web (cuota agotada): las noticias pueden no ser reales ni de hoy.'
+            : '¡Resumen del día publicado como una sola noticia por Juan Carlos Gemini!');
           return;
         }
 
@@ -2277,7 +2288,10 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           showToast('¡Nueva noticia publicada en portada!');
         }
       } catch (err) {
-        showToast('No se pudo conectar con la IA en este momento. Podés copiar el prompt arriba y pegarlo en ChatGPT o Claude.');
+        const errMsg = String((err && err.message) || '');
+        showToast(errMsg.includes('429')
+          ? 'Cuota de Gemini agotada por ahora. Esperá un rato, o usá "Copiar Prompt" y pegá la respuesta de otra IA.'
+          : 'No se pudo conectar con la IA en este momento. Podés copiar el prompt arriba y pegarlo en ChatGPT o Claude.');
       } finally {
         btn.disabled = false;
         btn.classList.remove('opacity-70', 'cursor-not-allowed');
@@ -2307,7 +2321,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
           return await response.json();
         } catch (error) {
-          if (attempt === retries) throw error;
+          if (attempt === retries || String(error.message).includes('429')) throw error;
           await new Promise(res => setTimeout(res, delay * Math.pow(2, attempt)));
         }
       }
@@ -2467,9 +2481,10 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     }
 
     function renderParagraphWithKeywords(paragraphText, vocabulary) {
-      const safeParagraph = escapeHtml(paragraphText || '');
+      const applyBold = (html) => html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      const safeParagraph = escapeHtml(getParagraphText(paragraphText));
       if (!Array.isArray(vocabulary) || vocabulary.length === 0) {
-        return safeParagraph;
+        return applyBold(safeParagraph);
       }
 
       const validEntries = vocabulary
@@ -2481,7 +2496,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         }))
         .sort((a, b) => b.word.length - a.word.length);
 
-      if (validEntries.length === 0) return safeParagraph;
+      if (validEntries.length === 0) return applyBold(safeParagraph);
 
       const entryLookup = new Map();
       const escapedPatterns = [];
@@ -2498,11 +2513,11 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
       const combinedRegex = new RegExp(`(?<![A-Za-z0-9_])(${escapedPatterns.join('|')})(?![A-Za-z0-9_])`, 'gi');
 
-      return safeParagraph.replace(combinedRegex, (matchedText) => {
+      return applyBold(safeParagraph.replace(combinedRegex, (matchedText) => {
         const info = entryLookup.get(matchedText.toLowerCase());
         if (!info) return matchedText;
         return `<span class="kw-highlight" tabindex="0" data-kw-word="${escapeHtml(info.word)}" data-kw-trans="${escapeHtml(info.translation)}" data-kw-def="${escapeHtml(info.definition)}">${matchedText}</span>`;
-      });
+      }));
     }
     
     function getParagraphText(para) {
@@ -2570,7 +2585,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           imageUrl: String(sec?.imageUrl || '').trim(),
           imageCaption: String(sec?.imageCaption || '').trim(),
           body: Array.isArray(sec?.body)
-            ? sec.body.map(p => String(p).trim()).filter(Boolean)
+            ? sec.body.map(p => getParagraphText(p).trim()).filter(Boolean)
             : [String(sec?.paragraph || sec?.text || '').trim()].filter(Boolean),
           vocabulary: Array.isArray(sec?.vocabulary) ? sec.vocabulary : []
         }));
@@ -2584,7 +2599,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           imageUrl: String(art?.imageUrl || '').trim(),
           imageCaption: String(art?.imageCaption || '').trim(),
           body: Array.isArray(art?.body)
-            ? art.body.map(p => String(p).trim()).filter(Boolean)
+            ? art.body.map(p => getParagraphText(p).trim()).filter(Boolean)
             : [String(art?.paragraph || art?.text || '').trim()].filter(Boolean),
           vocabulary: Array.isArray(art?.vocabulary) ? art.vocabulary : []
         }));
@@ -2630,7 +2645,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           : (item.paragraph ?? item.text ?? item.body ?? '');
 
         const rawParas = Array.isArray(sourceBody)
-          ? sourceBody.map(p => String(p).trim()).filter(Boolean)
+          ? sourceBody.map(p => getParagraphText(p).trim()).filter(Boolean)
           : String(sourceBody).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
 
         const sectionHeading = String(item.headline || item.heading || '').trim();
@@ -3301,8 +3316,19 @@ If adapting a real news URL and no custom image URL was provided by the user, at
               class="body-serif text-stone-900 leading-relaxed space-y-4">
               ${art.body.map((para, idx) => {
                 const paraKey = `${art.id}-p-${idx}`;
-                const safeEncoded = encodeURIComponent(para);
+                const paraText = getParagraphText(para);
+                const imgData = getParagraphImage(para);
+                const safeEncoded = encodeURIComponent(paraText.replace(/\*\*/g, '')).replace(/'/g, '%27');
+                const figureHtml = imgData && imgData.imageUrl ? `
+                  <figure class="my-4 bg-[#efe9dc] p-2 border border-stone-400">
+                    <img src="${escapeHtml(imgData.imageUrl)}" alt="${escapeHtml(imgData.imageCaption || art.headline)}"
+                      onerror="this.parentElement.style.display='none'"
+                      class="w-full h-auto max-h-80 object-cover ${art.vintageFilter ? 'newspaper-photo' : 'newspaper-photo-color'}" />
+                    ${imgData.imageCaption ? `<figcaption class="text-[11px] italic text-stone-700 pt-1.5">${escapeHtml(imgData.imageCaption)}</figcaption>` : ''}
+                  </figure>
+                ` : '';
                 return `
+                ${figureHtml}
                 <div class="para-tts-wrap">
                   <button type="button"
                     data-para-key="${escapeHtml(paraKey)}"
@@ -3313,7 +3339,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
                     <span>Escuchar</span>
                   </button>
                   <p class="${idx === 0 ? 'drop-cap' : ''}">
-                    ${renderParagraphWithKeywords(para, art.vocabulary)}
+                    ${renderParagraphWithKeywords(paraText, art.vocabulary)}
                   </p>
                 </div>
                 `;
@@ -3452,7 +3478,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       const art = articles.find(a => a.id === activeReaderArticleId);
       if (!art) return;
 
-      const fullText = `${art.headline}. ${art.subheadline || ''}. ${art.body.join(' ')}`;
+      const fullText = `${art.headline}. ${art.subheadline || ''}. ${getArticleBodyPlainText(art.body).replace(/\*\*/g, '')}`;
       const utterance = new SpeechSynthesisUtterance(fullText);
       utterance.lang = 'en-US';
       utterance.rate = art.level === 'A1' || art.level === 'A2' ? 0.85 : 0.96;

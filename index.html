@@ -3317,7 +3317,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
             <div class="para-tts-wrap mb-3">
               <button type="button"
                 data-para-key="${escapeHtml(art.id)}-headline"
-                onclick="toggleParagraphSpeech(this, '${encodeURIComponent(art.headline || '')}', '${escapeHtml(art.level)}')"
+                onclick="toggleParagraphSpeech(this, '${encodeURIComponent(art.headline || '').replace(/'/g, '%27')}', '${escapeHtml(art.level)}')"
                 title="Escuchar titular en inglés"
                 class="no-print para-tts-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-900 text-amber-50 border border-stone-700 text-[10px] font-bold uppercase tracking-wider shadow-md cursor-pointer">
                 <i data-lucide="volume-2" class="w-3 h-3"></i>
@@ -3332,7 +3332,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
               <div class="para-tts-wrap mb-4">
                 <button type="button"
                   data-para-key="${escapeHtml(art.id)}-subheadline"
-                  onclick="toggleParagraphSpeech(this, '${encodeURIComponent(art.subheadline)}', '${escapeHtml(art.level)}')"
+                  onclick="toggleParagraphSpeech(this, '${encodeURIComponent(art.subheadline).replace(/'/g, '%27')}', '${escapeHtml(art.level)}')"
                   title="Escuchar copete en inglés"
                   class="no-print para-tts-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-900 text-amber-50 border border-stone-700 text-[10px] font-bold uppercase tracking-wider shadow-md cursor-pointer">
                   <i data-lucide="volume-2" class="w-3 h-3"></i>
@@ -3709,19 +3709,22 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       }, 3200);
     }
   </script>
-<script id="slop-upgrade-v4">
+<script id="slop-upgrade-v5">
 (function () {
   'use strict';
   var slopBw = true;
   var slopMode = null;
   var slopModernUsed = false;
+  var slopReaderUsed = false;
+  var slopStampQueued = false;
 
   function slopInjectCss() {
-    if (document.getElementById('slop-upgrade-v4-css')) return;
+    if (document.getElementById('slop-upgrade-v5-css')) return;
     var st = document.createElement('style');
-    st.id = 'slop-upgrade-v4-css';
+    st.id = 'slop-upgrade-v5-css';
     st.textContent = ''
       + '.slop-force-bw{filter:grayscale(1) sepia(.22) contrast(1.06) brightness(.98)!important;}'
+      + '.slop-force-color{filter:none!important;}'
       + '.slop-bw-btn{display:inline-flex;align-items:center;gap:.45rem;}'
       + '.slop-bw-dot{width:.55rem;height:.55rem;border-radius:9999px;display:inline-block;box-shadow:0 0 0 2px rgba(28,25,23,.18);}'
       + 'details.slop-img-edit{margin:.35rem 0 1rem;border:1px dashed rgba(168,162,158,.75);background:rgba(168,162,158,.12);border-radius:.375rem;font-size:.75rem;}'
@@ -3740,16 +3743,44 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     document.head.appendChild(st);
   }
 
-  function slopMigrate() {
-    try {
-      if (localStorage.getItem('slopBwMigrateV4')) return;
-      articles.forEach(function (a) {
-        a.vintageFilter = null;
-        if (Array.isArray(a.body)) a.body.forEach(function (p) { if (p && typeof p === 'object') p.vintageFilter = null; });
+  function slopStampImages() {
+    var grid = document.getElementById('newspaper-main-grid');
+    if (!grid) return;
+    grid.querySelectorAll('img').forEach(function (img) {
+      if (slopBw) {
+        img.classList.remove('slop-force-color');
+        img.classList.add('slop-force-bw');
+      } else {
+        img.classList.remove('slop-force-bw', 'newspaper-photo');
+        img.classList.add('newspaper-photo-color', 'slop-force-color');
+      }
+    });
+  }
+
+  function slopFixTts() {
+    document.querySelectorAll('[onclick*="toggleParagraphSpeech"]').forEach(function (el) {
+      if (el.dataset.slopTts) return;
+      var code = el.getAttribute('onclick') || '';
+      var m = code.match(/toggleParagraphSpeech\(this,\s*'([\s\S]*)',\s*'([^']*)'\s*\)/);
+      if (!m) return;
+      var encoded = m[1].replace(/'/g, '%27');
+      var level = m[2];
+      el.removeAttribute('onclick');
+      el.dataset.slopTts = '1';
+      el.addEventListener('click', function () {
+        window.toggleParagraphSpeech(el, encoded, level);
       });
-      saveArticles();
-      localStorage.setItem('slopBwMigrateV4', '1');
-    } catch (e) {}
+    });
+  }
+
+  function slopQueueStamp() {
+    if (slopStampQueued) return;
+    slopStampQueued = true;
+    requestAnimationFrame(function () {
+      slopStampQueued = false;
+      slopStampImages();
+      slopFixTts();
+    });
   }
 
   function slopSyncBtn() {
@@ -3760,11 +3791,11 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     b.title = 'Único control del filtro B/N para TODO el diario. Por defecto: ON en Clásico, OFF en Moderno.';
   }
 
-  function slopRefresh() {
-    try {
-      if (typeof activeReaderArticleId !== 'undefined' && activeReaderArticleId) openArticleView(activeReaderArticleId);
-      else window.renderNewspaper();
-    } catch (e) {}
+  function slopSetMode(m) {
+    slopMode = m;
+    slopBw = (m === 'classic');
+    slopSyncBtn();
+    slopStampImages();
   }
 
   function slopMakeGlobalBtn() {
@@ -3782,11 +3813,25 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     b.addEventListener('click', function () {
       slopBw = !slopBw;
       slopSyncBtn();
-      slopRefresh();
+      slopStampImages();
       showToast(slopBw ? 'Filtro B/N de prensa activado para todo el diario.' : 'Filtro B/N desactivado: fotos a color en todo el diario.');
     });
     host.parentNode.insertBefore(b, host.nextSibling);
     slopSyncBtn();
+  }
+
+  function slopWatchModeButtons() {
+    var btns = document.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var t = btns[i].textContent || '';
+      if (/Clásico/i.test(t) && !btns[i].dataset.slopModeWatch) {
+        btns[i].dataset.slopModeWatch = 'classic';
+        btns[i].addEventListener('click', function () { slopSetMode('classic'); setTimeout(slopQueueStamp, 0); });
+      } else if (/Moderno/i.test(t) && !btns[i].dataset.slopModeWatch) {
+        btns[i].dataset.slopModeWatch = 'modern';
+        btns[i].addEventListener('click', function () { slopSetMode('modern'); setTimeout(slopQueueStamp, 0); });
+      }
+    }
   }
 
   function slopHideBwToggles() {
@@ -3798,11 +3843,6 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       var input = lab.querySelector('input[type="checkbox"]');
       if (input && /B\/N/i.test(lab.textContent)) lab.style.display = 'none';
     });
-  }
-
-  function slopAfterRender() {
-    var grid = document.getElementById('newspaper-main-grid');
-    if (grid) grid.querySelectorAll('img').forEach(function (img) { img.classList.toggle('slop-force-bw', slopBw); });
   }
 
   function slopReaderEnhance(real) {
@@ -3876,32 +3916,31 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         return origModern.apply(this, arguments);
       };
     }
+    var origFocus = window.renderFocusedArticleView;
+    if (typeof origFocus === 'function') {
+      window.renderFocusedArticleView = function (container, art) {
+        slopReaderUsed = true;
+        var real = articles.find(function (a) { return a.id === art.id; }) || art;
+        var r = origFocus.call(this, container, art);
+        slopReaderEnhance(real);
+        slopStampImages();
+        slopFixTts();
+        return r;
+      };
+    }
     var origRender = window.renderNewspaper;
     if (typeof origRender === 'function') {
       window.renderNewspaper = function () {
         slopModernUsed = false;
-        var real = articles;
-        var r;
-        articles = real.map(function (a) { return Object.assign({}, a, { vintageFilter: slopBw }); });
-        try { r = origRender.apply(this, arguments); } finally { articles = real; }
-        var m = slopModernUsed ? 'modern' : 'classic';
-        if (m !== slopMode) {
-          slopMode = m;
-          slopBw = (m === 'classic');
-          slopSyncBtn();
-          return window.renderNewspaper();
+        slopReaderUsed = false;
+        var r = origRender.apply(this, arguments);
+        if (!slopReaderUsed) {
+          var m = slopModernUsed ? 'modern' : 'classic';
+          if (m !== slopMode) slopSetMode(m);
         }
-        slopAfterRender();
-        return r;
-      };
-    }
-    var origFocus = window.renderFocusedArticleView;
-    if (typeof origFocus === 'function') {
-      window.renderFocusedArticleView = function (container, art) {
-        var real = articles.find(function (a) { return a.id === art.id; }) || art;
-        var mapped = Object.assign({}, art, { vintageFilter: slopBw });
-        var r = origFocus.call(this, container, mapped);
-        slopReaderEnhance(real);
+        slopStampImages();
+        slopFixTts();
+        slopWatchModeButtons();
         return r;
       };
     }
@@ -3968,16 +4007,27 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     };
   }
 
+  function slopObserve() {
+    var grid = document.getElementById('newspaper-main-grid');
+    var target = grid || document.body;
+    if (!target || target.dataset.slopObserved) return;
+    target.dataset.slopObserved = '1';
+    new MutationObserver(function () { slopQueueStamp(); }).observe(target, { childList: true, subtree: true });
+  }
+
   try {
     slopInjectCss();
-    slopMigrate();
     slopInstallWraps();
     slopInstallCarouselFade();
     slopMakeGlobalBtn();
+    slopWatchModeButtons();
     slopHideBwToggles();
-    window.renderNewspaper();
+    slopObserve();
+    try { window.renderNewspaper(); } catch (e) {}
+    slopStampImages();
+    slopFixTts();
   } catch (e) {
-    if (window.console) console.error('Slop upgrade v4:', e);
+    if (window.console) console.error('Slop upgrade v5:', e);
   }
 })();
 </script>

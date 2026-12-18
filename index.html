@@ -4031,5 +4031,96 @@ If adapting a real news URL and no custom image URL was provided by the user, at
   }
 })();
 </script>
+<script id="slop-routing-v6">
+(function () {
+  'use strict';
+  if (window.__slopRoutingV6) return;
+  window.__slopRoutingV6 = true;
+  if (location.protocol === 'file:') return;
+
+  function slugify(s) {
+    return String(s || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60)
+      .replace(/-+$/g, '') || 'noticia';
+  }
+  function shortId(id) {
+    var m = String(id || '').match(/(\d{4,})$/);
+    return m ? m[1].slice(-6) : String(id || '').slice(-6);
+  }
+  function artSlug(art) {
+    return slugify(art.headline) + '-' + shortId(art.id);
+  }
+  function findBySlug(slug) {
+    if (typeof articles === 'undefined' || !Array.isArray(articles)) return null;
+    for (var i = 0; i < articles.length; i++) {
+      if (artSlug(articles[i]) === slug) return articles[i];
+    }
+    return null;
+  }
+  function currentSlug() {
+    var m = location.pathname.match(/^\/nota\/([^/]+)\/?$/);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function push(path) {
+    try {
+      if (location.pathname + location.search !== path) {
+        history.pushState({ slop: true }, '', path);
+      }
+    } catch (e) {}
+  }
+
+  var origOpen = window.openArticleView;
+  var origClose = window.closeArticleView;
+
+  if (typeof origOpen === 'function') {
+    window.openArticleView = function (id) {
+      var r = origOpen.apply(this, arguments);
+      try {
+        var art = articles.find(function (a) { return a.id === id; });
+        if (art) push('/nota/' + artSlug(art));
+      } catch (e) {}
+      return r;
+    };
+  }
+  if (typeof origClose === 'function') {
+    window.closeArticleView = function () {
+      var r = origClose.apply(this, arguments);
+      if (currentSlug()) push('/');
+      return r;
+    };
+  }
+
+  window.addEventListener('popstate', function () {
+    var slug = currentSlug();
+    if (slug) {
+      var art = findBySlug(slug);
+      if (art && typeof origOpen === 'function') origOpen.call(window, art.id);
+      else if (typeof origClose === 'function') origClose.call(window);
+    } else if (typeof origClose === 'function') {
+      origClose.call(window);
+    }
+  });
+
+  function tryDeepLink() {
+    var slug = currentSlug();
+    if (!slug) return;
+    var art = findBySlug(slug);
+    if (art && typeof origOpen === 'function') {
+      origOpen.call(window, art.id);
+    } else if (typeof showToast === 'function') {
+      showToast('Esta noticia no está guardada en este dispositivo. Para verla en otro equipo, usá un link compartido /s/…');
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(tryDeepLink, 0); });
+  } else {
+    setTimeout(tryDeepLink, 0);
+  }
+})();
+</script>
 </body>
 </html>

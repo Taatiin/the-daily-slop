@@ -4122,5 +4122,62 @@ If adapting a real news URL and no custom image URL was provided by the user, at
   }
 })();
 </script>
+<script id="slop-share-fix-v7">
+(function () {
+  'use strict';
+  if (window.__slopShareFixV7) return;
+  window.__slopShareFixV7 = true;
+
+  var initialQid = null;
+  try { initialQid = new URLSearchParams(location.search).get('id'); } catch (e) {}
+
+  function isBadPara(p) {
+    return typeof p === 'string' && p.indexOf('[object Object]') !== -1;
+  }
+
+  var origFetch = window.fetch;
+  window.fetch = function (input, init) {
+    try {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+      if (/\/api\/share/.test(url) && method === 'POST' && init && typeof init.body === 'string' && typeof articles !== 'undefined' && Array.isArray(articles)) {
+        var payload = JSON.parse(init.body);
+        if (payload && payload.h) {
+          var art = articles.find(function (a) { return a.headline === payload.h; });
+          if (art && Array.isArray(art.body) && art.body.length) {
+            payload.b = art.body;
+            if (!payload.s && art.subheadline) payload.s = art.subheadline;
+            if (!payload.i && art.imageUrl) payload.i = art.imageUrl;
+            init = Object.assign({}, init, { body: JSON.stringify(payload) });
+          }
+        }
+      }
+    } catch (e) {}
+    return origFetch.call(this, input, init);
+  };
+
+  function healShared() {
+    try {
+      if (!initialQid || typeof articles === 'undefined' || !Array.isArray(articles)) return;
+      origFetch.call(window, '/api/share?id=' + encodeURIComponent(initialQid) + '&format=json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.b)) return;
+          var clean = data.b.some(function (p) { return p && typeof p === 'object' && p.text; });
+          if (!clean) return;
+          var art = articles.find(function (a) { return a.headline === data.h; });
+          if (!art || !Array.isArray(art.body) || !art.body.some(isBadPara)) return;
+          art.body = data.b;
+          if (data.s && !art.subheadline) art.subheadline = data.s;
+          if (typeof saveArticles === 'function') saveArticles();
+          if (typeof openArticleView === 'function') openArticleView(art.id);
+          if (typeof showToast === 'function') showToast('Noticia compartida reparada.');
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  setTimeout(healShared, 900);
+})();
+</script>
 </body>
 </html>

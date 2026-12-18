@@ -417,6 +417,8 @@
       }
     }
   </style>
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+<meta name="theme-color" content="#1c1917">
 </head>
 <body class="min-h-screen py-3 px-2 sm:py-6 sm:px-6 lg:px-8 antialiased selection:bg-amber-200 selection:text-stone-900">
 
@@ -3707,7 +3709,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       }, 3200);
     }
   </script>
-<script id="slop-upgrade-v3">
+<script id="slop-upgrade-v4">
 (function () {
   'use strict';
   var slopBw = true;
@@ -3715,9 +3717,9 @@ If adapting a real news URL and no custom image URL was provided by the user, at
   var slopModernUsed = false;
 
   function slopInjectCss() {
-    if (document.getElementById('slop-upgrade-v3-css')) return;
+    if (document.getElementById('slop-upgrade-v4-css')) return;
     var st = document.createElement('style');
-    st.id = 'slop-upgrade-v3-css';
+    st.id = 'slop-upgrade-v4-css';
     st.textContent = ''
       + '.slop-force-bw{filter:grayscale(1) sepia(.22) contrast(1.06) brightness(.98)!important;}'
       + '.slop-bw-btn{display:inline-flex;align-items:center;gap:.45rem;}'
@@ -3728,29 +3730,26 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       + 'details.slop-img-edit summary::before{content:"\\25B8  ";color:#b45309;}'
       + 'details.slop-img-edit[open] summary::before{content:"\\25BE  ";}'
       + 'details.slop-img-edit summary:hover{background:rgba(180,83,9,.12);}'
-      + '.slop-img-edit-row{display:flex;flex-wrap:wrap;gap:.4rem;padding:.2rem .6rem .5rem;}'
+      + '.slop-img-edit-row{display:flex;flex-wrap:wrap;gap:.4rem;padding:.2rem .6rem .55rem;}'
       + '.slop-img-edit-row input{flex:1 1 220px;min-width:0;border:1px solid #a8a29e;background:rgba(255,255,255,.92);padding:.35rem .5rem;font-size:.75rem;border-radius:.25rem;color:#1c1917;}'
       + '.slop-img-edit-row input:focus{outline:2px solid #b45309;outline-offset:1px;}'
       + '.slop-img-edit-row button{background:#1c1917;color:#fef3c7;border:none;padding:.35rem .7rem;font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;border-radius:.25rem;cursor:pointer;}'
       + '.slop-img-edit-row button:hover{background:#44403c;}'
       + '.slop-img-edit-row button.slop-danger{background:#7f1d1d;}'
-      + '.slop-img-edit-row button.slop-danger:hover{background:#991b1b;}'
-      + '.slop-img-edit-bw{display:flex;align-items:center;gap:.4rem;padding:0 .6rem .55rem;color:inherit;opacity:.8;cursor:pointer;}'
-      + '.slop-img-edit-bw input{accent-color:#b45309;}';
+      + '.slop-img-edit-row button.slop-danger:hover{background:#991b1b;}';
     document.head.appendChild(st);
   }
 
   function slopMigrate() {
     try {
-      if (localStorage.getItem('slopBwMigrateV3')) return;
-      articles.forEach(function (a) { a.vintageFilter = null; });
+      if (localStorage.getItem('slopBwMigrateV4')) return;
+      articles.forEach(function (a) {
+        a.vintageFilter = null;
+        if (Array.isArray(a.body)) a.body.forEach(function (p) { if (p && typeof p === 'object') p.vintageFilter = null; });
+      });
       saveArticles();
-      localStorage.setItem('slopBwMigrateV3', '1');
+      localStorage.setItem('slopBwMigrateV4', '1');
     } catch (e) {}
-  }
-
-  function slopEffective(art) {
-    return (art && art.vintageFilter === true) || slopBw;
   }
 
   function slopSyncBtn() {
@@ -3758,7 +3757,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     if (!b) return;
     b.setAttribute('aria-pressed', slopBw ? 'true' : 'false');
     b.innerHTML = '<span class="slop-bw-dot" style="background:' + (slopBw ? '#b45309' : '#a8a29e') + '"></span><span>B/N Prensa: ' + (slopBw ? 'ON' : 'OFF') + '</span>';
-    b.title = 'Filtro blanco y negro global. Por defecto: ON en Clásico, OFF en Moderno. Las noticias con "Forzar B/N" lo ignoran.';
+    b.title = 'Único control del filtro B/N para TODO el diario. Por defecto: ON en Clásico, OFF en Moderno.';
   }
 
   function slopRefresh() {
@@ -3784,34 +3783,30 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       slopBw = !slopBw;
       slopSyncBtn();
       slopRefresh();
-      showToast(slopBw ? 'Filtro B/N de prensa activado para todo el diario.' : 'Filtro B/N desactivado: fotos a color.');
+      showToast(slopBw ? 'Filtro B/N de prensa activado para todo el diario.' : 'Filtro B/N desactivado: fotos a color en todo el diario.');
     });
     host.parentNode.insertBefore(b, host.nextSibling);
     slopSyncBtn();
   }
 
-  function slopMoveGeneratorCheckbox() {
+  function slopHideBwToggles() {
     var bw = document.getElementById('bw-filter-checkbox');
-    if (!bw) return;
-    bw.checked = false;
-    var lab = bw.closest('label') || bw.parentElement;
-    if (!lab) return;
-    var span = lab.querySelector('span');
-    if (span) span.textContent = 'Forzar B/N solo en esta noticia (ignora el botón global)';
-    var anchor = document.getElementById('manual-single-image-wrap');
-    if (anchor && anchor.parentNode && lab !== anchor) anchor.parentNode.insertBefore(lab, anchor);
+    if (bw) bw.checked = false;
+    var cb = document.getElementById('reader-edit-image-bw');
+    if (cb) cb.checked = false;
+    document.querySelectorAll('label').forEach(function (lab) {
+      var input = lab.querySelector('input[type="checkbox"]');
+      if (input && /B\/N/i.test(lab.textContent)) lab.style.display = 'none';
+    });
   }
 
   function slopAfterRender() {
     var grid = document.getElementById('newspaper-main-grid');
-    if (!grid) return;
-    grid.querySelectorAll('[data-carousel]').forEach(function (c) {
-      var a = articles.find(function (x) { return x.id === c.getAttribute('data-carousel'); });
-      if (a && a.vintageFilter === true) c.querySelectorAll('img').forEach(function (img) { img.classList.add('slop-force-bw'); });
-    });
+    if (grid) grid.querySelectorAll('img').forEach(function (img) { img.classList.toggle('slop-force-bw', slopBw); });
   }
 
   function slopReaderEnhance(real) {
+    slopHideBwToggles();
     var body = document.getElementById('reader-article-body');
     if (!body || !real) return;
     var isDigest = real.mode === 'digest';
@@ -3822,12 +3817,10 @@ If adapting a real news URL and no custom image URL was provided by the user, at
       if (child.dataset.slopEdited) return;
       var prev = child.previousElementSibling;
       var fig = prev && prev.tagName === 'FIGURE' ? prev : null;
-      var p = real.body && real.body[i];
       var img = fig ? fig.querySelector('img') : null;
-      if (img && p && typeof p === 'object' && p.vintageFilter === true) img.classList.add('slop-force-bw');
       if (!isDigest && !img) return;
+      var p = real.body && real.body[i];
       var url = p && typeof p === 'object' ? (p.imageUrl || '') : '';
-      var forced = !!(p && typeof p === 'object' && p.vintageFilter === true);
       var det = document.createElement('details');
       det.className = 'slop-img-edit no-print';
       det.innerHTML = '<summary>' + (img ? '🖼️ Cambiar esta imagen' : '🖼️ Agregar imagen a esta sección') + '</summary>'
@@ -3835,18 +3828,10 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         + '<input type="url" id="slop-pimg-' + i + '" value="' + escapeHtml(url) + '" placeholder="https://ejemplo.com/foto.jpg">'
         + '<button type="button" onclick="slopApplyParaImg(\'' + real.id + '\',' + i + ')">Aplicar</button>'
         + (img ? '<button type="button" class="slop-danger" onclick="slopClearParaImg(\'' + real.id + '\',' + i + ')">Quitar</button>' : '')
-        + '</div>'
-        + '<label class="slop-img-edit-bw"><input type="checkbox" ' + (forced ? 'checked' : '') + ' onchange="slopToggleParaBw(\'' + real.id + '\',' + i + ',this.checked)"><span>Forzar B/N en esta imagen (ignora el botón global)</span></label>';
+        + '</div>';
       body.insertBefore(det, child);
       child.dataset.slopEdited = '1';
     });
-    var cb = document.getElementById('reader-edit-image-bw');
-    if (cb) {
-      cb.checked = real.vintageFilter === true;
-      var lab = cb.closest('label');
-      var span = lab && lab.querySelector('span');
-      if (span) span.textContent = 'Forzar B/N en esta noticia (ignora el botón global)';
-    }
   }
 
   function slopGetPara(art, idx) {
@@ -3883,17 +3868,6 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     showToast('Imagen de la sección quitada.');
   };
 
-  window.slopToggleParaBw = function (id, idx, checked) {
-    var art = articles.find(function (a) { return a.id === id; });
-    if (!art) return;
-    var p = slopGetPara(art, idx);
-    if (!p) return;
-    p.vintageFilter = checked ? true : null;
-    saveArticles();
-    openArticleView(id);
-    showToast(checked ? 'Esta imagen queda en B/N siempre.' : 'Esta imagen sigue al botón global.');
-  };
-
   function slopInstallWraps() {
     var origModern = window.renderModernFrontPage;
     if (typeof origModern === 'function') {
@@ -3908,7 +3882,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         slopModernUsed = false;
         var real = articles;
         var r;
-        articles = real.map(function (a) { return Object.assign({}, a, { vintageFilter: slopEffective(a) }); });
+        articles = real.map(function (a) { return Object.assign({}, a, { vintageFilter: slopBw }); });
         try { r = origRender.apply(this, arguments); } finally { articles = real; }
         var m = slopModernUsed ? 'modern' : 'classic';
         if (m !== slopMode) {
@@ -3925,7 +3899,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     if (typeof origFocus === 'function') {
       window.renderFocusedArticleView = function (container, art) {
         var real = articles.find(function (a) { return a.id === art.id; }) || art;
-        var mapped = Object.assign({}, art, { vintageFilter: slopEffective(real) });
+        var mapped = Object.assign({}, art, { vintageFilter: slopBw });
         var r = origFocus.call(this, container, mapped);
         slopReaderEnhance(real);
         return r;
@@ -4000,10 +3974,10 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     slopInstallWraps();
     slopInstallCarouselFade();
     slopMakeGlobalBtn();
-    slopMoveGeneratorCheckbox();
+    slopHideBwToggles();
     window.renderNewspaper();
   } catch (e) {
-    if (window.console) console.error('Slop upgrade v3:', e);
+    if (window.console) console.error('Slop upgrade v4:', e);
   }
 })();
 </script>

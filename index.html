@@ -586,7 +586,7 @@
                 </label>
                 <select id="digest-scope-select" onchange="updateGeneratedPrompt()" class="w-full px-2.5 py-2 rounded border border-stone-400 bg-white text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-800">
                   <option value="international" selected>Internacional (Mundo)</option>
-                  <option value="local">Local (Argentina / Región)</option>
+                  <option value="local">Local (Local / Región)</option>
                 </select>
               </div>
 
@@ -625,7 +625,7 @@
               <label class="block text-xs font-bold uppercase tracking-wider text-stone-800 mb-1">
                 Detalle o Ciudad/País Específico (Opcional)
               </label>
-              <input type="text" id="digest-focus-input" placeholder="Ej: Concordia / Buenos Aires, mercados globales, avances espaciales..."
+              <input type="text" id="digest-focus-input" placeholder="Ej: tu ciudad o país, mercados globales, avances espaciales..."
                 oninput="updateGeneratedPrompt()"
                 class="w-full px-3 py-1.5 rounded border border-stone-400 bg-white text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-stone-800" />
             </div>
@@ -1670,6 +1670,7 @@ const sharedArticle = {
       const tone = document.getElementById('tone-select').value;
       const level = document.getElementById('level-select').value;
       const length = document.getElementById('length-select').value;
+      const imageMode = document.getElementById('image-mode-select')?.value || 'ai';
       const imageUrl = document.getElementById('image-url-input').value.trim();
 
       const toneDescriptions = {
@@ -1693,48 +1694,70 @@ const sharedArticle = {
         long: 'In-depth feature (~420–500 words, 5 to 6 rich paragraphs)'
       };
 
+      const digestTotalWordBudgets = {
+        short: '160–220 words TOTAL across all stories combined',
+        medium: '280–360 words TOTAL across all stories combined',
+        long: '450–580 words TOTAL across all stories combined'
+      };
+
       let taskBlock = '';
       let imageInstruction = '';
 
       if (currentMode === 'fake') {
         const topic = document.getElementById('topic-input').value.trim() || 'A mysterious trend taking over the world';
         taskBlock = `TASK: Write an entertaining FICTIONAL / SATIRICAL newspaper article for "The Daily Slop" based on this premise: "${topic}".`;
-        imageInstruction = imageUrl
-          ? `IMAGE CONTEXT: The article will be accompanied by this user-provided image URL: "${imageUrl}". Write a fitting newspaper photo caption and set "imageUrl" to "${imageUrl}".`
-          : `IMAGE CONTEXT: Leave "imageUrl" as an empty string "" and "imageCaption" as "".`;
+        if (imageMode === 'none') {
+          imageInstruction = 'IMAGE CONTEXT: Do NOT include an image. Set "imageUrl" to "" and "imageCaption" to "".';
+        } else if (imageMode === 'manual' && imageUrl) {
+          imageInstruction = `IMAGE CONTEXT: Use this user-provided image URL: "${imageUrl}". Write a fitting newspaper photo caption and set "imageUrl" to "${imageUrl}".`;
+        } else {
+          imageInstruction = 'IMAGE CONTEXT: Find or suggest a direct public photo URL if possible, or leave "imageUrl" as "" so the app handles it.';
+        }
       } else if (currentMode === 'real') {
         const realInput = document.getElementById('real-news-input').value.trim() || '[Insert real news URL or article text here]';
         const looksLikeUrl = /^https?:\/\//i.test(realInput);
         taskBlock = `TASK: Take the following REAL news link or source text, verify/read its facts, and rewrite/adapt it into clean English for "The Daily Slop":\nSource: "${realInput}"`;
 
-        if (imageUrl) {
+        if (imageMode === 'none') {
+          imageInstruction = 'IMAGE CONTEXT: Do NOT include an image. Set "imageUrl" to "" and "imageCaption" to "".';
+        } else if (imageMode === 'manual' && imageUrl) {
           imageInstruction = `IMAGE CONTEXT: The user explicitly provided this image URL: "${imageUrl}". Use "${imageUrl}" as "imageUrl" and write a fitting caption.`;
         } else if (looksLikeUrl) {
-          imageInstruction = `IMAGE CONTEXT: No custom image URL was provided. Inspect the original news article at "${realInput}" and extract its main direct image URL (e.g., og:image or main article photo) into "imageUrl" with an appropriate caption. If no reliable direct image URL can be retrieved from the original article, leave "imageUrl" as "" and explain briefly in "imageNote".`;
+          imageInstruction = `IMAGE CONTEXT: Inspect the original news article at "${realInput}" and extract its main direct image URL (e.g., og:image) into "imageUrl" with a caption. If unavailable, set "imageUrl" to "" and explain briefly in "imageNote".`;
         } else {
-          imageInstruction = `IMAGE CONTEXT: No image URL or link was provided. Leave "imageUrl" as "" and "imageCaption" as "".`;
+          imageInstruction = 'IMAGE CONTEXT: Leave "imageUrl" as "" and "imageCaption" as "".';
         }
       } else {
         const scope = document.getElementById('digest-scope-select')?.value || 'international';
         const topicCat = document.getElementById('digest-topic-select')?.value || 'Todas las secciones';
         const count = parseInt(document.getElementById('digest-count-select')?.value || '3', 10);
         const extraFocus = document.getElementById('digest-focus-input').value.trim();
-        const customUrls = getDigestImageUrls();
+        const customUrls = typeof getDigestImageUrls === 'function' ? getDigestImageUrls() : [];
 
         const scopeLabel = scope === 'local'
-          ? 'LOCAL / NATIONAL news (Argentina & regional focus, Concordia / Entre Ríos / Buenos Aires unless specified otherwise)'
+          ? 'LOCAL / REGIONAL news (use the specific city, region, or country provided in the focus field)'
           : 'INTERNATIONAL / WORLDWIDE news';
 
-        taskBlock = `TASK: Research the ${count} most important real news stories of today.
+        const totalBudget = digestTotalWordBudgets[length] || digestTotalWordBudgets.medium;
+
+        taskBlock = `TASK: Summarize the ${count} most important real news stories of today into ONE single digest article.
 - Geographic Scope: ${scopeLabel}
 - Topic / Section Filter: ${topicCat}${extraFocus ? ` (Additional focus: "${extraFocus}")` : ''}
-- Number of distinct news items to produce: ${count}.`;
+- Number of sub-stories inside the digest: ${count}
+- TOTAL WORD BUDGET: ${totalBudget}. Keep each sub-story brief (1–2 short paragraphs) so the entire output stays compact.`;
 
-        const imgLines = customUrls.map((u, idx) =>
-          u
-            ? `  * Story #${idx + 1}: MUST use user-provided imageUrl "${u}".`
-            : `  * Story #${idx + 1}: No URL provided -> search for a real direct news photo URL (og:image / Wikimedia / Unsplash) or leave empty so an illustrative photo is assigned.`
-        ).join('\n');
+        let imgPolicy = '';
+        if (imageMode === 'none') {
+          imgPolicy = 'Set "imageUrl" to "" and "imageCaption" to "" for every item.';
+        } else if (imageMode === 'manual') {
+          imgPolicy = customUrls
+            .map((u, idx) => u
+              ? `  * Story #${idx + 1}: use "${u}"`
+              : `  * Story #${idx + 1}: ""`)
+            .join('\n');
+        } else {
+          imgPolicy = 'Try to provide a direct public photo URL in "imageUrl" when available, otherwise "".';
+        }
 
         return `You are a senior editor at "The Daily Slop", an English-learning broadsheet newspaper.
 ${taskBlock}
@@ -1742,35 +1765,31 @@ ${taskBlock}
 EDITORIAL PARAMETERS:
 - Tone: ${toneDescriptions[tone]}
 - English Proficiency Target: ${levelDescriptions[level]}
-- Length per story: ${lengthDescriptions[length]}
-- IMAGES PER STORY:
-${imgLines}
+- Images:
+${imgPolicy}
 
-OUTPUT FORMAT (Return ONLY valid JSON with a top-level "articles" array containing exactly ${count} news items):
+OUTPUT FORMAT (Return ONLY valid JSON):
 {
+  "headline": "Overall digest headline in English",
+  "subheadline": "Short deck summarizing the briefing",
+  "category": "${topicCat === 'Todas las secciones' ? 'DAILY DIGEST' : topicCat.toUpperCase()}",
   "articles": [
     {
-      "headline": "Punchy broadsheet headline in English",
-      "subheadline": "Engaging subheadline summarizing the story",
-      "category": "${topicCat === 'Todas las secciones' ? 'WORLD / LOCAL BRIEFING' : topicCat.toUpperCase()}",
-      "author": "By Juan Carlos Gemini, Senior Correspondent",
-      "imageUrl": "Direct image URL for this story",
-      "imageCaption": "Short newspaper photo caption",
-      "body": [
-        "Paragraph 1...",
-        "Paragraph 2..."
-      ],
-      "vocabulary": [
-        {
-          "word": "exact word or short expression appearing in the body text",
-          "translation": "traducción precisa al español",
-          "definition": "clear English dictionary definition"
-        }
-      ]
+      "headline": "Short sub-story title",
+      "imageUrl": "",
+      "imageCaption": "",
+      "body": ["1 concise paragraph..."]
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "exact word or short expression appearing in the digest",
+      "translation": "traducción al español",
+      "definition": "clear English definition"
     }
   ]
 }
-Include 5 to 7 useful vocabulary items in "vocabulary" per story whose exact "word" appears verbatim inside that story's "body" paragraphs.`;
+Include exactly ${count} items in "articles" and 5 to 7 items in "vocabulary" total for the whole digest.`;
       }
 
       return `You are a senior editor at "The Daily Slop", an English-learning broadsheet newspaper.
@@ -1788,7 +1807,7 @@ OUTPUT FORMAT (Return ONLY valid JSON matching this exact schema so it can be im
   "subheadline": "Engaging deck/subheadline summarizing the angle",
   "category": "SHORT SECTION TAG IN ENGLISH (e.g. WORLD BRIEFING, SCIENCE, CULTURE)",
   "author": "By Juan Carlos Gemini, Senior Correspondent",
-  "imageUrl": "${imageUrl || ''}",
+  "imageUrl": "${imageMode === 'none' ? '' : (imageUrl || '')}",
   "imageCaption": "Short newspaper photo caption (if imageUrl is present)",
   "imageNote": "Optional note if original image could not be extracted",
   "body": [
@@ -3500,3 +3519,4 @@ If adapting a real news URL and no custom image URL was provided by the user, at
   </script>
 </body>
 </html>
+

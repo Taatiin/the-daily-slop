@@ -1,6 +1,6 @@
 /**
  * Vercel Cron Job (/api/cron)
- * Runs once a day at 03:00 UTC (00:00 Argentina UTC-3) to print the global
+ * Runs once a day at 03:00 UTC (00:00 UTC-3) to print the global
  * daily edition of The Daily Slop and maintain a 7-day rolling archive.
  */
 
@@ -13,9 +13,9 @@ const TOPIC_PHOTOS = [
   'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'
 ];
 
-function getArgentinaIsoDate(offsetDays = 0) {
+function getIsoDate(offsetDays = 0) {
   const now = new Date();
-  // Shift to UTC-3 (Argentina)
+  // Shift to UTC-3 ()
   const argTime = new Date(now.getTime() - 3 * 60 * 60 * 1000 + offsetDays * 24 * 60 * 60 * 1000);
   const y = argTime.getUTCFullYear();
   const m = String(argTime.getUTCMonth() + 1).padStart(2, '0');
@@ -268,7 +268,7 @@ async function handler(req, res) {
   try {
     const targetDate = (req.query?.date && /^\d{4}-\d{2}-\d{2}$/.test(req.query.date))
       ? req.query.date
-      : getArgentinaIsoDate(0);
+      : getIsoDate(0);
 
     const edition = await generateEditionArticles(targetDate);
     const archive = await saveEditionToArchive(edition);
@@ -287,7 +287,7 @@ async function handler(req, res) {
   }
 }
 
-handler.getArgentinaIsoDate = getArgentinaIsoDate;
+handler.getIsoDate = getIsoDate;
 handler.formatReadableDateFromIso = formatReadableDateFromIso;
 handler.kvGet = kvGet;
 handler.kvSet = kvSet;
@@ -295,7 +295,7 @@ handler.generateEditionArticles = generateEditionArticles;
 handler.saveEditionToArchive = saveEditionToArchive;
 
 module.exports = handler;
-module.exports.getArgentinaIsoDate = getArgentinaIsoDate;
+module.exports.getIsoDate = getIsoDate;
 module.exports.formatReadableDateFromIso = formatReadableDateFromIso;
 module.exports.kvGet = kvGet;
 module.exports.kvSet = kvSet;

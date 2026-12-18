@@ -8,7 +8,7 @@
  */
 
 const {
-  getArgentinaIsoDate,
+  getIsoDate,
   kvGet,
   generateEditionArticles,
   saveEditionToArchive
@@ -18,7 +18,7 @@ const {
 const memoryEditions = globalThis.__dailySlopEditions || (globalThis.__dailySlopEditions = new Map());
 
 async function handler(req, res) {
-  const todayIso = getArgentinaIsoDate(0);
+  const todayIso = getIsoDate(0);
   const requestedDate = (req.query?.date && /^\d{4}-\d{2}-\d{2}$/.test(req.query.date))
     ? req.query.date
     : todayIso;
@@ -26,7 +26,7 @@ async function handler(req, res) {
   // Build list of valid last 7 dates (today + 6 previous days)
   const validLast7Dates = [];
   for (let i = 0; i < 7; i++) {
-    validLast7Dates.push(getArgentinaIsoDate(-i));
+    validLast7Dates.push(getIsoDate(-i));
   }
 
   const targetDate = validLast7Dates.includes(requestedDate) ? requestedDate : todayIso;

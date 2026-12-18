@@ -4179,5 +4179,288 @@ If adapting a real news URL and no custom image URL was provided by the user, at
   setTimeout(healShared, 900);
 })();
 </script>
+<script id="slop-image-bank-v8">
+(function () {
+  'use strict';
+  if (window.__slopImageBankV8) return;
+  window.__slopImageBankV8 = true;
+
+  var INK = '#1c1917', RED = '#b91c1c', AMBER = '#b45309', PAPER = '#f5f1e8', GRAY = '#78716c';
+
+  function frame(inner, label) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">'
+      + '<defs><pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="' + INK + '" opacity="0.08"/></pattern></defs>'
+      + '<rect width="800" height="450" fill="' + PAPER + '"/><rect width="800" height="450" fill="url(#ht)"/>'
+      + '<rect x="14" y="14" width="772" height="422" fill="none" stroke="' + INK + '" stroke-width="3"/>'
+      + inner
+      + '<rect x="14" y="396" width="772" height="40" fill="' + INK + '"/>'
+      + '<text x="30" y="423" font-family="Georgia,serif" font-size="21" letter-spacing="4" fill="' + PAPER + '">' + label + '</text>'
+      + '<text x="770" y="422" text-anchor="end" font-family="Georgia,serif" font-size="13" font-style="italic" fill="#d6cdb8">The Daily Slop · Archivo</text>'
+      + '</svg>';
+  }
+  function uri(svg) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+  function S(d, w) { return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (w || 6) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function R(x, y, w, h, f) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + (f || 'none') + '" stroke="' + INK + '" stroke-width="6"/>'; }
+  function C(x, y, r, f) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (f || 'none') + '" stroke="' + INK + '" stroke-width="6"/>'; }
+
+  var MOTIFS = {
+    economicas: [
+      function () { return S('M180 330V210M260 330V150M340 330V240M420 330V120', 26) + S('M160 190L300 130L380 165L520 80', 8) + '<path d="M520 80l-34 4 18 26z" fill="' + RED + '"/>' + C(600, 250, 62, AMBER) + '<text x="600" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="64" fill="' + PAPER + '">$</text>' + S('M150 330H660', 8); },
+      function () { return '<path d="M250 150L400 70L550 150z" fill="' + RED + '" stroke="' + INK + '" stroke-width="6"/>' + S('M270 150V320M340 150V320M460 150V320M530 150V320', 18) + S('M240 320H560M220 345H580', 10) + C(640, 300, 40, AMBER) + C(640, 258, 40, 'none'); },
+      function () { return S('M160 300L260 220L340 260L440 140L540 190L640 100', 9) + C(260, 220, 10, RED) + C(440, 140, 10, RED) + C(640, 100, 10, RED) + S('M160 330H660M160 330V90', 7) + '<text x="600" y="300" font-family="Georgia,serif" font-size="90" fill="' + AMBER + '">€</text>'; }
+    ],
+    politica: [
+      function () { return '<path d="M280 160a120 90 0 0 1 240 0z" fill="' + RED + '" stroke="' + INK + '" stroke-width="6"/>' + S('M400 70V45', 8) + R(270, 160, 260, 22, INK) + S('M295 182V320M365 182V320M435 182V320M505 182V320', 16) + S('M260 320H540M240 345H560', 10); },
+      function () { return R(330, 190, 140, 150, 'none') + S('M300 340H500', 10) + C(400, 130, 26, 'none') + S('M400 156V190M370 108a30 30 0 0 1 60 0', 6) + S('M560 90V340', 8) + '<path d="M560 90h110l-24 30 24 30H560z" fill="' + RED + '" stroke="' + INK + '" stroke-width="6"/>'; },
+      function () { return R(280, 170, 240, 170, 'none') + S('M280 220H520', 8) + R(360, 120, 80, 50, 'none') + S('M380 145l14 14 30-30', 8) + '<path d="M360 120l40-30 40 30z" fill="' + AMBER + '" stroke="' + INK + '" stroke-width="6"/>' + S('M310 260H490M310 295H430', 7); }
+    ],
+    internacional: [
+      function () { return C(400, 210, 130, 'none') + S('M270 210H530M400 80V340', 5) + '<ellipse cx="400" cy="210" rx="60" ry="130" fill="none" stroke="' + INK + '" stroke-width="5"/>' + '<path d="M290 140a150 150 0 0 0 220 0M290 280a150 150 0 0 1 220 0" fill="none" stroke="' + INK + '" stroke-width="5"/>' + '<path d="M200 320Q400 40 620 130" fill="none" stroke="' + RED + '" stroke-width="7" stroke-dasharray="14 12"/>' + '<path d="M620 130l-30-2 12 24z" fill="' + RED + '"/>'; },
+      function () { return R(200, 120, 130, 90, 'none') + R(470, 110, 140, 100, 'none') + R(330, 250, 150, 80, 'none') + S('M330 165H470M405 210V250M470 210L480 250', 6) + C(330, 165, 9, RED) + C(470, 165, 9, RED) + C(405, 250, 9, AMBER); },
+      function () { return S('M250 250q60-70 130-20l40 30q40 30 90-10', 14) + S('M250 250l-40 30M510 250l50-20', 10) + S('M180 100V330M620 100V330', 8) + '<path d="M180 100h90l-18 24 18 24h-90z" fill="' + RED + '" stroke="' + INK + '" stroke-width="5"/>' + '<path d="M620 100h-90l18 24-18 24h90z" fill="' + AMBER + '" stroke="' + INK + '" stroke-width="5"/>'; }
+    ],
+    local: [
+      function () { return S('M150 330H650', 8) + R(190, 200, 90, 130, 'none') + R(300, 150, 100, 180, 'none') + R(420, 220, 80, 110, 'none') + R(520, 170, 90, 160, 'none') + S('M330 180h40M330 220h40M330 260h40M540 200h50M540 240h50', 5) + '<path d="M400 60c-34 0-60 26-60 58 0 44 60 92 60 92s60-48 60-92c0-32-26-58-60-58z" fill="' + RED + '" stroke="' + INK + '" stroke-width="6"/>' + C(400, 116, 20, PAPER); },
+      function () { return '<path d="M280 170L400 100L520 170z" fill="' + AMBER + '" stroke="' + INK + '" stroke-width="6"/>' + R(300, 170, 200, 160, 'none') + S('M330 170V330M400 170V330M470 170V330', 12) + S('M270 330H530', 10) + C(600, 250, 44, 'none') + S('M600 294V330M560 330H640', 8) + C(190, 120, 30, AMBER); },
+      function () { return S('M150 330H650', 8) + '<path d="M200 330v-90l60-50 60 50v90z" fill="none" stroke="' + INK + '" stroke-width="6"/>' + '<path d="M360 330v-110l70-55 70 55v110z" fill="none" stroke="' + INK + '" stroke-width="6"/>' + '<path d="M540 330v-80l55-45 55 45v80z" fill="none" stroke="' + INK + '" stroke-width="6"/>' + R(410, 270, 40, 60, RED) + C(620, 110, 34, AMBER) + S('M620 50V30M620 190v-20M560 110h-20M700 110h-20', 6); }
+    ],
+    tecnologia: [
+      function () { return R(310, 130, 180, 180, 'none') + R(350, 170, 100, 100, INK) + S('M340 130V90M400 130V90M460 130V90M340 310v40M400 310v40M460 310v40M310 160h-40M310 220h-40M310 280h-40M490 160h40M490 220h40M490 280h40', 7) + C(270, 160, 8, RED) + C(530, 280, 8, AMBER) + '<text x="400" y="235" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="' + PAPER + '">AI</text>'; },
+      function () { return R(240, 110, 320, 200, 'none') + S('M320 340h160M400 310v30', 10) + S('M310 170l-40 40 40 40M490 170l40 40-40 40M420 160l-40 100', 9) + '<circle cx="620" cy="140" r="10" fill="' + RED + '"/><path d="M590 170a42 42 0 0 1 60 0M565 195a78 78 0 0 1 110 0" fill="none" stroke="' + AMBER + '" stroke-width="7" stroke-linecap="round"/>'; },
+      function () { return R(320, 120, 160, 130, 'none') + C(365, 175, 16, RED) + C(435, 175, 16, RED) + S('M360 215h80M400 120V80M370 250v40M430 250v40', 8) + C(400, 70, 12, AMBER) + '<path d="M250 300a30 30 0 1 0 30 30M550 300a30 30 0 1 1-30 30" fill="none" stroke="' + INK + '" stroke-width="7"/>' + S('M280 330h240', 6); }
+    ],
+    deportes: [
+      function () { return C(380, 210, 100, 'none') + '<path d="M380 150l40 30-15 48h-50l-15-48z" fill="' + INK + '"/>' + S('M380 110v40M300 165l40 15M460 165l-40 15M325 290l30-32M435 290l-30-32', 6) + S('M540 120V330M540 120H660M660 120V330', 8) + S('M560 120v210M600 120v210M640 120v210M540 170h120M540 220h120M540 270h120', 3); },
+      function () { return '<path d="M320 120h160v60a80 80 0 0 1-160 0z" fill="' + AMBER + '" stroke="' + INK + '" stroke-width="6"/>' + S('M320 140h-50a50 50 0 0 0 50 70M480 140h50a50 50 0 0 1-50 70', 7) + S('M400 260v40M340 330h120M360 300h80', 10) + '<path d="M180 330a220 120 0 0 1 440 0" fill="none" stroke="' + RED + '" stroke-width="6" stroke-dasharray="12 10"/>'; },
+      function () { return S('M160 330H640M160 280H640M160 230H640', 5) + C(430, 130, 26, 'none') + S('M430 156l-30 60 40 30-10 70M400 216l-60 20M440 246l60-10', 9) + C(600, 160, 44, 'none') + S('M600 130v30l20 12M600 116v-16', 6); }
+    ],
+    policiales: [
+      function () { return '<path d="M400 90l110 40v90c0 80-50 120-110 150-60-30-110-70-110-150v-90z" fill="none" stroke="' + INK + '" stroke-width="8"/>' + '<path d="M400 130l70 26v60c0 52-32 80-70 100-38-20-70-48-70-100v-60z" fill="' + RED + '"/>' + C(400, 210, 26, PAPER) + S('M300 90l-30-30M500 90l30-30M400 60V30', 7); },
+      function () { return '<path d="M150 180L650 120v50L150 230z" fill="' + AMBER + '" stroke="' + INK + '" stroke-width="6"/>' + '<text x="400" y="195" text-anchor="middle" font-family="Georgia,serif" font-size="30" letter-spacing="6" fill="' + INK + '" transform="rotate(-7 400 195)">NO PASAR</text>' + C(430, 290, 46, 'none') + S('M463 323l50 50', 12); },
+      function () { return '<path d="M330 300a70 70 0 0 1 140 0M355 300a45 45 0 0 1 90 0M380 300a20 20 0 0 1 40 0M310 260a90 90 0 0 1 180 0" fill="none" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/>' + S('M400 300v30', 8) + '<path d="M560 140l60 22v50c0 44-28 66-60 82-32-16-60-38-60-82v-50z" fill="' + RED + '" stroke="' + INK + '" stroke-width="6"/>'; }
+    ],
+    ciencia: [
+      function () { return C(400, 210, 18, RED) + '<ellipse cx="400" cy="210" rx="140" ry="52" fill="none" stroke="' + INK + '" stroke-width="6"/>' + '<ellipse cx="400" cy="210" rx="140" ry="52" fill="none" stroke="' + INK + '" stroke-width="6" transform="rotate(60 400 210)"/>' + '<ellipse cx="400" cy="210" rx="140" ry="52" fill="none" stroke="' + INK + '" stroke-width="6" transform="rotate(-60 400 210)"/>' + C(520, 160, 10, AMBER) + C(300, 270, 10, AMBER); },
+      function () { return S('M360 100h60M390 100v90l-90 150a30 30 0 0 0 26 45h148a30 30 0 0 0 26-45l-90-150v-90', 8) + '<path d="M330 300h140l24 40a30 30 0 0 1-26 45H326a30 30 0 0 1-26-45z" fill="' + AMBER + '"/>' + C(370, 330, 9, PAPER) + C(420, 350, 7, PAPER) + C(560, 140, 26, 'none') + C(600, 190, 14, 'none'); },
+      function () { return '<path d="M340 90c0 60 120 60 120 120s-120 60-120 120M460 90c0 60-120 60-120 120s120 60 120 120" fill="none" stroke="' + INK + '" stroke-width="8"/>' + S('M350 120h100M350 210h100M350 300h100', 6) + '<path d="M580 120l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="' + RED + '"/>' + '<path d="M220 250l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" fill="' + AMBER + '"/>'; }
+    ],
+    culturales: [
+      function () { return '<path d="M300 120h130v110a65 65 0 0 1-130 0z" fill="' + AMBER + '" stroke="' + INK + '" stroke-width="6"/>' + C(340, 170, 12, INK) + C(390, 170, 12, INK) + '<path d="M340 210q25 22 50 0" fill="none" stroke="' + INK + '" stroke-width="6"/>' + '<path d="M430 160h130v110a65 65 0 0 1-130 0z" fill="' + RED + '" stroke="' + INK + '" stroke-width="6"/>' + C(470, 210, 12, PAPER) + C(520, 210, 12, PAPER) + '<path d="M470 260q25-22 50 0" fill="none" stroke="' + PAPER + '" stroke-width="6"/>'; },
+      function () { return '<path d="M250 320V140q75-30 150 0v180q-75-30-150 0z" fill="none" stroke="' + INK + '" stroke-width="7"/>' + '<path d="M550 320V140q-75-30-150 0v180q75-30 150 0z" fill="none" stroke="' + INK + '" stroke-width="7"/>' + S('M400 140v180', 6) + '<path d="M600 90q40 40-10 110l-20 60 40-40q60-80 20-130z" fill="' + RED + '" stroke="' + INK + '" stroke-width="5"/>'; },
+      function () { return C(340, 210, 90, 'none') + C(340, 210, 24, INK) + C(340, 150, 14, 'none') + C(340, 270, 14, 'none') + C(280, 210, 14, 'none') + C(400, 210, 14, 'none') + S('M480 300V140l120-30v160', 8) + C(460, 300, 20, RED) + C(580, 270, 20, RED); }
+    ],
+    sociales: [
+      function () { return '<path d="M400 90l26 66 70 6-53 46 16 68-59-37-59 37 16-68-53-46 70-6z" fill="' + AMBER + '" stroke="' + INK + '" stroke-width="6"/>' + S('M200 330l120-120M600 330L480 210', 10) + '<path d="M180 330l40-10-30-30z" fill="' + RED + '"/>' + '<path d="M620 330l-40-10 30-30z" fill="' + RED + '"/>'; },
+      function () { return S('M160 330H640', 8) + '<path d="M200 330l60-160h280l60 160z" fill="' + RED + '" opacity="0.85"/>' + S('M260 170V120M540 170V120', 8) + C(260, 110, 14, AMBER) + C(540, 110, 14, AMBER) + '<path d="M260 110q140 60 280 0" fill="none" stroke="' + INK + '" stroke-width="6"/>'; },
+      function () { return R(360, 110, 80, 130, 'none') + '<path d="M360 240a40 40 0 0 0 80 0" fill="none" stroke="' + INK + '" stroke-width="7"/>' + S('M400 280v40M360 320h80', 8) + S('M375 140h50M375 170h50M375 200h50', 5) + '<path d="M250 140l10 24 24 10-24 10-10 24-10-24-24-10 24-10z" fill="' + RED + '"/>' + '<path d="M560 200l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="' + AMBER + '"/>'; }
+    ],
+    general: [
+      function () { return R(250, 130, 300, 210, PAPER) + S('M280 170h240M280 205h240M280 240h150M280 275h180', 7) + '<rect x="250" y="130" width="300" height="26" fill="' + RED + '"/>' + C(600, 280, 40, 'none') + S('M640 260q30 20 0 40', 7) + '<path d="M560 320h80" stroke="' + INK + '" stroke-width="6"/>'; },
+      function () { return C(330, 200, 90, 'none') + S('M240 200h180M330 110v180', 5) + '<ellipse cx="330" cy="200" rx="42" ry="90" fill="none" stroke="' + INK + '" stroke-width="5"/>' + R(450, 160, 180, 150, PAPER) + '<rect x="450" y="160" width="180" height="24" fill="' + AMBER + '"/>' + S('M470 210h140M470 240h140M470 270h90', 6); },
+      function () { return '<path d="M250 200l180-70v180l-180-70z" fill="' + AMBER + '" stroke="' + INK + '" stroke-width="6"/>' + R(200, 200, 50, 60, INK) + S('M470 160q40 40 0 80M510 130q70 70 0 140', 8) + S('M280 310v40M340 310v40', 8); }
+    ]
+  };
+
+  var LABELS = {
+    economicas: 'ECONÓMICAS', politica: 'POLÍTICA', internacional: 'INTERNACIONAL',
+    local: 'LOCAL / REGIÓN', tecnologia: 'TECNOLOGÍA', deportes: 'DEPORTES',
+    policiales: 'POLICIALES', ciencia: 'CIENCIA', culturales: 'CULTURA',
+    sociales: 'ESPECTÁCULOS', general: 'EDICIÓN GENERAL'
+  };
+
+  function norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function topicFromText(s) {
+    var t = norm(s);
+    if (/tec|tech/.test(t)) return 'tecnologia';
+    if (/econom|finan|business|money/.test(t)) return 'economicas';
+    if (/politic|politics|gobierno|government/.test(t)) return 'politica';
+    if (/policial|suceso|crime|police|seguridad/.test(t)) return 'policiales';
+    if (/deport|sport/.test(t)) return 'deportes';
+    if (/cien|science/.test(t)) return 'ciencia';
+    if (/cultur|culture|arte|arts/.test(t)) return 'culturales';
+    if (/social|espect|farandula|entertainment|celebrity/.test(t)) return 'sociales';
+    if (/local|regional|ciudad|city/.test(t)) return 'local';
+    if (/internacional|international|world|mundo|global/.test(t)) return 'internacional';
+    return 'general';
+  }
+  function bankUrl(topic, variant) {
+    var t = MOTIFS[topic] ? topic : 'general';
+    var v = ((variant || 0) % 3 + 3) % 3;
+    return uri(frame(MOTIFS[t][v](), LABELS[t]));
+  }
+  window.slopBankUrl = bankUrl;
+  window.slopTopicFromText = topicFromText;
+
+  window.getIllustrativeTopicImage = function (topicCat, idx) {
+    return bankUrl(topicFromText(topicCat), idx || 0);
+  };
+
+  var RANDOM_IMG = /picsum\.photos|loremflickr|placekitten|cataas|placehold|dummyimage|source\.unsplash|placeimg/i;
+  function hashIdx(id) {
+    var h = 0, s = String(id || '');
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return h % 3;
+  }
+  function repairArticles() {
+    if (typeof articles === 'undefined' || !Array.isArray(articles)) return 0;
+    var fixed = 0;
+    articles.forEach(function (a) {
+      var topic = topicFromText(a.category || a.headline || '');
+      if (typeof a.imageUrl === 'string' && RANDOM_IMG.test(a.imageUrl)) {
+        a.imageUrl = bankUrl(topic, hashIdx(a.id));
+        a.imageCaption = 'Ilustración de archivo · ' + LABELS[topic];
+        fixed++;
+      }
+      if (Array.isArray(a.body)) {
+        a.body.forEach(function (p, i) {
+          if (p && typeof p === 'object' && typeof p.imageUrl === 'string' && RANDOM_IMG.test(p.imageUrl)) {
+            p.imageUrl = bankUrl(topicFromText(p.text || a.category || ''), i);
+            p.imageCaption = 'Ilustración de archivo';
+            fixed++;
+          }
+        });
+      }
+    });
+    if (fixed && typeof saveArticles === 'function') saveArticles();
+    return fixed;
+  }
+
+  function pickerHtml(defaultTopic, onpick) {
+    var topics = Object.keys(MOTIFS);
+    var opts = topics.map(function (t) {
+      return '<option value="' + t + '"' + (t === defaultTopic ? ' selected' : '') + '>' + LABELS[t] + '</option>';
+    }).join('');
+    return '<div class="slop-bank" data-topic="' + defaultTopic + '">'
+      + '<div class="slop-bank-head"><span>🖼️ Banco de imágenes por tema</span>'
+      + '<select class="slop-bank-select">' + opts + '</select></div>'
+      + '<div class="slop-bank-thumbs"></div></div>';
+  }
+  function fillThumbs(wrap) {
+    var topic = wrap.getAttribute('data-topic') || 'general';
+    var box = wrap.querySelector('.slop-bank-thumbs');
+    box.innerHTML = '';
+    for (var v = 0; v < 3; v++) {
+      (function (v) {
+        var img = document.createElement('img');
+        img.src = bankUrl(topic, v);
+        img.alt = LABELS[topic] + ' ' + (v + 1);
+        img.title = 'Usar esta imagen';
+        img.addEventListener('click', function () {
+          wrap.dispatchEvent(new CustomEvent('slop-pick', { detail: { url: bankUrl(topic, v), topic: topic } }));
+        });
+        box.appendChild(img);
+      })(v);
+    }
+  }
+  function wirePicker(wrap, onpick) {
+    fillThumbs(wrap);
+    wrap.querySelector('.slop-bank-select').addEventListener('change', function () {
+      wrap.setAttribute('data-topic', this.value);
+      fillThumbs(wrap);
+    });
+    wrap.addEventListener('slop-pick', function (e) { onpick(e.detail.url, e.detail.topic); });
+  }
+  function makePicker(defaultTopic, onpick) {
+    var holder = document.createElement('div');
+    holder.innerHTML = pickerHtml(defaultTopic, onpick);
+    var wrap = holder.firstChild;
+    wirePicker(wrap, onpick);
+    return wrap;
+  }
+
+  function injectGeneratorPicker() {
+    var anchor = document.getElementById('manual-single-image-wrap');
+    if (!anchor || anchor.dataset.slopBank) return;
+    anchor.dataset.slopBank = '1';
+    var topicSel = document.getElementById('digest-topic-select');
+    var topic = topicFromText((topicSel && topicSel.value) || '');
+    var picker = makePicker(topic, function (url) {
+      var inp = document.getElementById('image-url-input');
+      if (inp) {
+        inp.value = url;
+        if (typeof handleImageUrlPreview === 'function') handleImageUrlPreview();
+        if (typeof showToast === 'function') showToast('Imagen del banco lista para publicar.');
+      }
+    });
+    anchor.parentNode.insertBefore(picker, anchor.nextSibling);
+  }
+
+  function injectReaderPickers() {
+    var applyBtn = document.querySelector('button[onclick*="updateArticleImageFromReader"]');
+    if (applyBtn && !applyBtn.dataset.slopBankDone) {
+      var m = (applyBtn.getAttribute('onclick') || '').match(/updateArticleImageFromReader\('([^']+)'\)/);
+      if (m) {
+        applyBtn.dataset.slopBankDone = '1';
+        var artId = m[1];
+        var art = (typeof articles !== 'undefined') && articles.find(function (a) { return a.id === artId; });
+        var panel = applyBtn.closest('div');
+        var input = panel ? panel.querySelector('input[type="url"], input[type="text"]') : null;
+        if (panel && input) {
+          var picker = makePicker(topicFromText(art ? art.category : ''), function (url) {
+            input.value = url;
+            if (typeof updateArticleImageFromReader === 'function') updateArticleImageFromReader(artId);
+          });
+          panel.appendChild(picker);
+        }
+      }
+    }
+    document.querySelectorAll('details.slop-img-edit').forEach(function (det) {
+      if (det.dataset.slopBankDone) return;
+      det.dataset.slopBankDone = '1';
+      var btn = det.querySelector('button[onclick*="slopApplyParaImg"]');
+      if (!btn) return;
+      var mm = (btn.getAttribute('onclick') || '').match(/slopApplyParaImg\('([^']+)',(\d+)\)/);
+      if (!mm) return;
+      var artId = mm[1], idx = parseInt(mm[2], 10);
+      var art = (typeof articles !== 'undefined') && articles.find(function (a) { return a.id === artId; });
+      var p = art && art.body && art.body[idx];
+      var defTopic = topicFromText((p && typeof p === 'object' && p.text) || (art && art.category) || '');
+      var picker = makePicker(defTopic, function (url) {
+        var inp = document.getElementById('slop-pimg-' + idx);
+        if (inp) inp.value = url;
+        if (typeof slopApplyParaImg === 'function') slopApplyParaImg(artId, idx);
+      });
+      det.appendChild(picker);
+    });
+  }
+
+  function injectCss() {
+    if (document.getElementById('slop-bank-v8-css')) return;
+    var st = document.createElement('style');
+    st.id = 'slop-bank-v8-css';
+    st.textContent = ''
+      + '.slop-bank{margin:.6rem 0;border:1px solid rgba(168,162,158,.7);background:rgba(168,162,158,.1);border-radius:.4rem;padding:.55rem .65rem;font-size:.75rem;}'
+      + '.slop-bank-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-weight:700;color:inherit;opacity:.85;margin-bottom:.45rem;}'
+      + '.slop-bank-select{border:1px solid #a8a29e;background:rgba(255,255,255,.92);color:#1c1917;font-size:.72rem;padding:.2rem .35rem;border-radius:.25rem;}'
+      + '.slop-bank-thumbs{display:flex;gap:.5rem;flex-wrap:wrap;}'
+      + '.slop-bank-thumbs img{width:132px;height:74px;object-fit:cover;border:2px solid #a8a29e;cursor:pointer;transition:transform .15s ease,border-color .15s ease;background:#f5f1e8;}'
+      + '.slop-bank-thumbs img:hover{transform:scale(1.05);border-color:#b45309;}'
+      + '.slop-bank-thumbs img:active{transform:scale(.97);}';
+    document.head.appendChild(st);
+  }
+
+  var queued = false;
+  function queueInject() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; injectReaderPickers(); });
+  }
+
+  try {
+    injectCss();
+    var fixed = repairArticles();
+    injectGeneratorPicker();
+    injectReaderPickers();
+    var grid = document.getElementById('newspaper-main-grid');
+    if (grid) new MutationObserver(queueInject).observe(grid, { childList: true, subtree: true });
+    if (typeof renderNewspaper === 'function') { try { renderNewspaper(); } catch (e) {} }
+    if (fixed && typeof showToast === 'function') {
+      showToast('Se reemplazaron ' + fixed + ' foto(s) aleatorias por imágenes del tema correspondiente.');
+    }
+  } catch (e) {
+    if (window.console) console.error('Slop image bank v8:', e);
+  }
+})();
+</script>
 </body>
 </html>

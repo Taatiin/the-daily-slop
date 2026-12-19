@@ -2119,7 +2119,7 @@ For "imageUrl", attempt to provide a real direct news image URL related to that 
           try {
             result = await fetchGeminiWithBackoff(apiUrl, payload);
           } catch (quotaErr) {
-            if (!String(quotaErr.message).includes('429')) throw quotaErr;
+            if (!/429|RESOURCE_EXHAUSTED|quota|rate limit/i.test(String(quotaErr.message))) throw quotaErr;
             delete payload.tools;
             result = await fetchGeminiWithBackoff(apiUrl, payload);
             digestSinBusqueda = true;
@@ -2230,7 +2230,24 @@ If adapting a real news URL and no custom image URL was provided by the user, at
           payload.tools = [{ google_search: {} }];
         }
 
-        const result = await fetchGeminiWithBackoff(apiUrl, payload);
+        let result;
+        let sinBusquedaReal = false;
+        try {
+          result = await fetchGeminiWithBackoff(apiUrl, payload);
+        } catch (quotaErr) {
+          if (!/429|RESOURCE_EXHAUSTED|quota|rate limit/i.test(String(quotaErr.message))) throw quotaErr;
+          delete payload.tools;
+          result = await fetchGeminiWithBackoff(apiUrl, payload);
+          sinBusquedaReal = true;
+        }
+        if (sinBusquedaReal) {
+          const realInput = ((document.getElementById('real-news-input') && document.getElementById('real-news-input').value) || '').trim();
+          if (/^https?:\/\//i.test(realInput)) {
+            showToast('Cuota de búsqueda web agotada: Gemini redactó SIN poder leer el link. Para mejor resultado, pegá el texto de la noticia.');
+          } else {
+            showToast('Cuota de búsqueda web agotada: la nota se generó sin búsqueda, usando solo el texto pegado.');
+          }
+        }
         const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
 
         if (!rawText) {
@@ -2323,7 +2340,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
 
           return await response.json();
         } catch (error) {
-          if (attempt === retries || String(error.message).includes('429')) throw error;
+          if (attempt === retries || /429|RESOURCE_EXHAUSTED|quota|rate limit/i.test(String(error.message))) throw error;
           await new Promise(res => setTimeout(res, delay * Math.pow(2, attempt)));
         }
       }
@@ -4712,11 +4729,11 @@ If adapting a real news URL and no custom image URL was provided by the user, at
     el.innerHTML =
       '<div class="slop-cl-head">Avisos Clasificados &amp; Pronóstico</div>'
       + '<ul class="slop-cl-list">'
-      + '<li><b>SE BUSCA:</b> Experto en inteligencia artificial con al menos 15 años de experiencia comprobable en herramientas que salieron el martes pasado.</li>'
-      + '<li><b>SE OFRECE:</b> Opinólogo profesional de redes sociales. Opino sobre geopolítica, economía y física cuántica sin haber leído más que el titular. Disponibilidad inmediata y cero autocrítica.</li>'
-      + '<li><b>VENDO:</b> Curso definitivo para hacerse millonario vendiendo cursos sobre cómo hacerse millonario. Incluye un PDF vacío y acceso a un grupo exclusivo donde todos fingimos tener éxito.</li>'
+      + '<li><b>SE BUSCA:</b> corrector de “the”. Se paga en tokens.</li>'
+      + '<li><b>SE OFRECE:</b> clases de inglés para magos. Pasado simple garantizado.</li>'
+      + '<li><b>VENDO:</b> grimorio usado. Algunos hechizos aún cargan.</li>'
       + '</ul>'
-      + '<div class="slop-cl-weather">☀ Soleado con una alta probabilidad de noticias inventadas por la mañana, nublado por la tarde debido a una densa nube de humo mediático y tormentas eléctricas de indignación en redes sociales hacia la noche. Mínima de 18°C, máxima de absoluto delirio.</div>';
+      + '<div class="slop-cl-weather">☀ Mayormente nublado, con 40% de probabilidad de noticias falsas. Vientos de sátira del NO.</div>';
     return el;
   }
   function buildEndBlock() {

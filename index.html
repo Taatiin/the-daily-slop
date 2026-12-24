@@ -2715,7 +2715,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
         imageCaption: '',
         vintageFilter,
         body: mergedBody.length > 0 ? mergedBody : ['No digest content available.'],
-        vocabulary: mergedVocab.slice(0, 12)
+        vocabulary: mergedVocab.slice(0, 500)
       };
     }
 
@@ -4897,9 +4897,12 @@ If adapting a real news URL and no custom image URL was provided by the user, at
   window.__slopMdV19 = true;
 
   var D = { title:'auto', titleManual:'', deck:'auto', category:'auto', level:'B1', tone:'satirical', images:'auto',
-    vocab:true, vmax:12, sections:true, lists:'bullet', quotes:'quotes', inline:'keep', dropcap:true, scale:1, cols:1,
+    vocab:true, vmax:0, sections:true, lists:'bullet', quotes:'quotes', inline:'keep', dropcap:true, scale:1, cols:1,
     open:true, highlight:true, partials:true, inflect:true, minLen:3, auto:false, showNone:true, skin:'modern', dark:false };
   var CFG = Object.assign({}, D, window.__SLOP_MD_CFG || {});
+  CFG.vmax = 0;
+  try { var __sv = localStorage.getItem('slopMdVmax'); if(__sv!==null && __sv!=='') CFG.vmax = Math.max(0, parseInt(__sv,10)||0); } catch(e){}
+  window.__slopMdV20 = true;
 
   var VOC_CMD = /^\s{0,3}(?:#{1,6}\s*)?[*_`~]*\s*\/\s*(vocabulary|vocabulario|lexicon|lexico|léxico|vocab|glosario)\s*[*_`~]*\s*:?\s*$/i;
   var VOC_HEAD = /^\s{0,3}(?:#{1,6}\s*)?[*_`~]*\s*(vocabulary|vocabulario|lexicon|lexico|léxico|glosario|key\s+words|palabras\s+clave)\s*[*_`~]*\s*:?\s*$/i;
@@ -5051,7 +5054,10 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
 .slop-md-dark .md-manualhint,.dark .md-manualhint{color:#bdb5a4}
 .slop-md-dark .md-manualhint.ok,.dark .md-manualhint.ok{color:#86efac}
 .slop-md-dark .md-manualhint.bad,.dark .md-manualhint.bad{color:#fca5a5}
-.slop-md-dark .md-rowbtn.alt,.dark .md-rowbtn.alt{color:#f2ece0;border-color:#78716c}`;
+.slop-md-dark .md-rowbtn.alt,.dark .md-rowbtn.alt{color:#f2ece0;border-color:#78716c}
+#slop-md-panel .md-form input[type=number]{font-family:Georgia,serif;font-size:.82rem;padding:.4rem .5rem;border:1px solid #a8a29e;background:rgba(255,255,255,.94);color:#1c1917;width:100%;letter-spacing:0;text-transform:none;font-weight:400}
+#slop-md-panel .md-form input[type=number]:focus{outline:2px solid #b45309;outline-offset:1px}
+.dark #slop-md-panel .md-form input[type=number],.dark-mode #slop-md-panel .md-form input[type=number],.slop-md-dark #slop-md-panel .md-form input[type=number]{background:rgba(0,0,0,.35);color:#f2ece0;border-color:#78716c}`;
 
   var HELP = '<h4>📖 Cómo pegar Markdown y vocabulario</h4>'
     + '<ol><li>Pegá el texto Markdown de cualquier IA. Los <code>##</code> se convierten en <b>títulos de sección separados</b>, con su filete y su aire; el párrafo va debajo.</li>'
@@ -5268,11 +5274,17 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
       if(m){ var k=metaKey(m[1]); if(k){ meta[k]=m[2].replace(/\*\*/g,'').trim(); return false; } }
       return true;
     });
-    var vocab=[], seen={}, vmax=o.vocab?o.vmax:0, pending=false, hadCmd=false;
+    var vocab=[], seen={}, pending=false, hadCmd=false;
+    var rowsSeen=0, droppedRows=0, dupRows=0;
+    var vmax=o.vocab ? (Number(o.vmax)>0 ? Number(o.vmax) : Infinity) : 0;
     function addVoc(cells){
-      if(vocab.length>=vmax||!cells||!cells.length||headerCells(cells)) return;
+      if(!cells||!cells.length||headerCells(cells)) return;
       var w=inlineClean(cells[0],'plain'); if(!w) return;
-      var k=norm(w); if(seen[k]) return; seen[k]=1;
+      rowsSeen++;
+      var k=norm(w);
+      if(seen[k]){ dupRows++; return; }
+      if(vocab.length>=vmax){ droppedRows++; return; }
+      seen[k]=1;
       vocab.push({ word:w, translation:inlineClean(cells[1]||'','plain')||'Ver diccionario',
         definition:inlineClean(cells[2]||'','plain')||'Key term in context.', variants:[] });
     }
@@ -5369,7 +5381,7 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
       author:meta.author||'', imageUrl:hero?hero.url:'', imageCaption:hero?hero.cap:'',
       body:body, vocabulary:vocab, topic:topic, plain:plain,
       stats:{words:plain.split(/\s+/).filter(Boolean).length,paragraphs:body.filter(function(p){return !isHeadBlock(p);}).length,
-        sections:body.filter(isHeadBlock).length,images:imgs.length,vocab:vocab.length,cmd:hadCmd} };
+        sections:body.filter(isHeadBlock).length,images:imgs.length,vocab:vocab.length,cmd:hadCmd,rows:rowsSeen,dropped:droppedRows,dupes:dupRows} };
     if(o.auto){
       analyze(art,o).rows.forEach(function(r){
         r.cands.forEach(function(c){ if(regular(r.v.word,c.surface)) addVariant(r.v,c.surface); });
@@ -5550,6 +5562,7 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
     o=Object.assign({},D,o||{}); sel=sel||{}; an=an||analyze(art,o);
     var selN=Object.keys(sel).filter(function(k){ return sel[k]; }).length;
     var out='<div class="slop-md-panels">';
+    if(art.stats&&art.stats.dropped) out+='<div class="md-alert"><b>'+art.stats.dropped+'</b> fila(s) de la tabla quedaron afuera por el límite de términos. Poné <b>Máx. términos = 0</b> (sin límite) para incluirlas todas.</div>';
     if(o.showNone&&an.none) out+='<div class="md-alert"><b>'+an.none+'</b> fila(s) no encuentran <b>ninguna</b> coincidencia. Seleccioná la palabra en la nota y asignala a mano, o usá el campo de abajo.</div>';
     if(an.part) out+='<div class="md-alert warn"><b>'+an.part+'</b> fila(s) solo tienen coincidencias parciales (en rojo en el texto). Incluye los infinitivos sin «to».</div>';
     out+='<div class="md-box"><h4><span>Coincidencias parciales</span><em>'+an.cands.length+' pendientes</em></h4>';
@@ -5764,7 +5777,8 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
     return Object.assign({},CFG,{
       level:v('slop-md-level',v('level-select',CFG.level)),
       tone:v('slop-md-tone',v('tone-select',CFG.tone)),
-      category:v('slop-md-topic','auto')
+      category:v('slop-md-topic','auto'),
+      vmax:(function(){ var e=document.getElementById('slop-md-vmax'); var n=e?parseInt(e.value,10):NaN; return (isNaN(n)||n<0)?0:n; })()
     });
   }
   function buildArticle(text,o){
@@ -5865,7 +5879,10 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
         +(an.part?'<span class="slop-md-tag warn">'+an.part+' parciales</span> ':'')
         +(an.none?'<span class="slop-md-tag bad">'+an.none+' sin match</span> ':'')
         +'<span class="slop-md-tag">'+art.stats.sections+' secciones</span>'
-        +'<span class="slop-md-tag">'+art.stats.words+' palabras</span>';
+        +'<span class="slop-md-tag">'+art.stats.words+' palabras</span>'
+        +'<span class="slop-md-tag">'+(art.stats.rows||art.stats.vocab)+' filas leídas</span>'
+        +(art.stats.dropped?'<span class="slop-md-tag bad">'+art.stats.dropped+' fuera por límite</span>':'')
+        +(art.stats.dupes?'<span class="slop-md-tag warn">'+art.stats.dupes+' duplicadas</span>':'');
     });
   }
   function buildPanel(){
@@ -5877,6 +5894,7 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
       +'<label>Nivel de inglés<select id="slop-md-level"></select></label>'
       +'<label>Tema / sección<select id="slop-md-topic"></select></label>'
       +'<label>Tono editorial<select id="slop-md-tone"></select></label>'
+      +'<label>Máx. términos (0 = sin límite)<input type="number" id="slop-md-vmax" min="0" max="500" step="1" value="0"></label>'
       +'</div>'
       +'<textarea id="slop-md-input" spellcheck="false" placeholder="# Titular de la noticia&#10;&#10;*Copete en cursiva.*&#10;&#10;Primer párrafo…&#10;&#10;## Sección&#10;&#10;Texto de la sección…&#10;&#10;/vocabulary&#10;&#10| word | traducción | definition |"></textarea>'
       +'<div class="slop-md-bar" id="slop-md-stats">Esperando texto Markdown…</div>'
@@ -5948,6 +5966,19 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
     linkSelect('slop-md-level','level-select');
     linkSelect('slop-md-tone','tone-select');
     linkSelect('slop-md-topic','digest-topic-select');
+    (function(){
+      var el=document.getElementById('slop-md-vmax'); if(!el) return;
+      var saved=null;
+      try{ saved=localStorage.getItem('slopMdVmax'); }catch(e){}
+      el.value=(saved!==null&&saved!=='')?String(Math.max(0,parseInt(saved,10)||0)):'0';
+      CFG.vmax=parseInt(el.value,10)||0;
+      el.addEventListener('input',function(){
+        var n=parseInt(el.value,10); if(isNaN(n)||n<0) n=0;
+        CFG.vmax=n;
+        try{ localStorage.setItem('slopMdVmax',String(n)); }catch(e){}
+        refresh();
+      });
+    })();
 
     var ta=document.getElementById('slop-md-input');
     ta.addEventListener('input',refresh);

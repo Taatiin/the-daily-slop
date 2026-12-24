@@ -4894,6 +4894,7 @@ If adapting a real news URL and no custom image URL was provided by the user, at
   'use strict';
   if (window.__slopMarkdownV18) return;
   window.__slopMarkdownV18 = true;
+  window.__slopMdV21 = true;
   window.__slopMdV19 = true;
 
   var D = { title:'auto', titleManual:'', deck:'auto', category:'auto', level:'B1', tone:'satirical', images:'auto',
@@ -5057,7 +5058,13 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
 .slop-md-dark .md-rowbtn.alt,.dark .md-rowbtn.alt{color:#f2ece0;border-color:#78716c}
 #slop-md-panel .md-form input[type=number]{font-family:Georgia,serif;font-size:.82rem;padding:.4rem .5rem;border:1px solid #a8a29e;background:rgba(255,255,255,.94);color:#1c1917;width:100%;letter-spacing:0;text-transform:none;font-weight:400}
 #slop-md-panel .md-form input[type=number]:focus{outline:2px solid #b45309;outline-offset:1px}
-.dark #slop-md-panel .md-form input[type=number],.dark-mode #slop-md-panel .md-form input[type=number],.slop-md-dark #slop-md-panel .md-form input[type=number]{background:rgba(0,0,0,.35);color:#f2ece0;border-color:#78716c}`;
+.dark #slop-md-panel .md-form input[type=number],.dark-mode #slop-md-panel .md-form input[type=number],.slop-md-dark #slop-md-panel .md-form input[type=number]{background:rgba(0,0,0,.35);color:#f2ece0;border-color:#78716c}
+#slop-md-saved{margin:.45rem 0 .2rem;font-family:Georgia,serif;font-size:.72rem;line-height:1.4;color:#57534e}
+#slop-md-saved.ok{color:#15803d}
+#slop-md-saved.bad{color:#dc2626}
+.dark #slop-md-saved,.dark-mode #slop-md-saved,.slop-md-dark #slop-md-saved{color:#bdb5a4}
+.dark #slop-md-saved.ok,.slop-md-dark #slop-md-saved.ok{color:#86efac}
+.dark #slop-md-saved.bad,.slop-md-dark #slop-md-saved.bad{color:#fca5a5}`;
 
   var HELP = '<h4>📖 Cómo pegar Markdown y vocabulario</h4>'
     + '<ol><li>Pegá el texto Markdown de cualquier IA. Los <code>##</code> se convierten en <b>títulos de sección separados</b>, con su filete y su aire; el párrafo va debajo.</li>'
@@ -5412,7 +5419,7 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
 
   function analyze(art,o){
     o=Object.assign({},D,o||{});
-    var text=art.plain||'', T=toks(text), rows=[], cands=[], none=0, part=0, ok=0;
+    var text=plainOf(art), T=toks(text), rows=[], cands=[], none=0, part=0, ok=0;
     var freq={}, firstOf={};
     T.forEach(function(t){ var k=norm(t); freq[k]=(freq[k]||0)+1; if(!firstOf[k]) firstOf[k]=t; });
     function infl(w){
@@ -5785,21 +5792,121 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
     var art=mdParse(text,o||optsFromTab());
     var b=document.getElementById('external-ai-brand-select');
     var author=art.author||((typeof window.getFunnyAiByline==='function')?window.getFunnyAiByline(b?b.value:'ChatGPT','Special Correspondent'):'By External AI');
-    return { id:'art-md-'+Date.now(), mode:'markdown',
+    return { id:'art-md-'+Date.now(), mode:'real',
       tone:art.tone, level:art.level, category:art.category, headline:art.headline,
       subheadline:art.subheadline||'Imported from Markdown into The Daily Slop.', author:author,
       date:new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),
       imageUrl:art.imageUrl, imageCaption:art.imageCaption, vintageFilter:null,
-      body:art.body, vocabulary:art.vocabulary, plain:art.plain, stats:art.stats, topic:art.topic };
+      body:art.body, vocabulary:art.vocabulary, stats:art.stats, topic:art.topic };
+  }
+  var MD_KEY='slopMdArticlesV1';
+  function plainOf(art){
+    if(art&&typeof art.plain==='string'&&art.plain) return art.plain;
+    var b=(art&&Array.isArray(art.body))?art.body:[];
+    return b.map(function(p){ return typeof p==='string'?p:((p&&p.text)||''); }).join(' ').replace(/\*\*/g,'');
+  }
+  function mdRead(){
+    try{ var raw=localStorage.getItem(MD_KEY); var a=raw?JSON.parse(raw):[]; return Array.isArray(a)?a:[]; }catch(e){ return []; }
+  }
+  function mdWrite(list){
+    var l=list.slice(0,60);
+    for(var i=0;i<12;i++){
+      try{ localStorage.setItem(MD_KEY,JSON.stringify(l)); return true; }
+      catch(e){ if(l.length>1) l=l.slice(0,l.length-1); else break; }
+    }
+    try{
+      var slim=l.map(function(a){
+        var c=Object.assign({},a);
+        if(/^data:/i.test(String(c.imageUrl||''))) c.imageUrl='';
+        if(Array.isArray(c.body)) c.body=c.body.map(function(p){
+          if(p&&typeof p==='object'&&/^data:/i.test(String(p.imageUrl||''))){ var q=Object.assign({},p); q.imageUrl=''; return q; }
+          return p;
+        });
+        return c;
+      });
+      localStorage.setItem(MD_KEY,JSON.stringify(slim));
+      return true;
+    }catch(e){ return false; }
+  }
+  function mdRemember(art){
+    var c=Object.assign({},art); delete c.plain;
+    var l=mdRead().filter(function(a){ return a&&a.id!==c.id; });
+    l.unshift(c);
+    return mdWrite(l);
+  }
+  function mdForget(id){
+    mdWrite(mdRead().filter(function(a){ return a&&a.id!==id; }));
+    mdStatus();
+  }
+  function appStored(id){
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(k===MD_KEY) continue;
+        if((localStorage.getItem(k)||'').indexOf(id)>-1) return true;
+      }
+    }catch(e){}
+    return false;
+  }
+  function mdStatus(msg,bad){
+    var el=document.getElementById('slop-md-saved');
+    if(!el){
+      var pub=document.querySelector('#slop-md-panel .slop-md-publish');
+      if(!pub||!pub.parentNode) return;
+      el=document.createElement('div');
+      el.id='slop-md-saved';
+      pub.parentNode.insertBefore(el,pub.nextSibling);
+    }
+    el.className=bad?'bad':'ok';
+    el.textContent=(msg?msg+' · ':'')+mdRead().length+' noticia(s) Markdown guardadas en este navegador.';
+  }
+  function mdRestore(silent){
+    if(typeof articles==='undefined'||!Array.isArray(articles)) return 0;
+    var list=mdRead(), have={}, added=0;
+    articles.forEach(function(a){ if(a&&a.id) have[a.id]=1; });
+    list.slice().reverse().forEach(function(a){
+      if(!a||!a.id||have[a.id]||!a.headline||!Array.isArray(a.body)) return;
+      articles.unshift(a); have[a.id]=1; added++;
+    });
+    if(added){
+      try{ if(typeof saveArticles==='function') saveArticles(); }catch(e){}
+      try{ if(typeof renderNewspaper==='function'&&(typeof activeReaderArticleId==='undefined'||!activeReaderArticleId)) renderNewspaper(); }catch(e){}
+      if(!silent&&typeof showToast==='function') showToast('Se restauraron '+added+' noticia(s) Markdown guardadas.');
+    }
+    mdStatus();
+    return added;
+  }
+  function mdBoot(){
+    var od=window.deleteArticle;
+    if(typeof od==='function'&&!od.__slopMd21){
+      var w=function(id){ mdForget(id); return od.apply(this,arguments); };
+      w.__slopMd21=true; window.deleteArticle=w;
+    }
+    mdRestore(true);
+    setTimeout(function(){ mdRestore(true); },400);
+    setTimeout(function(){ mdRestore(true); },1500);
+    if(document.readyState==='loading'){
+      document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ mdRestore(true); },60); });
+    }
   }
   function publish(art){
-    if(typeof articles==='undefined'||!Array.isArray(articles)) return;
-    var an=analyze(art,optsFromTab());
+    if(typeof articles==='undefined'||!Array.isArray(articles)){
+      if(typeof showToast==='function') showToast('No se pudo acceder al diario para publicar.');
+      return;
+    }
     articles.unshift(art);
-    if(typeof saveArticles==='function') saveArticles();
+    var appOk=true;
+    try{ if(typeof saveArticles==='function') saveArticles(); else appOk=false; }catch(e){ appOk=false; }
+    var stored=appOk&&appStored(art.id);
+    var backupOk=mdRemember(art);
     if(typeof currentLevelFilter!=='undefined'&&currentLevelFilter!=='ALL'&&currentLevelFilter!==art.level&&typeof setLevelFilter==='function') setLevelFilter('ALL');
     else if(typeof renderNewspaper==='function') renderNewspaper();
-    if(typeof showToast==='function') showToast('Markdown publicado · '+art.stats.sections+' secciones · '+art.stats.paragraphs+' párrafos · Lexicon '+art.vocabulary.length);
+    if(typeof showToast==='function'){
+      if(stored) showToast('Publicada y guardada · '+art.stats.sections+' secciones · Lexicon '+art.vocabulary.length);
+      else if(backupOk) showToast('Publicada. La app no la guardó, pero quedó en el respaldo Markdown y se restaurará al abrir.');
+      else showToast('Publicada, pero no se pudo guardar: almacenamiento del navegador lleno.');
+    }
+    mdStatus(stored?'Guardada en el diario':(backupOk?'Guardada en el respaldo Markdown':'No se pudo guardar'), !stored&&!backupOk);
     if(CFG.open&&typeof openArticleView==='function') setTimeout(function(){ openArticleView(art.id); },60);
   }
 
@@ -5898,7 +6005,7 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
       +'</div>'
       +'<textarea id="slop-md-input" spellcheck="false" placeholder="# Titular de la noticia&#10;&#10;*Copete en cursiva.*&#10;&#10;Primer párrafo…&#10;&#10;## Sección&#10;&#10;Texto de la sección…&#10;&#10;/vocabulary&#10;&#10| word | traducción | definition |"></textarea>'
       +'<div class="slop-md-bar" id="slop-md-stats">Esperando texto Markdown…</div>'
-      +'<div class="slop-md-bar"><button type="button" data-a="tpl">Insertar /vocabulary</button><button type="button" data-a="all">Aceptar todas las parciales</button><button type="button" data-a="clear">Vaciar campo</button></div>'
+      +'<div class="slop-md-bar"><button type="button" data-a="tpl">Insertar /vocabulary</button><button type="button" data-a="all">Aceptar todas las parciales</button><button type="button" data-a="restore">Restaurar guardadas</button><button type="button" data-a="clear">Vaciar campo</button></div>'
       +'<button type="button" class="slop-md-publish" data-a="pub">Publicar en el diario</button>'
       +'<div id="slop-md-view" style="margin-top:.9rem"><div data-md-article></div><div data-md-panels></div></div>';
     return p;
@@ -5991,6 +6098,7 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
       }
       if(a==='all'&&ctl){ var n=ctl.analysis().cands.length; ctl.acceptAll(); if(typeof showToast==='function') showToast(n?('Aceptadas '+n+' coincidencias parciales.'):'No había parciales pendientes.'); }
       if(a==='clear'){ ta.value=''; refresh(); ta.focus(); }
+      if(a==='restore'){ var n=mdRestore(false); if(!n&&typeof showToast==='function') showToast('No hay noticias Markdown faltantes para restaurar.'); mdStatus(); }
       if(a==='pub'){
         if(!ta.value.trim()){ if(typeof showToast==='function') showToast('Pegá primero el Markdown.'); return; }
         publish(buildArticle(ta.value,optsFromTab()));
@@ -6053,7 +6161,7 @@ table.md-lex tr.is-part td{background:rgba(180,83,9,.1)}
       };
       w.__slopV18=true; window.renderParagraphWithKeywords=w;
     }
-    installTab(); installJsonHint();
+    mdBoot(); installTab(); installJsonHint(); mdStatus();
     if(!window.__slopMdObs18){
       window.__slopMdObs18=true;
       new MutationObserver(function(){ installTab(); installJsonHint(); }).observe(document.body,{childList:true,subtree:true});
